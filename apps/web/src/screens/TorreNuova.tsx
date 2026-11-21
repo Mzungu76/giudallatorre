@@ -12,7 +12,7 @@ import { disegnaTorre } from "../lib/torriOg.ts";
 import { t, ts } from "../lib/testi.ts";
 import type { TestoKey } from "../lib/testi.ts";
 
-const ETA = [6, 10, 14, 18] as const, DURATE = ["24h", "3g", "7g"] as const, EFFETTI: Effetto[] = ["cade", "noncade", "nulli"];
+const ETA = [6, 10, 14, 18] as const, DURATE = ["30m", "1h", "3h", "12h", "24h", "3g", "7g"] as const, EFFETTI: Effetto[] = ["cade", "noncade", "nulli"];
 const specDi = (e: Effetto) => ({ slot: "s", k: 1, pts: e === "cade" ? 4 : e === "noncade" ? 2 : 0, effect: e });
 const FRASI = (frasiBase.frasi as { testo: string; verbo: string; eta: string }[]).map((f) => ({ testo: f.testo, eta: parseInt(f.eta, 10) }));
 

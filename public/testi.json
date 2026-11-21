@@ -1,5 +1,5 @@
 {
- "versione": 103,
+ "versione": 104,
  "aggiornato": "2026-11-20",
  "testi": {
   "intro.aria": {
@@ -4095,7 +4095,7 @@
    "s": "Torri degli utenti"
   },
   "tu.durata.nota": {
-   "t": "Alla chiusura escono i risultati; restano visibili per 24 ore, poi la torre sparisce.",
+   "t": "Alla chiusura escono i risultati; restano visibili per 24 ore, poi la torre sparisce. Con i tempi brevi (30 minuti, 1 ora) conviene condividerla subito.",
    "s": "Torri degli utenti"
   },
   "tu.riep.lb": {
@@ -4493,6 +4493,22 @@
    "t": "Le tue carte",
    "s": "Torri degli utenti",
    "n": "Sopra la frase: le carte scelte, per sceglierla con in mente i personaggi"
+  },
+  "tu.durata.30m": {
+   "t": "30 minuti",
+   "s": "Torri degli utenti"
+  },
+  "tu.durata.1h": {
+   "t": "1 ora",
+   "s": "Torri degli utenti"
+  },
+  "tu.durata.3h": {
+   "t": "3 ore",
+   "s": "Torri degli utenti"
+  },
+  "tu.durata.12h": {
+   "t": "12 ore",
+   "s": "Torri degli utenti"
   }
  }
 }

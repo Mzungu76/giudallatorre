@@ -7,7 +7,7 @@ import type { Eta } from "@gdt/game-protocol";
  */
 export const LIMITI = {
   minCarte: 3, maxCarte: 6, maxFrase: 80, minFrase: 8, maxNick: 20, maxVoti: 5000, annullaMs: 10 * 60_000, risultatiMs: 24 * 3600_000, segnalazioniNascondi: 3,
-  durate: { "24h": 24 * 3600_000, "3g": 3 * 24 * 3600_000, "7g": 7 * 24 * 3600_000 } as Record<string, number>,
+  durate: { "30m": 30 * 60_000, "1h": 3600_000, "3h": 3 * 3600_000, "12h": 12 * 3600_000, "24h": 24 * 3600_000, "3g": 3 * 24 * 3600_000, "7g": 7 * 24 * 3600_000 } as Record<string, number>,
 };
 export type Effetto = "cade" | "noncade" | "nulli";
 export type Stato = "aperta" | "chiusa" | "annullata" | "nascosta";

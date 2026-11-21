@@ -11,6 +11,7 @@ describe("creazione di una torre", () => {
   it("accetta una torre valida; durate 24h / 3g / 7g; età dalla moderazione", () => {
     const d = crea(); expect(d.chiude - d.creata).toBe(24 * 3600_000); expect(d.eta).toBe(6); expect(d.verbo).toBe("sale");
     expect(crea({ durata: "7g" }).chiude - 1_000_000).toBe(7 * 24 * 3600_000);
+    for (const [k, min] of [["30m", 30], ["1h", 60], ["3h", 180], ["12h", 720]] as const) expect(crea({ durata: k }).chiude - 1_000_000).toBe(min * 60_000);
     expect(crea({ frase: "i più generosi con i soldi." }).verbo).toBe("salgono");
     expect(crea({ frase: "chi si ubriacherebbe al matrimonio." }).eta).toBe(14);
     expect(crea({ frase: "chi direbbe che cazzo in pubblico.", eta: 18 }).eta).toBe(18);
@@ -34,7 +35,7 @@ describe("creazione di una torre", () => {
     expect(err(() => crea({ segnalino: { pos: 1, effetto: "boh" as never } }))).toBe("SEGNALINO");
     expect(err(() => crea({ votoAutore: 0 }))).toBe("VOTO");
     expect(err(() => crea({ segnalino: { pos: 2, effetto: "nulli" }, votoAutore: 2 }))).toBe("VOTO");
-    expect(err(() => crea({ durata: "1h" }))).toBe("DURATA");
+    expect(err(() => crea({ durata: "5h" }))).toBe("DURATA");
   });
   it("normalizza la frase", () => { expect(normalizzaFrase("  Oggi sale sulla torre   Chi RIDE  ")).toEqual({ testo: "chi RIDE.", verbo: "sale" }); expect(normalizzaFrase("I più veloci").verbo).toBe("salgono"); });
 });

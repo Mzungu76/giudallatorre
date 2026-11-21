@@ -9,7 +9,7 @@ L'utente crea una torre (3–6 carte, una frase, il segnalino su una carta e il 
 - **Frase**: una sola (la frase del Megafono «Oggi sale sulla torre…»), libera (moderata) o scelta dal mazzo (ricerca + filtri per famiglia ed età, «altre tre a caso»).
 - **Carte**: da 3 a 6; base e **espansioni possedute dall'autore** (nel link si vedono a tutti: va deciso insieme alla consegna protetta).
 - **Segnalino**: CADE / NON CADE / VOTI NULLI su una carta, voto dell'autore fisso per tutti.
-- **Apertura**: 24 ore, 3 giorni o 7 giorni, scelti dall'autore. **Risultati visibili 24 ore** dopo la chiusura, poi la torre si cancella.
+- **Apertura**: 30 minuti, 1 ora, 3 ore, 12 ore, 24 ore, 3 giorni o 7 giorni, scelti dall'autore. **Risultati visibili 24 ore** dopo la chiusura, poi la torre si cancella.
 - **Risultati solo alla chiusura**; i votanti sono avvisati con **notifica push** (+ il link mostra comunque i risultati).
 - **Punti e vincitori**: stessi punti del gioco (voto giusto +2, segnalino +4/+2). **A pari punti vince chi ha votato prima**, mostrando l'ordine di voto. Nickname scelto dopo il voto, altrimenti «Anonimo».
 - **Età**: calcolata dalla moderazione (età minima, non abbassabile), scritta nel link e sull'immagine social. Per **14+ e 18+** schermata «Hai almeno N anni?» prima di mostrare la torre (dichiarazione, nessuna verifica). Per **18+** l'immagine social **non mostra la frase**.
