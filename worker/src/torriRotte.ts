@@ -2,6 +2,7 @@ import { nomiNoti } from "@gdt/game-protocol";
 import { DECK, EXPANSIONS } from "./content.ts";
 import { KeyedLimiter, cryptoBytes } from "./security.ts";
 import { nuovoId } from "./TowerPoll.ts";
+import { chiavePubblica, leggiChiave } from "./webpush.ts";
 import type { TorriEnv } from "./TowerPoll.ts";
 import catalogo from "../../public/espansioni/catalogo.json";
 
@@ -23,10 +24,11 @@ export async function rotteTorri(req: Request, env: TorriEnv, path: string, ip: 
     if (!creaLimit.allow(ip, now)) return reply({ error: "RATE_LIMIT" }, 429);
     const b = await leggi(req, 6000) as { carte?: unknown } | null; if (!b || typeof b !== "object") return reply({ error: "INVALID_REQUEST" }, 400);
     const id = nuovoId(), admin = hex(16);
-    const res = await inoltra(env, id, "create", { method: "POST", body: JSON.stringify({ id, admin, creazione: b, ctx: { nomi: nomiNoti(NOMI).size ? [...nomiNoti(NOMI)] : [], carte: CARTE } }) });
+    const res = await inoltra(env, id, "create", { method: "POST", body: JSON.stringify({ id, admin, origin: new URL(req.url).origin, creazione: b, ctx: { nomi: nomiNoti(NOMI).size ? [...nomiNoti(NOMI)] : [], carte: CARTE } }) });
     const out = await res.json() as Record<string, unknown>; return reply(res.ok ? { id, admin, ...out } : out, res.status);
   }
-  const m = path.match(/^\/api\/torri\/([a-z0-9]{8})(?:\/(view|vote|nick|cancel|close|report|og))?$/);
+  if (path === "/api/torri/push" && req.method === "GET") { const k = leggiChiave(env.VAPID_PRIVATE); return reply({ chiave: k ? chiavePubblica(k) : null }); }   // chiave pubblica per le notifiche (null = spente)
+  const m = path.match(/^\/api\/torri\/([a-z0-9]{8})(?:\/(view|vote|nick|cancel|close|report|og|push))?$/);
   if (!m) return null;
   const id = m[1]!, op = m[2] ?? "view";
   if (op === "view" || (op === "og" && req.method === "GET")) { if (!viewLimit.allow(ip, now)) return reply({ error: "RATE_LIMIT" }, 429); const u = new URL(req.url); return inoltra(env, id, `${op}?d=${encodeURIComponent(u.searchParams.get("d") ?? "")}&a=${encodeURIComponent(u.searchParams.get("a") ?? "")}`); }

@@ -16,7 +16,8 @@ export interface TorreData {
   id: string; creata: number; chiude: number; elimina: number | null;
   carte: string[]; verbo: "sale" | "salgono"; frase: string; eta: Eta; personaggioPubblico: boolean;
   segnalino: { pos: number; effetto: Effetto }; votoAutore: number;
-  adminHash: string; voti: Voto[]; segnalazioni: string[]; og: string | null; chiusaPrima: { motivo: string; at: number } | null; annullata: boolean;
+  adminHash: string; voti: Voto[]; segnalazioni: string[]; /** L'immagine social sta in una riga a parte: qui solo un segno che c'è. */ og: string | null; chiusaPrima: { motivo: string; at: number } | null; annullata: boolean;
+  /** Notifiche push alla chiusura: quante iscrizioni sono già state servite e se l'invio è finito. */ pushPos?: number; pushFine?: boolean;
 }
 export type Errore = "CARTE" | "CARTA_NON_VALIDA" | "FRASE" | "FRASE_VIETATA" | "FRASE_ETA" | "NOME_PERSONA" | "SEGNALINO" | "VOTO" | "DURATA" | "NON_TROVATA" | "CHIUSA" | "GIA_VOTATO" | "PIENA" | "NICK" | "NON_AUTORE" | "TARDI" | "CONFERMA" | "NON_AMMESSO" | "MODERAZIONE";
 export class TorreErrore extends Error { constructor(public codice: Errore, msg = codice) { super(msg); } }

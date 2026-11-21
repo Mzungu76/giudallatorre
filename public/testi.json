@@ -1,5 +1,5 @@
 {
- "versione": 108,
+ "versione": 109,
  "aggiornato": "2026-11-20",
  "testi": {
   "intro.aria": {
@@ -4605,6 +4605,39 @@
   },
   "tu.avv.no": {
    "t": "No, ci torno io",
+   "s": "Torri degli utenti"
+  },
+  "tu.push.si": {
+   "t": "Avvisami con una notifica",
+   "s": "Torri degli utenti",
+   "n": "Compare solo se le notifiche sono attive sul server e il dispositivo le supporta"
+  },
+  "tu.push.btn": {
+   "t": "🔔 Avvisami alla chiusura",
+   "s": "Torri degli utenti"
+  },
+  "tu.push.btn.aut": {
+   "t": "🔔 Avvisami quando chiude",
+   "s": "Torri degli utenti"
+  },
+  "tu.push.attive": {
+   "t": "🔔 Ti avviseremo alla chiusura ✓",
+   "s": "Torri degli utenti"
+  },
+  "tu.push.fatto": {
+   "t": "Fatto! Ti avviseremo quando la torre chiude.",
+   "s": "Torri degli utenti"
+  },
+  "tu.push.negato": {
+   "t": "Notifiche non consentite: puoi cambiarle dalle impostazioni del browser.",
+   "s": "Torri degli utenti"
+  },
+  "tu.push.errore": {
+   "t": "Non riesco ad attivare le notifiche su questo dispositivo. Usa il promemoria.",
+   "s": "Torri degli utenti"
+  },
+  "tu.push.ios": {
+   "t": "Su iPhone le notifiche funzionano solo se prima aggiungi l'app alla schermata Home (Condividi › Aggiungi a Home).",
    "s": "Torri degli utenti"
   }
  }

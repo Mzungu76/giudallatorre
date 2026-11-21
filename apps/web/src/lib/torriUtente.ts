@@ -41,6 +41,21 @@ export const annullaTorre = (id: string, admin: string) => call<{ ok: true }>(`/
 export const chiudiTorre = (id: string, admin: string, motivo: string, conferma: string) => call<{ ok: true }>(`/api/torri/${id}/close`, { admin, motivo, conferma });
 export const segnalaTorre = (id: string) => call<{ ok: true }>(`/api/torri/${id}/report`, { dev: dispositivo() });
 export const caricaOg = (id: string, admin: string, jpeg: Blob) => new Promise<void>((ok, ko) => { const r = new FileReader(); r.onload = () => { const s = String(r.result), i = s.indexOf(","); call(`/api/torri/${id}/og`, { admin, img: s.slice(i + 1) }).then(() => ok(), ko); }; r.onerror = () => ko(r.error); r.readAsDataURL(jpeg); });
+/** Notifiche push (alla chiusura della torre). La chiave pubblica la dà il server solo se le notifiche sono configurate (altrimenti null e la funzione resta nascosta). */
+export const chiavePush = () => call<{ chiave: string | null }>("/api/torri/push").then((r) => r.chiave).catch(() => null);
+export const pushSupportato = () => typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const u8 = (b64: string) => { const p = b64.replace(/-/g, "+").replace(/_/g, "/"), r = atob(p + "=".repeat((4 - (p.length % 4)) % 4)); return Uint8Array.from(r, (c) => c.charCodeAt(0)); };
+export const pushAttivo = (id: string) => { try { return localStorage.getItem(`gdt.push.${id}`) === "1"; } catch { return false; } };
+/** Chiede il permesso, si iscrive e lo comunica al server. Esiti: ok, negato (permesso rifiutato), errore. */
+export async function attivaPush(id: string, chiave: string): Promise<"ok" | "negato" | "errore"> {
+  try {
+    if ((await Notification.requestPermission()) !== "granted") return "negato";
+    const reg = await navigator.serviceWorker.ready, sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(chiave) }));
+    await call(`/api/torri/${id}/push`, { dev: dispositivo(), sub: sub.toJSON() });
+    try { localStorage.setItem(`gdt.push.${id}`, "1"); } catch { /* niente */ }
+    return "ok";
+  } catch { return "errore"; }
+}
 export const linkTorre = (id: string) => `${location.origin}/t/${id}`;
 
 /** «2 g 21 h», «5 h 12 min», «8 min»: tempo mancante. */

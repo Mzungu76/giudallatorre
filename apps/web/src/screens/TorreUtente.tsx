@@ -6,7 +6,8 @@ import { Terrace } from "../components/Terrace.tsx";
 import { BSheet, PhrasePill, Row } from "../components/BUi.tsx";
 import { luiTok, terracePos } from "../scene/draw.ts";
 import { useCards } from "../lib/cards.ts";
-import { adminDi, annullaTorre, chiudiTorre, confermaEta, erroreTorre, etaConfermata, linkTorre, nickTorre, resta, segnalaTorre, vediTorre, votaTorre } from "../lib/torriUtente.ts";
+import { isIOS, isStandalone } from "../lib/install.ts";
+import { adminDi, annullaTorre, attivaPush, chiavePush, pushAttivo, pushSupportato, chiudiTorre, confermaEta, erroreTorre, etaConfermata, linkTorre, nickTorre, resta, segnalaTorre, vediTorre, votaTorre } from "../lib/torriUtente.ts";
 import type { VistaTorre } from "../lib/torriUtente.ts";
 import { disegnaTorre } from "../lib/torriOg.ts";
 import { t, ts } from "../lib/testi.ts";
@@ -26,11 +27,14 @@ const frasePill = (v: VistaTorre) => ({ mode: "card", text: `Oggi ${v.verbo ?? "
 export default function TorreUtente({ id }: { id: string }) {
   const ready = useCards(), now = useNow(1000), admin = useMemo(() => adminDi(id), [id]);
   const [v, setV] = useState<VistaTorre | null>(null), [errore, setErrore] = useState<string | null>(null), [nf, setNf] = useState(false), [sel, setSel] = useState(0), [busy, setBusy] = useState(false);
-  const { sound } = useAudio(), [festa, setFesta] = useState(false), [avviso, setAvviso] = useState(false), [nickSt, setNickSt] = useState<null | { ok: boolean; testo: string }>(null), [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
+  const [chiave, setChiave] = useState<string | null>(null), [push, setPush] = useState<"idle" | "busy" | "ok" | "negato" | "errore">(() => (pushAttivo(id) ? "ok" : "idle")), { sound } = useAudio(), [festa, setFesta] = useState(false), [avviso, setAvviso] = useState(false), [nickSt, setNickSt] = useState<null | { ok: boolean; testo: string }>(null), [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
   const carica = useCallback(() => vediTorre(id, admin).then((x) => { setV(x); setNf(false); }).catch((e: { code?: string }) => { if (e?.code === "NON_TROVATA") setNf(true); else setErrore(erroreTorre(e)); }), [id, admin]);
   useEffect(() => { void carica(); }, [carica]);
   useEffect(() => { if (v?.stato === "aperta" && now >= v.chiude) void carica(); }, [now > 0 && v ? now >= v.chiude : false]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!msg) return undefined; const x = setTimeout(() => setMsg(null), 3200); return () => clearTimeout(x); }, [msg]);
+  useEffect(() => { void chiavePush().then(setChiave); }, []);
+  const iosDaInstallare = chiave !== null && isIOS() && !isStandalone(), pushPossibile = chiave !== null && pushSupportato() && !iosDaInstallare;
+  const attiva = async () => { if (!chiave || push === "busy") return; setPush("busy"); const r = await attivaPush(id, chiave); setPush(r); if (r === "ok") { toast(ts("tu.push.fatto")); try { navigator.vibrate?.(30); } catch { /* niente */ } } else toast(ts(r === "negato" ? "tu.push.negato" : "tu.push.errore")); };
   const chiudiInfo = () => { setInfo(false); try { localStorage.setItem("gdt.tuInfo", "1"); } catch { /* niente */ } };
   // la prima volta, a chi arriva da un link, la spiegazione si apre da sola (dopo la conferma dell'età)
   useEffect(() => { if (!v || v.autore || v.stato !== "aperta" || v.mioVoto != null || (v.eta >= 14 && eta < v.eta)) return; try { if (!localStorage.getItem("gdt.tuInfo")) setInfo(true); } catch { /* niente */ } }, [v?.id, eta]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -83,6 +87,7 @@ export default function TorreUtente({ id }: { id: string }) {
             <div className="tu-nick"><input value={nick || v.mioNick || ""} maxLength={20} onChange={(e) => { setNick(e.target.value); setNickSt(null); }} className={nickSt ? (nickSt.ok ? "ok" : "no") : ""} placeholder={ts("tu.nick.ph")} aria-label={ts("tu.nick.ph")} data-testid="tu-nick" />
               <Btn kind={nickSt?.ok ? "mus" : "pap"} disabled={busy} onClick={() => void (async () => { if (busy) return; setBusy(true); try { const r = await nickTorre(id, nick || v.mioNick || ""); setNickSt({ ok: true, testo: r.nick === "Anonimo" ? ts("tu.nick.anon") : ts("tu.nick.come", { nick: r.nick }) }); setNick(r.nick === "Anonimo" ? "" : r.nick); try { navigator.vibrate?.(25); } catch { /* niente */ } await carica(); } catch (e) { setNickSt({ ok: false, testo: erroreTorre(e) }); } setBusy(false); })()} style={{ fontSize: 15, padding: "8px 10px" }} testId="tu-nick-ok">{nickSt?.ok ? t("tu.nick.salvato") : t("tu.nick.salva")}</Btn></div>
             {nickSt && <div className={`tu-fb ${nickSt.ok ? "ok" : "no"}`} role="status" data-testid="tu-nick-fb">{nickSt.testo}</div>}
+            {pushPossibile && (push === "ok" ? <div className="tu-fb ok" role="status" data-testid="tu-push-ok">{t("tu.push.attive")}</div> : <Btn kind="mus" disabled={push === "busy"} onClick={() => void attiva()} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-push">{t("tu.push.btn")}</Btn>)}
             <Row><Btn kind="pap" onClick={ics} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-ics">{t("tu.ricorda")}</Btn><Btn kind="pap" onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
           </>}
           {chiusa && r && <>
@@ -93,6 +98,7 @@ export default function TorreUtente({ id }: { id: string }) {
           {v.autore && !chiusa && !chiudi && <>
             <Row><Btn onClick={() => void condividi("wa")} style={{ fontSize: 15, padding: "8px 4px" }} testId="tu-wa">{t("tu.wa")}</Btn><Btn kind="pap" onClick={() => void condividi("tg")} style={{ fontSize: 15, padding: "8px 4px" }}>{t("tu.tg")}</Btn></Row>
             <Row><Btn kind="pap" onClick={() => void condividi("copia")} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-copia">{t("tu.copia")}</Btn><Btn kind="pap" disabled={busy} onClick={() => void storia()} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-storia">{t("tu.storia")}</Btn>{typeof navigator.share === "function" && <Btn kind="pap" onClick={() => void condividi("sys")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.altro")}</Btn>}</Row>
+            {pushPossibile && (push === "ok" ? <div className="tu-fb ok" role="status">{t("tu.push.attive")}</div> : <Btn kind="pap" disabled={push === "busy"} onClick={() => void attiva()} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-push">{t("tu.push.btn.aut")}</Btn>)}
             {v.annullabile ? <Btn kind="red" disabled={busy} onClick={() => void ok(() => annullaTorre(id, admin!))} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-annulla">{t("tu.annulla", { t: tempo(v.creata + 600_000 - now) })}</Btn>
               : <Btn kind="pap" onClick={() => setChiudi("motivo")} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-chiudi">{t("tu.chiudi")}</Btn>}
           </>}
@@ -110,7 +116,9 @@ export default function TorreUtente({ id }: { id: string }) {
             <span className="tu-bell" aria-hidden="true">🔔</span>
             <h3>{t("tu.avv.t")}</h3>
             <p className="tu-gioco">{t("tu.avv.x", { t: tempo(restoMs) })}</p>
-            <Btn onClick={() => { ics(); toast(ts("tu.avv.ics.ok")); setAvviso(false); }} testId="tu-avv-ics">{t("tu.avv.ics")}</Btn>
+            {pushPossibile && <Btn disabled={push === "busy"} onClick={() => void attiva().then(() => setAvviso(false))} testId="tu-avv-push">{t("tu.push.si")}</Btn>}
+            {iosDaInstallare && <p className="tu-gioco" data-testid="tu-avv-ios">{t("tu.push.ios")}</p>}
+            <Btn kind={pushPossibile ? "pap" : "mus"} onClick={() => { ics(); toast(ts("tu.avv.ics.ok")); setAvviso(false); }} style={pushPossibile ? { fontSize: 16, padding: "9px 6px" } : undefined} testId="tu-avv-ics">{t("tu.avv.ics")}</Btn>
             <Btn kind="pap" onClick={() => { void condividi("copia"); setAvviso(false); }} style={{ fontSize: 16, padding: "9px 6px" }}>{t("tu.avv.link")}</Btn>
             <button type="button" className="linkbtn" onClick={() => setAvviso(false)} data-testid="tu-avv-no">{t("tu.avv.no")}</button>
           </div>

@@ -74,4 +74,4 @@ Fase 2 (mockup) dopo il via sul rapporto di Fase 1.
 ## Fase 10 — Torri degli utenti (progettazione, fase 1 fatta)
 - [x] Moderazione di frasi libere e nickname per fascia d'età (`docs/TORRI_UTENTE.md`)
 - [x] Creazione, link, voto e risultati; immagini social; segnalazioni; gestione dell'autore (mockup in `mockups/torri-utente.html`)
-- [ ] Notifiche push alla chiusura
+- [x] Notifiche push alla chiusura (da attivare con il segreto `VAPID_PRIVATE`: `docs/NOTIFICHE_PUSH.md`)

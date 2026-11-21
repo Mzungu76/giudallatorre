@@ -23,3 +23,6 @@ Ambienti: sviluppo = `wrangler dev` (stato in `.wrangler/`, ignorato da git); pr
 
 ## Anteprima delle pull request
 A ogni aggiornamento di una pull request (dello stesso repository) la GitHub Action `Anteprima` pubblica una **copia separata** del gioco su `https://giu-dalla-torre-anteprima.giudallatorre.workers.dev` (Worker `giu-dalla-torre-anteprima`, con le sue stanze e il suo Durable Object: il gioco vero non viene toccato). Usa gli stessi segreti del deploy. L'anteprima mostra l'ultima PR aggiornata; a ogni nuovo aggiornamento viene sovrascritta. Si può anche lanciare a mano da *Actions → Anteprima → Run workflow*.
+
+## Segreti dell'app
+`VAPID_PRIVATE` (facoltativo): attiva le notifiche push delle torri degli utenti; si imposta come segreto su ciascun Worker (gioco e anteprima). Istruzioni e limiti gratuiti: `docs/NOTIFICHE_PUSH.md`.

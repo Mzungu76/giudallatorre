@@ -16,3 +16,4 @@ Limiti noti: i limiti per IP sono in memoria dell'isolate (protezione di base); 
 
 ## Torri degli utenti
 Un voto per dispositivo (id casuale nel browser, solo l'impronta SHA-256 sul server); token dell'autore solo come impronta; limiti per IP su creazione, voti e letture; frasi e nickname moderati (`content/moderazione.json`); l'immagine social è un JPEG in base64 di al massimo ~240 KB; le torri si cancellano da sole 24 ore dopo la chiusura. Voti aggirabili cancellando i dati del browser: accettato (gioco tra amici).
+Notifiche push: la chiave privata VAPID è un segreto Cloudflare (`VAPID_PRIVATE`), mai nel repository; si accettano solo indirizzi dei servizi di push dei browser (niente richieste verso indirizzi arbitrari); la notifica non contiene la frase della torre.
