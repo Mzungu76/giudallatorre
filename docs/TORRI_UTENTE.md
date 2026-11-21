@@ -42,3 +42,7 @@ Regole nostre, nessun servizio esterno: `content/moderazione.json` (elenchi per 
 - **Regole rispetto al gioco**: voto unico per dispositivo, il segnalino e il voto dell'autore non escono mai prima della chiusura (il test lo verifica), a parità di punti vince chi ha votato prima.
 - **Notifiche push**: `worker/src/webpush.ts` (RFC 8291 + VAPID), iscrizioni nella torre, invio a lotti all'allarme di chiusura, `public/sw.js`; vedi `docs/NOTIFICHE_PUSH.md` (attivazione e limiti gratuiti).
 - **Da fare**: verifica delle espansioni possedute (come per le partite: il server si fida); archivio «le mie torri»; pulizia dei dati più vecchi se servisse.
+
+## Torre semplice e soglia dei numeri
+- **Torre «Semplice»** (predefinita) o **«Con Lui!»**, scelta nel passo «Segnalino e voto». La semplice non ha segnalino: cade la carta più votata (o tutte a pari merito); il **voto dell'autore c'è sempre** e conta come un voto. Niente classifica né nickname: si vedono la percentuale su ogni carta (anche come barre) e «Il N% ha votato la carta caduta». Con Lui! resta tutto come prima (punti, classifica, nickname). `segnalino: null` nel server.
+- **Soglia dei numeri** (`LIMITI.sogliaNumeri` = 10): sotto 10 voti non si mostra quanti hanno votato (né all'autore né nei risultati): restano le percentuali. All'autore: «Ancora nessun voto» / «Alcune persone hanno già votato» / «N voti». Il server non invia mai i conteggi assoluti.

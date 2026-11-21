@@ -5,10 +5,10 @@ import type { TestoKey } from "./testi.ts";
 export type Eta = 6 | 10 | 14 | 18;
 export type Effetto = "cade" | "noncade" | "nulli";
 export interface Riga { nick: string; punti: number; ordine: number; tu: boolean }
-export interface Risultati { conteggi: number[]; totale: number; percento: number[]; cadono: number[]; segnalinoCaduta: boolean; classifica: Riga[]; effetto: Effetto; posSegnalino: number; votoAutore: number; annullati: number }
+export interface Risultati { /** Quanti hanno votato; null se sono pochi (si mostrano solo le percentuali). */ totale: number | null; percento: number[]; cadono: number[]; /** % dei voti andata alle carte che cadono. */ indovinato: number; semplice: boolean; segnalinoCaduta: boolean; classifica: Riga[]; effetto: Effetto | null; posSegnalino: number | null; votoAutore: number; annullati: number }
 export interface VistaTorre {
-  id: string; stato: "aperta" | "chiusa" | "annullata" | "nascosta"; eta: Eta; chiude: number; creata: number; carte: string[]; numVoti: number; hasOg: boolean;
-  verbo?: "sale" | "salgono"; frase?: string; posSegnalino?: number; mioVoto?: number | null; mioNick?: string | null; autore?: boolean; annullabile?: boolean; chiusaPrima?: boolean; risultati?: Risultati; scadeDati?: number;
+  id: string; stato: "aperta" | "chiusa" | "annullata" | "nascosta"; eta: Eta; chiude: number; creata: number; carte: string[]; /** Null finché i voti sono pochi. */ numVoti: number | null; votato: boolean; semplice: boolean; hasOg: boolean;
+  verbo?: "sale" | "salgono"; frase?: string; posSegnalino?: number | null; mioVoto?: number | null; mioNick?: string | null; autore?: boolean; annullabile?: boolean; chiusaPrima?: boolean; risultati?: Risultati; scadeDati?: number;
 }
 export interface MiaTorre { id: string; admin: string; creata: number; frase: string }
 
@@ -32,7 +32,7 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
 export const erroreTorre = (e: unknown) => { const c = e instanceof TorreApiErr ? e.code : "altro"; return ts((TESTI_ERR.includes(c) ? `tu.err.${c}` : "tu.err.altro") as TestoKey); };
 const TESTI_ERR = ["CARTE", "CARTA_NON_VALIDA", "FRASE", "FRASE_VIETATA", "FRASE_ETA", "NOME_PERSONA", "SEGNALINO", "VOTO", "DURATA", "NON_TROVATA", "CHIUSA", "GIA_VOTATO", "NICK", "NON_AUTORE", "TARDI", "CONFERMA", "NON_AMMESSO", "RATE_LIMIT", "NETWORK", "PIENA"];
 
-export interface NuovaTorre { carte: string[]; frase: string; eta?: number; personaggioPubblico: boolean; segnalino: { pos: number; effetto: Effetto }; votoAutore: number; durata: "30m" | "1h" | "3h" | "12h" | "24h" | "3g" | "7g" }
+export interface NuovaTorre { carte: string[]; frase: string; eta?: number; personaggioPubblico: boolean; segnalino: { pos: number; effetto: Effetto } | null; votoAutore: number; durata: "30m" | "1h" | "3h" | "12h" | "24h" | "3g" | "7g" }
 export const creaTorre = (b: NuovaTorre) => call<{ id: string; admin: string; chiude: number; eta: Eta }>("/api/torri", b);
 export const vediTorre = (id: string, admin?: string) => call<VistaTorre>(`/api/torri/${id}/view?d=${encodeURIComponent(dispositivo())}${admin ? `&a=${encodeURIComponent(admin)}` : ""}`);
 export const votaTorre = (id: string, pos: number) => call<{ ok: true }>(`/api/torri/${id}/vote`, { dev: dispositivo(), pos });

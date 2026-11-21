@@ -27,7 +27,7 @@ export default function TorreNuova() {
   const ok = useCards(), cat = useCatalogo(), col = useCollezione();
   const [step, setStep] = useState(0), [base, setBase] = useState<string[]>([]), [carte, setCarte] = useState<string[]>([]);
   const [frase, setFrase] = useState(""), [etaScelta, setEtaScelta] = useState<number>(6), [pubb, setPubb] = useState(false), [cerca, setCerca] = useState(""), [seme, setSeme] = useState(0);
-  const [filtro, setFiltro] = useState("tutte"), [mark, setMark] = useState(0), [effetto, setEffetto] = useState<Effetto>("cade"), [voto, setVoto] = useState(0), [modo, setModo] = useState<"seg" | "voto">("seg");
+  const [filtro, setFiltro] = useState("tutte"), [lui, setLui] = useState(false), [mark, setMark] = useState(0), [effetto, setEffetto] = useState<Effetto>("cade"), [voto, setVoto] = useState(0), [modo, setModo] = useState<"seg" | "voto">("seg");
   const [durata, setDurata] = useState<(typeof DURATE)[number]>("3g"), [busy, setBusy] = useState(false), [err, setErr] = useState<string | null>(null);
   useEffect(() => { fetch("/cards/manifest.json").then((r) => r.json() as Promise<{ id: string; overlay_of?: string }[]>).then((m) => setBase(m.filter((c) => !c.overlay_of).map((c) => c.id))).catch(() => undefined); }, []);
   const mazzi = (cat?.mazzi ?? []).filter((m) => col.haMazzo(m.id));
@@ -39,14 +39,14 @@ export default function TorreNuova() {
   const fraseOk = !!v && !v.vietata && len >= 8 && len <= 80 && (v.nomiSospetti.length === 0 || pubb);
   const idee = useMemo(() => { const q = cerca.trim().toLowerCase(), l = FRASI.filter((f) => !q || f.testo.includes(q)); const o = l.length ? seme % l.length : 0; return [...l.slice(o), ...l.slice(0, o)].slice(0, 5); }, [cerca, seme]);
   const toggle = (id: string) => setCarte((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 6 ? [...c, id] : c));
-  const ready = step !== 2 || (mark > 0 && voto > 0), puoAvanti = step === 0 ? carte.length >= 3 : step === 1 ? fraseOk : step === 2 ? ready : true;
+  const ready = step !== 2 || (voto > 0 && (!lui || mark > 0)), puoAvanti = step === 0 ? carte.length >= 3 : step === 1 ? fraseOk : step === 2 ? ready : true;
   useEffect(() => { if (mark > carte.length) setMark(0); if (voto > carte.length) setVoto(0); }, [carte.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  const pick = (n: number) => { if (modo === "seg") { setMark(n); if (effetto === "nulli" && voto === n) setVoto(0); } else if (effetto === "nulli" && n === mark) setErr(ts("tu.err.nulli")); else setVoto(n); };
+  const pick = (n: number) => { if (!lui) setVoto(n); else if (modo === "seg") { setMark(n); if (effetto === "nulli" && voto === n) setVoto(0); } else if (effetto === "nulli" && n === mark) setErr(ts("tu.err.nulli")); else setVoto(n); };
   const back = () => (step > 0 ? setStep(step - 1) : navigate("/"));
   async function pubblica() {
     if (busy) return; setBusy(true); setErr(null);
     try {
-      const r = await creaTorre({ carte, frase, eta: eta > etaMin ? eta : undefined, personaggioPubblico: pubb, segnalino: { pos: mark, effetto }, votoAutore: voto, durata });
+      const r = await creaTorre({ carte, frase, eta: eta > etaMin ? eta : undefined, personaggioPubblico: pubb, segnalino: lui ? { pos: mark, effetto } : null, votoAutore: voto, durata });
       salvaMia({ id: r.id, admin: r.admin, creata: Date.now(), frase });
       const verbo = /^(i più|quelli che)\s/i.test(frase.trim()) ? "salgono" : "sale";
       try { await caricaOg(r.id, r.admin, await disegnaTorre({ carte, frase: frase.trim(), verbo, eta: r.eta, chiude: r.chiude, formato: "og" })); } catch { /* l'anteprima del link userà l'icona */ }
@@ -54,7 +54,7 @@ export default function TorreNuova() {
     } catch (e) { setErr(erroreTorre(e)); setBusy(false); }
   }
   if (step === 2) {
-    const marks = mark ? [{ pos: mark, spec: specDi(effetto) as never }] : null;
+    const marks = lui && mark ? [{ pos: mark, spec: specDi(effetto) as never }] : null;
     return (
       <Stage bg="sky" testId="tn-seg">
         {ok && <Terrace cardIds={carte} spread={carte.length > 4} selected={voto || null} marks={marks} onPick={pick} />}
@@ -62,9 +62,11 @@ export default function TorreNuova() {
           <div style={{ display: "flex", gap: 8, padding: "10px 12px 0", pointerEvents: "auto" }}><button type="button" className="bib big" onClick={back} aria-label={ts("tu.indietro")} data-testid="tn-back">‹</button></div>
           <PhrasePill phrase={{ mode: "card", text: `Oggi ${/^(i più|quelli che)\s/i.test(frase.trim()) ? "salgono" : "sale"} sulla torre ${frase.trim()}` } as never} megaName="" />
           <div className="bsp" />
-          <BSheet title={t("tu.seg.titolo")} sub={modo === "seg" ? t("tu.seg.sub.seg") : t("tu.seg.sub.voto")}>
-            <Row>{(["seg", "voto"] as const).map((m) => <Btn key={m} kind={modo === m ? "mus" : "pap"} onClick={() => setModo(m)} style={{ fontSize: 15, padding: "8px 6px" }} testId={`tn-modo-${m}`}>{t(`tu.modo.${m}` as TestoKey)}{(m === "seg" ? mark : voto) ? ` · ${m === "seg" ? mark : voto}` : ""}</Btn>)}</Row>
-            <Row>{EFFETTI.map((e) => <Btn key={e} kind={effetto === e ? "mus" : "pap"} onClick={() => { setEffetto(e); if (e === "nulli" && voto === mark) setVoto(0); }} style={{ fontSize: 15, padding: "8px 4px" }} testId={`tn-eff-${e}`}>{ts(`lui.e.${e}` as TestoKey)}</Btn>)}</Row>
+          <BSheet title={t("tu.seg.titolo")} sub={!lui ? t("tu.seg.sub.semplice") : modo === "seg" ? t("tu.seg.sub.seg") : t("tu.seg.sub.voto")}>
+            <Row>{[false, true].map((x) => <Btn key={String(x)} kind={lui === x ? "mus" : "pap"} onClick={() => { setLui(x); setModo(x ? "seg" : "voto"); }} style={{ fontSize: 15, padding: "8px 6px" }} testId={`tn-lui-${x ? "si" : "no"}`}>{t(x ? "tu.lui.si" : "tu.lui.no")}</Btn>)}</Row>
+            {lui && <Row>{(["seg", "voto"] as const).map((m) => <Btn key={m} kind={modo === m ? "mus" : "pap"} onClick={() => setModo(m)} style={{ fontSize: 15, padding: "8px 6px" }} testId={`tn-modo-${m}`}>{t(`tu.modo.${m}` as TestoKey)}{(m === "seg" ? mark : voto) ? ` · ${m === "seg" ? mark : voto}` : ""}</Btn>)}</Row>}
+            {lui && <Row>{EFFETTI.map((e) => <Btn key={e} kind={effetto === e ? "mus" : "pap"} onClick={() => { setEffetto(e); if (e === "nulli" && voto === mark) setVoto(0); }} style={{ fontSize: 15, padding: "8px 4px" }} testId={`tn-eff-${e}`}>{ts(`lui.e.${e}` as TestoKey)}</Btn>)}</Row>}
+            {!lui && voto > 0 && <p className="tn-nota" style={{ margin: 0 }}>{t("tu.riep.solo", { v: voto })}</p>}
             <Btn onClick={() => setStep(3)} disabled={!ready} testId="tn-avanti">{t("tu.avanti")}</Btn>
           </BSheet>
         </div>
@@ -118,7 +120,7 @@ export default function TorreNuova() {
             <div className="fld sec sD"><span className="lb">{t("tu.riep.lb")}</span>
               <div className="tn-riep"><b>{t("tu.frase.oggi")} {frase.trim()}</b>
                 <span>{t("tu.riep.carte", { n: carte.length })} · {t(`room.age.${eta}` as TestoKey)}</span>
-                <span>{t("tu.riep.segnalino", { s: ts(`lui.e.${effetto}` as TestoKey), p: mark, v: voto })}</span></div>
+                <span>{lui ? t("tu.riep.segnalino", { s: ts(`lui.e.${effetto}` as TestoKey), p: mark, v: voto }) : t("tu.riep.solo", { v: voto })}</span></div>
               <p className="tn-nota">{t("tu.riep.nota")}</p></div>
           </>}
         </div>

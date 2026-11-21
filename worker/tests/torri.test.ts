@@ -51,21 +51,37 @@ describe("voto, risultati e privacy", () => {
   it("dopo la scadenza non si vota più e compaiono i risultati", () => {
     const d = crea(); vota(d, "a", 3, 1_100_000);
     expect(err(() => vota(d, "b", 3, d.chiude + 1))).toBe("CHIUSA");
-    const v = vista(d, d.chiude + 1, "a") as { stato: string; risultati: { conteggi: number[]; cadono: number[] } };
-    expect(v.stato).toBe("chiusa"); expect(v.risultati.conteggi).toEqual([0, 0, 2, 0]); expect(v.risultati.cadono).toEqual([3]);
+    const v = vista(d, d.chiude + 1, "a") as { stato: string; risultati: { percento: number[]; cadono: number[]; totale: number | null } };
+    expect(v.stato).toBe("chiusa"); expect(v.risultati.percento).toEqual([0, 0, 100, 0]); expect(v.risultati.totale).toBeNull();   // pochi voti: niente numero expect(v.risultati.cadono).toEqual([3]);
   });
   it("punti come nel gioco: +2 voto giusto, CADE +4, pari punti vince chi ha votato prima, Anonimo di default", () => {
     const d = crea({ segnalino: { pos: 3, effetto: "cade" }, votoAutore: 3 });   // l'autore vota la 3
     vota(d, "a", 1, 10); vota(d, "b", 3, 20); vota(d, "c", 3, 30); vota(d, "d", 2, 40); nickname(d, "b", "Giulia");
-    const r = calcola(d, "c"); expect(r.conteggi).toEqual([1, 1, 3, 0]); expect(r.cadono).toEqual([3]); expect(r.segnalinoCaduta).toBe(true);
+    const r = calcola(d, "c"); expect(r.percento).toEqual([20, 20, 60, 0]); expect(r.indovinato).toBe(60); expect(r.cadono).toEqual([3]); expect(r.segnalinoCaduta).toBe(true);
     expect(r.classifica.map((x) => [x.nick, x.punti])).toEqual([["Giulia", 6], ["Anonimo", 6], ["Anonimo", 0], ["Anonimo", 0]]);
     expect(r.classifica[1]!.tu).toBe(true); expect(r.percento).toEqual([20, 20, 60, 0]);
+  });
+  it("torre semplice (senza segnalino): cade la più votata o tutte a pari merito; il voto dell'autore conta; niente bonus del segnalino", () => {
+    const d = crea({ segnalino: null, votoAutore: 2 }); expect(d.segnalino).toBeNull();
+    vota(d, "a", 2, 10); vota(d, "b", 3, 20); vota(d, "c", 3, 30);   // 2: autore+a = 2 voti; 3: b+c = 2 voti → pari merito, cadono entrambe
+    const r = calcola(d); expect(r.semplice).toBe(true); expect(r.cadono).toEqual([2, 3]); expect(r.percento).toEqual([0, 50, 50, 0]); expect(r.indovinato).toBe(100); expect(r.effetto).toBeNull(); expect(r.posSegnalino).toBeNull();
+    vota(d, "d", 2, 40); expect(calcola(d).cadono).toEqual([2]);
+    const v = vista(d, 1_100_000) as { posSegnalino: number | null; semplice: boolean }; expect(v.semplice).toBe(true); expect(v.posSegnalino).toBeNull();
+    expect(err(() => crea({ segnalino: null, votoAutore: 0 }))).toBe("VOTO");   // il voto dell'autore c'è sempre
+    expect(err(() => crea({ segnalino: undefined, votoAutore: 9 }))).toBe("VOTO");
+  });
+  it("sotto la soglia di voti i numeri assoluti non si mostrano (solo le percentuali); da 10 in poi sì", () => {
+    const d = crea(); for (let i = 0; i < 8; i++) vota(d, "x" + i, 3, 10 + i);   // 8 votanti + l'autore = 9 voti
+    expect((vista(d, 1_100_000) as { numVoti: number | null; votato: boolean }).numVoti).toBeNull(); expect((vista(d, 1_100_000) as { votato: boolean }).votato).toBe(true);
+    expect(calcola(d).totale).toBeNull(); vota(d, "y", 3, 50); expect(calcola(d).totale).toBe(10); expect((vista(d, 1_100_000) as { numVoti: number | null }).numVoti).toBeNull();   // 9 votanti (+ l'autore = 10 voti)
+    vota(d, "z", 3, 60); expect((vista(d, 1_100_000) as { numVoti: number | null }).numVoti).toBe(10);
+    expect(JSON.stringify(vista(d, 1_100_000))).not.toContain("conteggi");
   });
   it("NON CADE: +2 a chi vota la carta se resta su; VOTI NULLI: i voti su quella carta non contano", () => {
     const d = crea({ segnalino: { pos: 1, effetto: "noncade" }, votoAutore: 2 }); vota(d, "a", 1, 10); vota(d, "b", 2, 20); vota(d, "c", 2, 30);
     expect(calcola(d).classifica.map((x) => [x.punti])).toEqual([[2], [2], [2]]);   // b e c +2 (la carta 2 cade), a +2 (NON CADE: la carta 1 resta su)
     const n = crea({ segnalino: { pos: 1, effetto: "nulli" }, votoAutore: 2 }); vota(n, "a", 1, 10); vota(n, "b", 1, 20); vota(n, "c", 3, 30);
-    const r = calcola(n); expect(r.conteggi).toEqual([0, 1, 1, 0]); expect(r.annullati).toBe(2); expect(r.cadono).toEqual([2, 3]);
+    const r = calcola(n); expect(r.percento).toEqual([0, 50, 50, 0]); expect(r.annullati).toBe(2); expect(r.cadono).toEqual([2, 3]);
   });
 });
 

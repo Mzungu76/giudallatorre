@@ -1,5 +1,5 @@
 {
- "versione": 112,
+ "versione": 113,
  "aggiornato": "2026-11-21",
  "testi": {
   "intro.aria": {
@@ -5198,6 +5198,51 @@
   },
   "tu.push.ios": {
    "t": "Su iPhone le notifiche funzionano solo se prima aggiungi l'app alla schermata Home (Condividi › Aggiungi a Home).",
+   "s": "Torri degli utenti"
+  },
+  "tu.lui.no": {
+   "t": "Semplice",
+   "s": "Torri degli utenti",
+   "n": "Creazione: torre senza segnalino, cade la carta più votata"
+  },
+  "tu.lui.si": {
+   "t": "Con Lui!",
+   "s": "Torri degli utenti",
+   "n": "Creazione: torre con il segnalino Lui!"
+  },
+  "tu.seg.sub.semplice": {
+   "t": "Tocca la carta che butteresti giù: sarà il tuo voto, uguale per tutti. Cade la carta più votata (o tutte, a pari merito).",
+   "s": "Torri degli utenti"
+  },
+  "tu.riep.solo": {
+   "t": "Il tuo voto: carta {v} · senza segnalino",
+   "s": "Torri degli utenti"
+  },
+  "tu.vota.x.s": {
+   "t": "Tocca la carta che butteresti giù. Cade la più votata (o tutte, a pari merito). Lo scopri alla chiusura.",
+   "s": "Torri degli utenti"
+  },
+  "tu.aut.xp": {
+   "t": "Alcune persone hanno già votato: i risultati escono alla chiusura.",
+   "s": "Torri degli utenti",
+   "n": "Per l'autore, finché i voti sono pochi non si mostra il numero"
+  },
+  "tu.aut.x0": {
+   "t": "Ancora nessun voto: i risultati escono alla chiusura. Condividi la torre!",
+   "s": "Torri degli utenti"
+  },
+  "tu.ris.indovinato": {
+   "t": "Il {p}% ha votato la carta caduta",
+   "s": "Torri degli utenti",
+   "n": "Risultati di una torre semplice"
+  },
+  "tu.ris.tot": {
+   "t": "hanno votato {n} persone",
+   "s": "Torri degli utenti",
+   "n": "Compare solo quando i voti sono abbastanza"
+  },
+  "tu.info.p3s": {
+   "t": "Quando la torre chiude escono i risultati: cade la carta più votata (o tutte, a pari merito) e vedi la percentuale di voti su ogni carta.",
    "s": "Torri degli utenti"
   }
  }

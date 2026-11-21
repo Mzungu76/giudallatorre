@@ -1728,3 +1728,6 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .tc .rp-bd img{width:42px}.tc .rp-lan .rp-lr img{width:54px}
 .tc-solo .tc-bg{opacity:1 !important}.tc-solo .tc-gap{height:46%;min-height:220px}
 .tc-next{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:41;font-size:19px;padding:6px 28px}
+.tu-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.tu-bars li{display:flex;align-items:center;gap:8px;font:800 14px Nunito}.tu-bars li i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffc72c;border:3px solid #13224a;font:400 13px/18px Anton;text-align:center;font-style:normal}
+.tu-bars li u{flex:1;height:20px;border:3px solid #13224a;background:#fff;position:relative;text-decoration:none}.tu-bars li u s{position:absolute;left:0;top:0;bottom:0;background:#14a3a1}.tu-bars li.fall u s{background:#e8362b}.tu-bars li b{flex:none;width:44px;text-align:right;font:400 17px Anton}
