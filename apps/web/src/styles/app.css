@@ -1668,3 +1668,17 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .tu-p{margin:0;display:flex;gap:10px;align-items:flex-start;font:800 14px/1.3 Nunito}.tu-p i{flex:none;width:26px;height:26px;border-radius:50%;background:#ffc72c;border:3px solid #13224a;font:400 14px/20px Anton;text-align:center;font-style:normal}
 .tu-lui{display:flex;flex-direction:column;gap:8px;border:3px solid #13224a;background:#fff7e0;box-shadow:3px 3px 0 #13224a;padding:10px}
 .tu-toks{display:flex;align-items:flex-start;justify-content:space-between;gap:4px}.tu-toks figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0;text-align:center}.tu-toks figcaption{font:800 11px/1.2 Nunito}.tu-freccia{font:400 24px/58px Anton;flex:none}
+.stage>.toast{z-index:300}
+.tu-nick input.ok{border-color:#2f9e4f;box-shadow:0 0 0 3px #2f9e4f55}.tu-nick input.no{border-color:#e8362b;box-shadow:0 0 0 3px #e8362b55}
+.tu-fb{font:800 12.5px/1.3 Nunito;padding:6px 10px;border:3px solid #13224a;box-shadow:2px 2px 0 #13224a;animation:tupop .25s ease-out}.tu-fb.ok{background:#d7f5d2}.tu-fb.no{background:#ffd3cd}
+@keyframes tupop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.tu-festa{position:absolute;inset:0;z-index:260;display:grid;place-items:center;background:#0b143066;pointer-events:none;animation:tufade 1.5s ease both}
+.tu-stamp{border:6px solid #e8362b;background:#f4e3bdf5;color:#e8362b;padding:12px 18px 10px;font:400 44px/.95 Anton;text-transform:uppercase;text-align:center;box-shadow:6px 6px 0 #13224a;animation:tustamp .55s cubic-bezier(.2,1.6,.4,1) both}
+.tu-stamp small{display:block;font:800 13px/1.3 Nunito;color:#13224a;text-transform:none;margin-top:6px}
+@keyframes tustamp{0%{transform:rotate(-8deg) scale(3);opacity:0}60%{transform:rotate(-6deg) scale(.94);opacity:1}100%{transform:rotate(-6deg) scale(1)}}
+@keyframes tufade{0%,80%{opacity:1}100%{opacity:0}}
+.tu-avv .tu-sheet{animation:turise .45s cubic-bezier(.2,1.2,.4,1) both;text-align:center;align-items:stretch}
+@keyframes turise{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.tu-bell{font-size:44px;line-height:1;align-self:center;display:inline-block;transform-origin:50% 8%;animation:tubell 1.1s ease-in-out .4s 2}
+@keyframes tubell{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}35%{transform:rotate(-16deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.tu-stamp,.tu-avv .tu-sheet,.tu-bell,.tu-fb{animation:none}}

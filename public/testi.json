@@ -1,5 +1,5 @@
 {
- "versione": 107,
+ "versione": 108,
  "aggiornato": "2026-11-20",
  "testi": {
   "intro.aria": {
@@ -4235,10 +4235,6 @@
    "t": "Salva",
    "s": "Torri degli utenti"
   },
-  "tu.nick.ok": {
-   "t": "Nome salvato",
-   "s": "Torri degli utenti"
-  },
   "tu.ricorda": {
    "t": "Ricordamelo",
    "s": "Torri degli utenti",
@@ -4562,6 +4558,53 @@
   },
   "tu.info.nulli": {
    "t": "i voti su quella carta non contano",
+   "s": "Torri degli utenti"
+  },
+  "tu.nick.salvato": {
+   "t": "Salvato ✓",
+   "s": "Torri degli utenti",
+   "n": "Il pulsante del nickname dopo il salvataggio"
+  },
+  "tu.nick.come": {
+   "t": "Comparirai in classifica come {nick}.",
+   "s": "Torri degli utenti"
+  },
+  "tu.nick.anon": {
+   "t": "Comparirai in classifica come Anonimo.",
+   "s": "Torri degli utenti"
+  },
+  "tu.festa.t": {
+   "t": "Voto registrato!",
+   "s": "Torri degli utenti",
+   "n": "Timbro che compare subito dopo il voto"
+  },
+  "tu.festa.x": {
+   "t": "Il segnalino lo scopri alla chiusura.",
+   "s": "Torri degli utenti"
+  },
+  "tu.avv.t": {
+   "t": "Vuoi sapere com'è finita?",
+   "s": "Torri degli utenti",
+   "n": "Finestra che chiede, dopo il voto, se avvisare alla chiusura della torre"
+  },
+  "tu.avv.x": {
+   "t": "I risultati escono alla chiusura, tra {t}. Ti serve un promemoria?",
+   "s": "Torri degli utenti"
+  },
+  "tu.avv.ics": {
+   "t": "Aggiungi un promemoria",
+   "s": "Torri degli utenti"
+  },
+  "tu.avv.ics.ok": {
+   "t": "Promemoria scaricato: aprilo per aggiungerlo al calendario",
+   "s": "Torri degli utenti"
+  },
+  "tu.avv.link": {
+   "t": "Copia il link per tornare",
+   "s": "Torri degli utenti"
+  },
+  "tu.avv.no": {
+   "t": "No, ci torno io",
    "s": "Torri degli utenti"
   }
  }

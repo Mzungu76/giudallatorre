@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Stage, Btn, Toast, navigate, useNow, useStage } from "../ui.tsx";
+import { Stage, Btn, Toast, FAST, navigate, useNow, useStage } from "../ui.tsx";
+import { useAudio } from "../lib/audio.ts";
+import { sfx } from "../lib/sfx.ts";
 import { Terrace } from "../components/Terrace.tsx";
 import { BSheet, PhrasePill, Row } from "../components/BUi.tsx";
 import { luiTok, terracePos } from "../scene/draw.ts";
@@ -24,7 +26,7 @@ const frasePill = (v: VistaTorre) => ({ mode: "card", text: `Oggi ${v.verbo ?? "
 export default function TorreUtente({ id }: { id: string }) {
   const ready = useCards(), now = useNow(1000), admin = useMemo(() => adminDi(id), [id]);
   const [v, setV] = useState<VistaTorre | null>(null), [errore, setErrore] = useState<string | null>(null), [nf, setNf] = useState(false), [sel, setSel] = useState(0), [busy, setBusy] = useState(false);
-  const [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
+  const { sound } = useAudio(), [festa, setFesta] = useState(false), [avviso, setAvviso] = useState(false), [nickSt, setNickSt] = useState<null | { ok: boolean; testo: string }>(null), [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
   const carica = useCallback(() => vediTorre(id, admin).then((x) => { setV(x); setNf(false); }).catch((e: { code?: string }) => { if (e?.code === "NON_TROVATA") setNf(true); else setErrore(erroreTorre(e)); }), [id, admin]);
   useEffect(() => { void carica(); }, [carica]);
   useEffect(() => { if (v?.stato === "aperta" && now >= v.chiude) void carica(); }, [now > 0 && v ? now >= v.chiude : false]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -76,10 +78,11 @@ export default function TorreUtente({ id }: { id: string }) {
         <PhrasePill phrase={frasePill(v)} megaName="" />
         <div className="bsp" />
         <BSheet title={titolo} sub={chiusa && v.scadeDati ? t("tu.ris.scade", { t: tempo(v.scadeDati - now) }) : vota ? t("tu.vota.x") : v.autore ? t("tu.aut.x", { n: v.numVoti }) : t("tu.dopo.x", { t: tempo(restoMs) })}>
-          {vota && <Btn kind="red" disabled={!sel || busy} onClick={() => void ok(() => votaTorre(id, sel))} testId="tu-conferma">{t("tu.vota.ok")}<small>{t("tu.vota.nota")}</small></Btn>}
+          {vota && <Btn kind="red" disabled={!sel || busy} onClick={() => void ok(async () => { await votaTorre(id, sel); sfx.stamp(sound); try { navigator.vibrate?.(40); } catch { /* niente */ } if (FAST) setAvviso(true); else { setFesta(true); setTimeout(() => { setFesta(false); setAvviso(true); }, 1500); } })} testId="tu-conferma">{t("tu.vota.ok")}<small>{t("tu.vota.nota")}</small></Btn>}
           {!vota && !chiusa && !v.autore && <>
-            <div className="tu-nick"><input value={nick || v.mioNick || ""} maxLength={20} onChange={(e) => setNick(e.target.value)} placeholder={ts("tu.nick.ph")} aria-label={ts("tu.nick.ph")} data-testid="tu-nick" />
-              <Btn kind="pap" disabled={busy} onClick={() => void ok(async () => { await nickTorre(id, nick || v.mioNick || ""); toast(ts("tu.nick.ok")); })} style={{ fontSize: 15, padding: "8px 10px" }} testId="tu-nick-ok">{t("tu.nick.salva")}</Btn></div>
+            <div className="tu-nick"><input value={nick || v.mioNick || ""} maxLength={20} onChange={(e) => { setNick(e.target.value); setNickSt(null); }} className={nickSt ? (nickSt.ok ? "ok" : "no") : ""} placeholder={ts("tu.nick.ph")} aria-label={ts("tu.nick.ph")} data-testid="tu-nick" />
+              <Btn kind={nickSt?.ok ? "mus" : "pap"} disabled={busy} onClick={() => void (async () => { if (busy) return; setBusy(true); try { const r = await nickTorre(id, nick || v.mioNick || ""); setNickSt({ ok: true, testo: r.nick === "Anonimo" ? ts("tu.nick.anon") : ts("tu.nick.come", { nick: r.nick }) }); setNick(r.nick === "Anonimo" ? "" : r.nick); try { navigator.vibrate?.(25); } catch { /* niente */ } await carica(); } catch (e) { setNickSt({ ok: false, testo: erroreTorre(e) }); } setBusy(false); })()} style={{ fontSize: 15, padding: "8px 10px" }} testId="tu-nick-ok">{nickSt?.ok ? t("tu.nick.salvato") : t("tu.nick.salva")}</Btn></div>
+            {nickSt && <div className={`tu-fb ${nickSt.ok ? "ok" : "no"}`} role="status" data-testid="tu-nick-fb">{nickSt.testo}</div>}
             <Row><Btn kind="pap" onClick={ics} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-ics">{t("tu.ricorda")}</Btn><Btn kind="pap" onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
           </>}
           {chiusa && r && <>
@@ -98,6 +101,21 @@ export default function TorreUtente({ id }: { id: string }) {
           {!v.autore && <button type="button" className="linkbtn" onClick={() => { if (segn) { void segnalaTorre(id).then(() => toast(ts("tu.segnalata"))).catch(fallita); setSegn(false); } else setSegn(true); }} data-testid="tu-segnala">{segn ? t("tu.segnala.conf") : t("tu.segnala")}</button>}
         </BSheet>
       </div>
+      {festa && (
+        <div className="tu-festa" data-testid="tu-festa" role="status"><div className="tu-stamp">{t("tu.festa.t")}<small>{t("tu.festa.x")}</small></div></div>
+      )}
+      {avviso && !festa && (
+        <div className="tu-over tu-avv" data-testid="tu-avviso" onClick={() => setAvviso(false)}>
+          <div className="tu-sheet" role="dialog" aria-label={ts("tu.avv.t")} onClick={(e) => e.stopPropagation()}>
+            <span className="tu-bell" aria-hidden="true">🔔</span>
+            <h3>{t("tu.avv.t")}</h3>
+            <p className="tu-gioco">{t("tu.avv.x", { t: tempo(restoMs) })}</p>
+            <Btn onClick={() => { ics(); toast(ts("tu.avv.ics.ok")); setAvviso(false); }} testId="tu-avv-ics">{t("tu.avv.ics")}</Btn>
+            <Btn kind="pap" onClick={() => { void condividi("copia"); setAvviso(false); }} style={{ fontSize: 16, padding: "9px 6px" }}>{t("tu.avv.link")}</Btn>
+            <button type="button" className="linkbtn" onClick={() => setAvviso(false)} data-testid="tu-avv-no">{t("tu.avv.no")}</button>
+          </div>
+        </div>
+      )}
       {info && (
         <div className="tu-over" data-testid="tu-info-sheet" onClick={chiudiInfo}>
           <div className="tu-sheet" role="dialog" aria-label={ts("tu.info.t")} onClick={(e) => e.stopPropagation()}>
