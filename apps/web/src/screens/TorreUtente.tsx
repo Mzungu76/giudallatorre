@@ -24,11 +24,14 @@ const frasePill = (v: VistaTorre) => ({ mode: "card", text: `Oggi ${v.verbo ?? "
 export default function TorreUtente({ id }: { id: string }) {
   const ready = useCards(), now = useNow(1000), admin = useMemo(() => adminDi(id), [id]);
   const [v, setV] = useState<VistaTorre | null>(null), [errore, setErrore] = useState<string | null>(null), [nf, setNf] = useState(false), [sel, setSel] = useState(0), [busy, setBusy] = useState(false);
-  const [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
+  const [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
   const carica = useCallback(() => vediTorre(id, admin).then((x) => { setV(x); setNf(false); }).catch((e: { code?: string }) => { if (e?.code === "NON_TROVATA") setNf(true); else setErrore(erroreTorre(e)); }), [id, admin]);
   useEffect(() => { void carica(); }, [carica]);
   useEffect(() => { if (v?.stato === "aperta" && now >= v.chiude) void carica(); }, [now > 0 && v ? now >= v.chiude : false]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!msg) return undefined; const x = setTimeout(() => setMsg(null), 3200); return () => clearTimeout(x); }, [msg]);
+  const chiudiInfo = () => { setInfo(false); try { localStorage.setItem("gdt.tuInfo", "1"); } catch { /* niente */ } };
+  // la prima volta, a chi arriva da un link, la spiegazione si apre da sola (dopo la conferma dell'età)
+  useEffect(() => { if (!v || v.autore || v.stato !== "aperta" || v.mioVoto != null || (v.eta >= 14 && eta < v.eta)) return; try { if (!localStorage.getItem("gdt.tuInfo")) setInfo(true); } catch { /* niente */ } }, [v?.id, eta]); // eslint-disable-line react-hooks/exhaustive-deps
   const toast = (s: string) => setMsg(s);
   const fallita = (e: unknown) => toast(erroreTorre(e));
   const ok = async (f: () => Promise<unknown>) => { if (busy) return; setBusy(true); try { await f(); await carica(); } catch (e) { fallita(e); } setBusy(false); };
@@ -69,7 +72,7 @@ export default function TorreUtente({ id }: { id: string }) {
       {ready && <Terrace cardIds={v.carte} spread={n > 4} selected={chiusa ? null : vota ? sel || null : mioVoto} marks={marks} sink={chiusa && r ? r.cadono : undefined} onPick={vota ? (p) => setSel(p) : undefined} />}
       {chiusa && r && <Percentuali n={n} pct={r.percento} cadono={r.cadono} />}
       <div className="bl">
-        <div className="tu-top" style={{ pointerEvents: "auto" }}><span className="chip" data-testid="tu-stato">{chiusa ? t("tu.chiusa") : t("tu.chiude", { t: tempo(restoMs) })}</span>{v.eta >= 10 && <span className="tu-age sm">{v.eta}+</span>}</div>
+        <div className="tu-top" style={{ pointerEvents: "auto" }}><span className="chip" data-testid="tu-stato">{chiusa ? t("tu.chiusa") : t("tu.chiude", { t: tempo(restoMs) })}</span><span className="tu-dx">{v.eta >= 10 && <span className="tu-age sm">{v.eta}+</span>}<button type="button" className="tu-ib" onClick={() => setInfo(true)} aria-label={ts("tu.info.aria")} data-testid="tu-info">i</button></span></div>
         <PhrasePill phrase={frasePill(v)} megaName="" />
         <div className="bsp" />
         <BSheet title={titolo} sub={chiusa && v.scadeDati ? t("tu.ris.scade", { t: tempo(v.scadeDati - now) }) : vota ? t("tu.vota.x") : v.autore ? t("tu.aut.x", { n: v.numVoti }) : t("tu.dopo.x", { t: tempo(restoMs) })}>
@@ -95,6 +98,17 @@ export default function TorreUtente({ id }: { id: string }) {
           {!v.autore && <button type="button" className="linkbtn" onClick={() => { if (segn) { void segnalaTorre(id).then(() => toast(ts("tu.segnalata"))).catch(fallita); setSegn(false); } else setSegn(true); }} data-testid="tu-segnala">{segn ? t("tu.segnala.conf") : t("tu.segnala")}</button>}
         </BSheet>
       </div>
+      {info && (
+        <div className="tu-over" data-testid="tu-info-sheet" onClick={chiudiInfo}>
+          <div className="tu-sheet" role="dialog" aria-label={ts("tu.info.t")} onClick={(e) => e.stopPropagation()}>
+            <h3>{t("tu.info.t")}</h3>
+            <ol>{[1, 2, 3, 4].map((k) => <li key={k}><i>{k}</i><span>{t(`tu.info.p${k}` as TestoKey)}</span></li>)}</ol>
+            <p className="tu-gioco">{t("tu.info.gioco")}</p>
+            <Btn onClick={chiudiInfo} testId="tu-info-ok">{t("tu.info.ok")}</Btn>
+            <Row><Btn kind="pap" onClick={() => navigate("/")} style={{ fontSize: 15, padding: "8px 4px" }} testId="tu-info-gioco">{t("tu.info.scopri")}</Btn><Btn kind="pap" onClick={() => navigate("/torri/nuova")} style={{ fontSize: 15, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
+          </div>
+        </div>
+      )}
       <Toast text={msg} />
     </Stage>
   );

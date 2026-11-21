@@ -1,5 +1,5 @@
 {
- "versione": 104,
+ "versione": 105,
  "aggiornato": "2026-11-20",
  "testi": {
   "intro.aria": {
@@ -4508,6 +4508,44 @@
   },
   "tu.durata.12h": {
    "t": "12 ore",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.aria": {
+   "t": "Come funziona",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.t": {
+   "t": "Come funziona",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.p1": {
+   "t": "Leggi la frase in alto e guarda le carte sulla torre: ogni carta è un personaggio.",
+   "s": "Torri degli utenti",
+   "n": "Pagina della torre: spiegazione per chi arriva da un link"
+  },
+  "tu.info.p2": {
+   "t": "Tocca la carta che butteresti giù dalla torre e conferma. Il voto è segreto e non si cambia.",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.p3": {
+   "t": "Sulla torre c'è un segnalino coperto, messo da chi l'ha creata (CADE, NON CADE o VOTI NULLI!): lo scopri a torre chiusa.",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.p4": {
+   "t": "Quando la torre chiude escono i risultati: cade la carta più votata. Fai punti se voti la carta che cade o se azzecchi il segnalino.",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.gioco": {
+   "t": "Giù dalla Torre è il party game da giocare con gli amici, a distanza o allo stesso tavolo: ognuno gioca un personaggio, si vota chi cade e si ride. Gratis, senza account.",
+   "s": "Torri degli utenti",
+   "n": "Presentazione del gioco per chi arriva da un link"
+  },
+  "tu.info.ok": {
+   "t": "Ho capito, si vota!",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.scopri": {
+   "t": "Scopri il gioco",
    "s": "Torri degli utenti"
   }
  }
