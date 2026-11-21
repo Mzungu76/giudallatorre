@@ -16,16 +16,23 @@ const ETA = [6, 10, 14, 18] as const, DURATE = ["24h", "3g", "7g"] as const, EFF
 const specDi = (e: Effetto) => ({ slot: "s", k: 1, pts: e === "cade" ? 4 : e === "noncade" ? 2 : 0, effect: e });
 const FRASI = (frasiBase.frasi as { testo: string; verbo: string; eta: string }[]).map((f) => ({ testo: f.testo, eta: parseInt(f.eta, 10) }));
 
+/** Le carte scelte, nell'ordine della torre: miniature numerate (toccandole si tolgono, se `togli` c'è). */
+function Scelte({ carte, ok, togli }: { carte: string[]; ok: boolean; togli?: (id: string) => void }) {
+  if (!carte.length) return null;
+  return <div className="tn-strip" data-testid="tn-scelte" role="list" aria-label={ts("tu.strip.aria")}>{carte.map((id, i) => <button key={id} type="button" role="listitem" className="tn-s" disabled={!togli} onClick={() => togli?.(id)} aria-label={ts("tu.carta.aria", { id })} style={ok ? { backgroundImage: `url(${cardFull(id)})` } : undefined}><b>{i + 1}</b></button>)}</div>;
+}
+
 /** Creazione di una torre da condividere (docs/TORRI_UTENTE.md): carte, frase, segnalino e voto, durata. */
 export default function TorreNuova() {
   const ok = useCards(), cat = useCatalogo(), col = useCollezione();
   const [step, setStep] = useState(0), [base, setBase] = useState<string[]>([]), [carte, setCarte] = useState<string[]>([]);
   const [frase, setFrase] = useState(""), [etaScelta, setEtaScelta] = useState<number>(6), [pubb, setPubb] = useState(false), [cerca, setCerca] = useState(""), [seme, setSeme] = useState(0);
-  const [mark, setMark] = useState(0), [effetto, setEffetto] = useState<Effetto>("cade"), [voto, setVoto] = useState(0), [modo, setModo] = useState<"seg" | "voto">("seg");
+  const [filtro, setFiltro] = useState("tutte"), [mark, setMark] = useState(0), [effetto, setEffetto] = useState<Effetto>("cade"), [voto, setVoto] = useState(0), [modo, setModo] = useState<"seg" | "voto">("seg");
   const [durata, setDurata] = useState<(typeof DURATE)[number]>("3g"), [busy, setBusy] = useState(false), [err, setErr] = useState<string | null>(null);
   useEffect(() => { fetch("/cards/manifest.json").then((r) => r.json() as Promise<{ id: string; overlay_of?: string }[]>).then((m) => setBase(m.filter((c) => !c.overlay_of).map((c) => c.id))).catch(() => undefined); }, []);
   const mazzi = (cat?.mazzi ?? []).filter((m) => col.haMazzo(m.id));
   const tutte = useMemo(() => [...mazzi.flatMap((m) => Array.from({ length: m.carte }, (_, i) => `${m.id}-c${String(i + 1).padStart(2, "0")}`)), ...base], [base, mazzi.map((m) => m.id).join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lista = useMemo(() => (filtro === "tutte" ? tutte : filtro === "base" ? tutte.filter((id) => /^p\d\d-i\d\d$/.test(id)) : tutte.filter((id) => id.startsWith(`${filtro}-c`))), [tutte, filtro]);
   const noti = useMemo(() => nomiNoti((cat?.mazzi ?? []).flatMap((m) => m.nomi ?? [])), [cat]);
   const v = useMemo(() => (frase.trim() ? verificaFrase(frase, 18, { nomiNoti: noti }) : null), [frase, noti]);
   const etaMin = v?.etaMin ?? 6, eta = Math.max(etaScelta, etaMin), len = frase.trim().length;
@@ -76,10 +83,13 @@ export default function TorreNuova() {
         <div className="fbody">
           {step === 0 && <div className="fld sec sB">
             <span className="lb">{t("tu.carte.lb", { n: carte.length })}</span>
-            <div className="tn-grid" data-testid="tn-carte">{tutte.map((id) => { const i = carte.indexOf(id); return <button key={id} type="button" className={`tn-c${i >= 0 ? " on" : ""}`} aria-pressed={i >= 0} aria-label={ts("tu.carta.aria", { id })} onClick={() => toggle(id)} style={ok ? { backgroundImage: `url(${cardFull(id)})` } : undefined} data-testid={`tn-c-${id}`}>{i >= 0 && <b>{i + 1}</b>}</button>; })}</div>
+            <div className="tn-chips" role="tablist" aria-label={ts("tu.filtro.aria")} data-testid="tn-filtri">{([["tutte", ts("tu.filtro.tutte")], ["base", ts("tu.filtro.base")], ...mazzi.map((m) => [m.id, m.nome])] as [string, string][]).map(([k, nome]) => <button key={k} type="button" role="tab" aria-selected={filtro === k} className={filtro === k ? "on" : ""} onClick={() => setFiltro(k)} data-testid={`tn-f-${k}`}>{nome}</button>)}</div>
+            <Scelte carte={carte} ok={ok} togli={toggle} />
+            <div className="tn-grid" data-testid="tn-carte">{lista.map((id) => { const i = carte.indexOf(id); return <button key={id} type="button" className={`tn-c${i >= 0 ? " on" : ""}`} aria-pressed={i >= 0} aria-label={ts("tu.carta.aria", { id })} onClick={() => toggle(id)} style={ok ? { backgroundImage: `url(${cardFull(id)})` } : undefined} data-testid={`tn-c-${id}`}>{i >= 0 && <b>{i + 1}</b>}</button>; })}</div>
             <p className="tn-nota">{t("tu.carte.nota")}</p>
           </div>}
           {step === 1 && <>
+            <div className="fld sec sB"><span className="lb">{t("tu.strip.lb")}</span><Scelte carte={carte} ok={ok} /></div>
             <div className="fld sec sC">
               <span className="lb">{t("tu.frase.lb")}</span>
               <div className="phr-fixed">{t("tu.frase.oggi")}</div>

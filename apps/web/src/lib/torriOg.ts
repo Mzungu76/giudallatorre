@@ -1,5 +1,6 @@
 import { cardFull, loadCards } from "./cards.ts";
 import { ts } from "./testi.ts";
+import { scenaTorre } from "./torriScena.ts";
 
 /**
  * Immagini da condividere di una torre (disegnate sul telefono dell'autore): 1200×630 per l'anteprima del link, 1080×1920 per storie e stato.
@@ -34,12 +35,20 @@ export async function disegnaTorre(o: { carte: string[]; frase: string; verbo: s
     const fs = og ? 30 : 50, x = og ? 40 : 50, w = og ? 540 : W - 100; c.font = `800 ${fs}px Nunito, sans-serif`; const testo = ts("tu.og.frase", { verbo: o.verbo, frase: o.frase }), rl = righe(c, testo, w - 36).slice(0, 4), h = rl.length * fs * 1.3 + fs;
     c.fillStyle = RED; c.strokeStyle = NV; c.lineWidth = 6; c.shadowColor = NV; c.shadowOffsetX = 8; c.shadowOffsetY = 8; c.fillRect(x, yb, w, h); c.shadowColor = "transparent"; c.strokeRect(x, yb, w, h); fine = yb + h; c.fillStyle = "#fff"; c.textBaseline = "top"; rl.forEach((r, i) => c.fillText(r, x + 18, yb + fs * 0.5 + i * fs * 1.3));
   }
-  // terrazza di pietra con le carte: a destra nel formato largo, sotto il testo nella storia
+  // la torre vera dell'app (a destra nel formato largo, sotto il testo nella storia); se il browser non riesce, terrazza semplificata con le carte
   {
-    const bottomTesto = o.formato === "og" ? 0 : fine;
-    const tx = og ? 640 : 60, ty = og ? 40 : bottomTesto + 50, tw = og ? 520 : W - 120, th = og ? 550 : H - 240 - ty; c.fillStyle = "#e9d29a"; c.strokeStyle = NV; c.lineWidth = 8; c.beginPath(); c.roundRect(tx, ty, tw, th, 36); c.fill(); c.stroke();
-    const cols = n <= 4 ? 2 : 3, rows = Math.ceil(n / cols), pad = og ? 24 : 34, cwMax = (tw - (cols + 1) * pad) / cols, cwAlt = (th - (rows + 1) * pad) / rows / 1.5, cw = Math.min(cwMax, cwAlt), ch = cw * 1.5, gx = (tw - cols * cw) / (cols + 1), gy = (th - rows * ch) / (rows + 1);
-    imgs.forEach((im, i) => carta(c, im, tx + gx + (i % cols) * (cw + gx), ty + gy + Math.floor(i / cols) * (ch + gy), cw, ((i % 3) - 1) * 0.05, i + 1));
+    let scena: HTMLCanvasElement | null = null;
+    try { scena = await scenaTorre(o.carte, og ? { y0: 232, h: 626, s: 1, bankTop: 792 } : { y0: 232, h: 560, s: 1.9, bankTop: 764 }); } catch { scena = null; }
+    if (scena) {
+      const x = og ? 760 : (W - scena.width) / 2, y = og ? 2 : fine + 30; c.save(); c.strokeStyle = NV; c.lineWidth = 8; c.beginPath(); c.roundRect(x, y, scena.width, scena.height, 24); c.clip(); c.drawImage(scena, x, y); c.restore();
+      c.strokeStyle = NV; c.lineWidth = 8; c.beginPath(); c.roundRect(x, y, scena.width, scena.height, 24); c.stroke();
+    }
+    if (!scena) {
+      const bottomTesto = og ? 0 : fine;
+      const tx = og ? 640 : 60, ty = og ? 40 : bottomTesto + 50, tw = og ? 520 : W - 120, th = og ? 550 : H - 240 - ty; c.fillStyle = "#e9d29a"; c.strokeStyle = NV; c.lineWidth = 8; c.beginPath(); c.roundRect(tx, ty, tw, th, 36); c.fill(); c.stroke();
+      const cols = n <= 4 ? 2 : 3, rows = Math.ceil(n / cols), pad = og ? 24 : 34, cwMax = (tw - (cols + 1) * pad) / cols, cwAlt = (th - (rows + 1) * pad) / rows / 1.5, cw = Math.min(cwMax, cwAlt), ch = cw * 1.5, gx = (tw - cols * cw) / (cols + 1), gy = (th - rows * ch) / (rows + 1);
+      imgs.forEach((im, i) => carta(c, im, tx + gx + (i % cols) * (cw + gx), ty + gy + Math.floor(i / cols) * (ch + gy), cw, ((i % 3) - 1) * 0.05, i + 1));
+    }
   }
   // età e scadenza
   const quando = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(o.chiude)), by = og ? H - 70 : H - 150;

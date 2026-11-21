@@ -1,5 +1,5 @@
 {
- "versione": 102,
+ "versione": 103,
  "aggiornato": "2026-11-20",
  "testi": {
   "intro.aria": {
@@ -4471,6 +4471,28 @@
   "tu.err.PIENA": {
    "t": "Questa torre ha raggiunto il numero massimo di voti.",
    "s": "Torri degli utenti: errori"
+  },
+  "tu.filtro.aria": {
+   "t": "Mazzi",
+   "s": "Torri degli utenti",
+   "n": "Nome accessibile della fila di filtri dei mazzi"
+  },
+  "tu.filtro.tutte": {
+   "t": "Tutte",
+   "s": "Torri degli utenti"
+  },
+  "tu.filtro.base": {
+   "t": "Base",
+   "s": "Torri degli utenti"
+  },
+  "tu.strip.aria": {
+   "t": "Le carte scelte",
+   "s": "Torri degli utenti"
+  },
+  "tu.strip.lb": {
+   "t": "Le tue carte",
+   "s": "Torri degli utenti",
+   "n": "Sopra la frase: le carte scelte, per sceglierla con in mente i personaggi"
   }
  }
 }
