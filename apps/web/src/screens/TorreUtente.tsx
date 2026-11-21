@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Stage, Btn, Toast, navigate, useNow, useStage } from "../ui.tsx";
 import { Terrace } from "../components/Terrace.tsx";
 import { BSheet, PhrasePill, Row } from "../components/BUi.tsx";
-import { terracePos } from "../scene/draw.ts";
+import { luiTok, terracePos } from "../scene/draw.ts";
 import { useCards } from "../lib/cards.ts";
 import { adminDi, annullaTorre, chiudiTorre, confermaEta, erroreTorre, etaConfermata, linkTorre, nickTorre, resta, segnalaTorre, vediTorre, votaTorre } from "../lib/torriUtente.ts";
 import type { VistaTorre } from "../lib/torriUtente.ts";
@@ -102,7 +102,16 @@ export default function TorreUtente({ id }: { id: string }) {
         <div className="tu-over" data-testid="tu-info-sheet" onClick={chiudiInfo}>
           <div className="tu-sheet" role="dialog" aria-label={ts("tu.info.t")} onClick={(e) => e.stopPropagation()}>
             <h3>{t("tu.info.t")}</h3>
-            <ol>{[1, 2, 3, 4].map((k) => <li key={k}><i>{k}</i><span>{t(`tu.info.p${k}` as TestoKey)}</span></li>)}</ol>
+            <p className="tu-p"><i>1</i><span>{t("tu.info.p1")}</span></p>
+            <div className="tu-lui" data-testid="tu-info-lui">
+              <p className="tu-p"><i>2</i><span><b>{t("tu.info.seg.t")}</b> {t("tu.info.seg.x")}</span></p>
+              <div className="tu-toks">
+                <figure><span dangerouslySetInnerHTML={{ __html: luiTok(null, 58, true) }} /><figcaption>{t("tu.info.coperto")}</figcaption></figure>
+                <span className="tu-freccia" aria-hidden="true">→</span>
+                {(["cade", "noncade", "nulli"] as const).map((e) => <figure key={e}><span dangerouslySetInnerHTML={{ __html: luiTok(specDi(e), 58) }} /><figcaption>{t(`tu.info.${e}` as TestoKey)}</figcaption></figure>)}
+              </div>
+            </div>
+            <p className="tu-p"><i>3</i><span>{t("tu.info.p3")}</span></p>
             <p className="tu-gioco">{t("tu.info.gioco")}</p>
             <Btn onClick={chiudiInfo} testId="tu-info-ok">{t("tu.info.ok")}</Btn>
             <Row><Btn kind="pap" onClick={() => navigate("/")} style={{ fontSize: 15, padding: "8px 4px" }} testId="tu-info-gioco">{t("tu.info.scopri")}</Btn><Btn kind="pap" onClick={() => navigate("/torri/nuova")} style={{ fontSize: 15, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>

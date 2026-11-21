@@ -1,5 +1,5 @@
 {
- "versione": 105,
+ "versione": 107,
  "aggiornato": "2026-11-20",
  "testi": {
   "intro.aria": {
@@ -4519,24 +4519,16 @@
    "s": "Torri degli utenti"
   },
   "tu.info.p1": {
-   "t": "Leggi la frase in alto e guarda le carte sulla torre: ogni carta è un personaggio.",
+   "t": "Guarda le carte e la frase, tocca chi butteresti giù e conferma. Il voto è segreto e non si cambia.",
    "s": "Torri degli utenti",
    "n": "Pagina della torre: spiegazione per chi arriva da un link"
   },
-  "tu.info.p2": {
-   "t": "Tocca la carta che butteresti giù dalla torre e conferma. Il voto è segreto e non si cambia.",
-   "s": "Torri degli utenti"
-  },
   "tu.info.p3": {
-   "t": "Sulla torre c'è un segnalino coperto, messo da chi l'ha creata (CADE, NON CADE o VOTI NULLI!): lo scopri a torre chiusa.",
-   "s": "Torri degli utenti"
-  },
-  "tu.info.p4": {
-   "t": "Quando la torre chiude escono i risultati: cade la carta più votata. Fai punti se voti la carta che cade o se azzecchi il segnalino.",
+   "t": "Alla chiusura cade la carta più votata: fai +2 se l'hai votata. Poi si vede la classifica.",
    "s": "Torri degli utenti"
   },
   "tu.info.gioco": {
-   "t": "Giù dalla Torre è il party game da giocare con gli amici, a distanza o allo stesso tavolo: ognuno gioca un personaggio, si vota chi cade e si ride. Gratis, senza account.",
+   "t": "Giù dalla Torre: il party game da giocare con gli amici. Gratis, senza account.",
    "s": "Torri degli utenti",
    "n": "Presentazione del gioco per chi arriva da un link"
   },
@@ -4546,6 +4538,30 @@
   },
   "tu.info.scopri": {
    "t": "Scopri il gioco",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.seg.t": {
+   "t": "Il segnalino Lui!",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.seg.x": {
+   "t": "Chi ha creato la torre l'ha posato coperto su una carta. Sotto c'è uno di questi tre; lo scopri a torre chiusa.",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.coperto": {
+   "t": "Coperto: così lo vedi ora",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.cade": {
+   "t": "+4 a chi l'ha votata, se la carta cade",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.noncade": {
+   "t": "+2 a chi l'ha votata, se la carta resta",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.nulli": {
+   "t": "i voti su quella carta non contano",
    "s": "Torri degli utenti"
   }
  }
