@@ -26,8 +26,8 @@ export interface TerraceProps {
 /** La terrazza vista dall'alto: carte intere su piedini neri, gettoni sopra. Disegno dal mockup approvato. */
 export function Terrace(p: TerraceProps) {
   const { ts, ty, H } = useStage(), n = p.cardIds.length, openPersona = usePersona();
-  // il banco di nuvole spunta a ~215 px dal fondo dello schermo (il pannello sta sotto): la y va riportata nelle coordinate dello strato, scalato e spostato
-  const bankTop = Math.round((H - 215 - 300 - ty) / ts + 300), base = useMemo(() => terraceBaseHtml(bankTop), [bankTop]);
+  // il banco di nuvole sta verso la base dello schermo (a ~150 px dal fondo) e comunque sotto le due finestre del fusto (che finiscono a y 784 nello strato): la y si riporta nelle coordinate dello strato, scalato e spostato
+  const bankTop = Math.round(Math.max(840, (H - 150 - 300 - ty) / ts + 300)), base = useMemo(() => terraceBaseHtml(bankTop), [bankTop]);
   const sky = useMemo(() => skyLifeHtml(!FAST), []), gulls = useMemo(() => (FAST ? "" : gabbianiHtml()), []);
   const pos = useMemo(() => terracePos(n, p.spread), [n, p.spread]);
   const urls = useMemo(() => p.cardIds.map(cardFull), [p.cardIds.join("|")]); // eslint-disable-line react-hooks/exhaustive-deps
