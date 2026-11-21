@@ -46,6 +46,7 @@ describe("voto, risultati e privacy", () => {
     expect(err(() => vota(d, "a", 3, 1_100_001))).toBe("GIA_VOTATO"); expect(err(() => vota(d, "b", 9, 1_100_002))).toBe("VOTO");
     const v = vista(d, 1_200_000, "a") as Record<string, unknown>;
     expect(v.stato).toBe("aperta"); expect(v.mioVoto).toBe(2); expect(v.posSegnalino).toBe(1); expect(v).not.toHaveProperty("risultati");
+    expect(JSON.stringify(v)).not.toContain("percento"); expect(JSON.stringify(v)).not.toContain("indovinato"); expect(JSON.stringify(vista(d, 1_200_000, undefined, true))).not.toContain("percento");   // nemmeno all'autore, finché la torre è aperta
     expect(JSON.stringify(v)).not.toContain("votoAutore"); expect(JSON.stringify(v)).not.toContain("effetto"); expect(JSON.stringify(v)).not.toContain('"dev"');
   });
   it("dopo la scadenza non si vota più e compaiono i risultati", () => {
