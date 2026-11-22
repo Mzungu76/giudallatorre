@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../apps/web/src/styles/app.css">
+<style>
+html,body{height:auto}body{overflow:auto;display:block;background:#23232a;color:#fff;padding:0 16px 60px;font-family:Nunito,system-ui,sans-serif}
+#root{display:block}
+header.g{padding:18px 0 6px}header.g h1{font:400 34px/1 Anton;color:#ffc72c}header.g p{opacity:.8;font-size:14px;max-width:860px;margin-top:6px;line-height:1.45}
+.mrow{display:flex;flex-wrap:wrap;gap:30px;margin-top:18px;align-items:flex-start}
+.mbeat{width:390px}.mbeat h3{font:400 20px/1.1 Anton;color:#ffc72c;text-transform:uppercase;margin-top:10px}.mbeat p{font-size:13px;opacity:.85;line-height:1.45;margin-top:4px}
+.mph{width:390px;height:844px;border-radius:44px;border:9px solid #07070b;overflow:hidden;position:relative;box-shadow:0 24px 60px #000a}
+.stg{position:absolute;left:0;top:0;width:372px;height:826px;overflow:hidden;background:#f4e3bd;color:#13224a}.stg>*{position:absolute}
+.stg .sky,.stg .skyg,.stg .skyh{inset:0}
+.torre{left:var(--tl,52px);top:var(--tt,322px);width:var(--tw,261px);z-index:6}
+.nu{left:0;top:0;width:372px;height:826px;overflow:hidden;pointer-events:none;z-index:2}
+.nu .sk-cloud,.nu .sk-bird{position:absolute}
+.banco{left:0;z-index:9}
+.fr{inset:0;pointer-events:none;border-radius:35px;box-shadow:inset 0 0 0 5px #13224a,inset 0 0 0 9px #f4e3bd,inset 0 0 0 13px #13224a;z-index:50}
+.ib{position:absolute;width:42px;height:42px;border-radius:50%;border:3px solid #13224a;background:#fff7e0;box-shadow:0 3px 0 #13224a;display:grid;place-items:center;font-size:19px;z-index:30;color:#13224a}
+.ib.y{background:#ffc72c}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font:400 14px/1 Anton;text-transform:uppercase;color:#13224a;letter-spacing:.02em}
+.tile i{width:58px;height:58px;border-radius:50%;border:3px solid #13224a;background:#fff7e0;box-shadow:0 4px 0 #13224a;display:grid;place-items:center;font-size:25px;font-style:normal}
+.tile b{background:#fff7e0;border:2px solid #13224a;padding:2px 6px;font-weight:400;box-shadow:2px 2px 0 #13224a}
+.tile.y i{background:#ffc72c}
+.tile em{position:absolute;right:-6px;top:-10px;transform:rotate(8deg);background:#e8362b;color:#fff;font:400 11px/1 Anton;padding:3px 6px;border:2px solid #13224a;font-style:normal;letter-spacing:.05em}
+.sheetm{background:#f4e3bd;border:4px solid #13224a;border-radius:22px 22px 0 0;z-index:40;padding:10px 16px 18px}
+.grab{width:46px;height:6px;border-radius:9px;background:#13224a55;margin:0 auto 8px}
+.menu{background:#fff7e0;border:3px solid #13224a;box-shadow:4px 5px 0 #13224a;padding:6px;z-index:45;display:flex;flex-direction:column}
+.menu div{display:flex;gap:10px;align-items:center;padding:8px 10px;font:800 15px Nunito}
+.credit{top:186px}
+</style></head><body>
+<header class="g"><h1>Giù dalla Torre – Home (3 proposte)</h1>
+<p>Obiettivo: più respiro per la torre. La Home di oggi ha 6 pulsanti e 5 icone; qui i due pulsanti importanti restano grandi e il resto passa in un'icona/pannello. Tutte le proposte hanno <b>nuvole in cielo</b>, il <b>banco di nuvole</b> in basso e gli <b>uccellini</b> (come nelle schermate di gioco), e i <b>tre personaggi sopra la torre cambiano a ogni apertura</b>.</p></header>
+<div class="mrow" id="r"></div>
+<script src="home-assets/frammenti.js"></script>
+<script>
+Promise.resolve(window.FRAMMENTI).then(F=>{
+const CH=["p05-i01","p05-i02","p05-i03","p02-i04","p06-i03","p08-i02","p11-i03","p09-i04","p01-i05"];
+const pick=(k)=>[0,1,2].map(i=>CH[(k*3+i)%CH.length]);
+const logo=`<div class="logo"><div class="l1">GIÙ</div><div class="l2">DALLA</div><div class="l3">TORRE!</div></div>`;
+const chars=(k,y=0)=>{const c=pick(k);return `<img class="cut stk" alt="" src="../public/cutouts/${c[0]}.webp" style="position:absolute;height:136px;left:66px;top:${283+y}px;z-index:5"><img class="cut stk" alt="" src="../public/cutouts/${c[1]}.webp" style="position:absolute;height:148px;left:134px;top:${262+y}px;z-index:5"><img class="cut stk" alt="" src="../public/cutouts/${c[2]}.webp" style="position:absolute;height:136px;left:212px;top:${283+y}px;z-index:5">`};
+const cielo=`<div class="nu">${F.cielo}</div>`;
+const banco=(top)=>`<div class="banco" style="top:${top}px;width:372px;height:260px;overflow:hidden">${F.banco.replace('top:0px','top:0px')}</div>`;
+const sc=(inner,bg)=>`<div class="mph"><div class="stg"><div class="sky"></div><div class="skyg"></div><div class="skyh"></div>${cielo}${inner}<div class="fr"></div></div></div>`;
+const beat=(inner,h,p)=>{const d=document.createElement("div");d.className="mbeat";d.innerHTML=sc(inner)+`<h3>${h}</h3><p>${p}</p>`;document.getElementById("r").appendChild(d)};
+const sound=`<div class="ib" style="left:12px;top:14px">🔊</div>`;
+/* A: pulito — 2 pulsanti + dock di 4 icone */
+beat(`${sound}<div class="ib y" style="right:12px;top:14px;width:auto;border-radius:99px;padding:0 14px;font:400 15px Anton;letter-spacing:.04em;gap:6px">☰ MENU</div>${logo}<div class="credit">Un gioco di <b>D. Mansetti</b></div>
+${chars(0,-6)}<img class="torre" alt="" src="../public/scene/tower_pop.webp" style="--tl:36px;--tt:316px;--tw:300px">
+${banco(690)}
+<div class="bt" style="left:22px;right:22px;top:672px;z-index:20;font-size:27px;padding:14px 12px;background:#ffc72c">Crea partita</div>
+<div class="bt red" style="left:22px;right:22px;top:742px;z-index:20;font-size:23px;padding:11px 12px">Entra con un codice</div>
+<div style="left:14px;right:14px;top:560px;z-index:20;display:flex;justify-content:space-around"><div class="tile y"><i>⚡</i><b>Flash</b></div><div class="tile y"><i>🏰</i><b>Del giorno</b><em>NUOVA</em></div><div class="tile"><i>🗼</i><b>Crea torre</b></div><div class="tile"><i>🎮</i><b>Da solo</b></div></div>`,
+"A · Dock di icone con didascalia","Due pulsanti grandi in basso (Crea partita, Entra con un codice). Sopra, una fila di 4 modalità come icone rotonde con nome: Flash, Torre del giorno (col bollino «Nuova!»), Crea una torre, Gioca da solo. In alto restano suono e un solo pulsante «Menu» che raccoglie statistiche, condividi, installa, espansioni e «Come si gioca».");
+/* B: pannello a scorrimento */
+beat(`${sound}<div class="ib" style="right:12px;top:14px">☰</div><div class="ib y" style="right:62px;top:14px">📦</div>${logo}<div class="credit">Un gioco di <b>D. Mansetti</b></div>
+${chars(1,12)}<img class="torre" alt="" src="../public/scene/tower_pop.webp" style="--tl:36px;--tt:334px;--tw:300px">
+${banco(700)}
+<div class="sheetm" style="left:0;right:0;top:568px;height:260px"><div class="grab"></div>
+<div class="bt" style="font-size:27px;padding:13px 12px;background:#ffc72c;margin-top:4px">Crea partita</div>
+<div class="bt red" style="font-size:23px;padding:11px 12px;margin-top:10px">Entra con un codice</div>
+<div style="display:flex;gap:8px;margin-top:14px"><div class="bt pap" style="flex:1;font-size:15px;padding:9px 4px;position:relative">⚡ Flash</div><div class="bt" style="flex:1;font-size:15px;padding:9px 4px;position:relative;background:#ffc72c">🏰 Del giorno<span style="position:absolute;right:-6px;top:-12px;transform:rotate(8deg);background:#e8362b;color:#fff;font:400 11px/1 Anton;padding:3px 6px;border:2px solid #13224a">NUOVA</span></div></div>
+<div style="text-align:center;margin-top:10px;font:400 15px Anton;letter-spacing:.05em;text-transform:uppercase">▲ Altri modi di giocare</div></div>`,
+"B · Pannello in basso a scorrimento","Un pannello (come quelli di gioco) con i due pulsanti principali e le due modalità più amate: Flash e Torre del giorno. Tirandolo su compaiono Crea una torre, Gioca da solo e Come si gioca. In alto due icone: espansioni (in giallo) e menu.");
+/* C: tutto sotto la torre, hamburger */
+beat(`<div class="ib" style="left:12px;top:14px">🔊</div>${logo}<div class="credit">Un gioco di <b>D. Mansetti</b></div>
+${chars(2,40)}<img class="torre" alt="" src="../public/scene/tower_pop.webp" style="--tl:26px;--tt:360px;--tw:320px">
+${banco(716)}
+<div style="left:20px;right:20px;top:590px;z-index:20;display:flex;flex-direction:column;gap:10px">
+<div class="bt" style="font-size:27px;padding:14px 12px;background:#ffc72c">Crea partita</div>
+<div style="display:flex;gap:10px"><div class="bt red" style="flex:1;font-size:19px;padding:12px 6px">Entra con codice</div><div class="bt pap" style="width:70px;font-size:24px;padding:10px 0">⋯</div></div></div>
+<div class="menu" style="left:20px;right:20px;top:300px;display:none"></div>
+<div class="ib y" style="right:12px;top:14px;width:auto;border-radius:99px;padding:0 12px;font:400 14px Anton;gap:5px">🏰 DEL GIORNO<i style="position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#e8362b;border:2px solid #13224a"></i></div>`,
+"C · Due pulsanti e «⋯»","Solo due pulsanti, nel punto più basso: Crea partita e Entra con codice, più un «⋯» che apre l'elenco di tutto il resto (Flash, Crea una torre, Da solo, Come si gioca, statistiche, espansioni, condividi, installa). La Torre del giorno è l'unica icona in alto a destra, con il pallino rosso quando c'è una nuova. La torre ha più spazio possibile.");
+});
+</script></body></html>
