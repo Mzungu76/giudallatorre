@@ -7,6 +7,8 @@ import { t } from "../lib/testi.ts";
 /** Dove stanno le tre carte sulla terrazza (mezze nascoste dalla parete della torre) e come sono inclinate. */
 export const POSTI_HOME = [{ x: 64, y: 262, w: 86, r: -5 }, { x: 146, y: 244, w: 94, r: 2 }, { x: 228, y: 262, w: 86, r: 5 }] as const;
 const ORDINE = [1, 0, 2];
+/** Di quanto la carta viene scagliata di lato quando cade: sempre fuori dalla sagoma della torre. */
+const SPINTA = [-150, 190, 150];
 
 /** Tutte le carte: base e quelle di ogni espansione pubblicata (a prescindere da quelle possedute). */
 async function tutteLeCarte(): Promise<string[]> {
@@ -40,10 +42,10 @@ export default function HomeCarte() {
   return (
     <div className="hc" data-testid="home-carte" aria-hidden="true">
       {slot.map((s, i) => { const p = POSTI_HOME[i]!, h = Math.round(p.w * 1.5), lato = i === 0 ? -1 : 1; return (
-        <div key={s.k} className={`hc-c ${s.fase}`} style={{ left: p.x, top: p.y, width: p.w, height: h, backgroundImage: `url(${cardFull(s.id)})`, "--r": `${p.r}deg`, "--s": lato } as React.CSSProperties}>
+        <div key={s.k} className={`hc-c ${s.fase}`} style={{ left: p.x, top: p.y, width: p.w, height: h, backgroundImage: `url(${cardFull(s.id)})`, "--r": `${p.r}deg`, "--s": lato, "--dx": `${SPINTA[i]}px` } as React.CSSProperties}>
           <i>{i + 1}</i>
         </div>); })}
-      {slot.map((s, i) => { const p = POSTI_HOME[i]!; return s.fase === "cade" ? <span key={`a${s.k}`} className="hc-aah" style={{ left: p.x + p.w / 2 - 52, top: p.y - 10, "--s": i === 0 ? -1 : 1 } as React.CSSProperties}>{t("fall.aaah")}</span> : null; })}
+      {slot.map((s, i) => { const p = POSTI_HOME[i]!; return s.fase === "cade" ? <span key={`a${s.k}`} className="hc-aah" style={{ left: p.x + p.w / 2 - 52, top: p.y - 10, "--s": SPINTA[i]! < 0 ? -1 : 1, "--dx": `${SPINTA[i]}px` } as React.CSSProperties}>{t("fall.aaah")}</span> : null; })}
     </div>
   );
 }

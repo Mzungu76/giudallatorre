@@ -4,6 +4,7 @@ import { IntroSlides } from "../components/Intro.tsx";
 import HomeTools from "../components/HomeTools.tsx";
 import { t } from "../lib/testi.ts";
 import { dayId, loadTorre, nuovaTorre } from "../lib/torre.ts";
+import GameIcon from "../components/GameIcon.tsx";
 import HomeCarte, { POSTI_HOME } from "../components/HomeCarte.tsx";
 import { Uccelli } from "../components/Uccelli.tsx";
 import { skyLifeHtml, cloudBankHtml } from "../scene/clouds.ts";
@@ -25,10 +26,10 @@ export default function Home() {
         <img alt="" src="/scene/tower_pop.webp" style={{ position: "absolute", left: 36, top: 316, width: 300, zIndex: 6 }} />
       </HomeScena>
       <div className="home-dock" data-testid="home-dock">
-        <button type="button" className="hd" onClick={() => navigate("/crea?flash=1")} data-testid="go-flash"><i>⚡</i><b>{t("home.flash")}</b></button>
-        <button type="button" className={`hd y${nuova ? " tn" : ""}`} onClick={() => navigate("/torre")} data-testid="go-torre"><i>🏰</i><b>{t("home.t.giorno")}</b>{nuova && <em data-testid="torre-nuova">{t("home.torre.nuova")}</em>}</button>
-        <button type="button" className="hd" onClick={() => navigate("/torri/nuova")} data-testid="go-torri-utente"><i>🗼</i><b>{t("home.t.torre")}</b></button>
-        <button type="button" className="hd" onClick={() => navigate("/crea?solo=1")} data-testid="go-solo"><i>🎮</i><b>{t("home.t.solo")}</b></button>
+        <button type="button" className="hd" onClick={() => navigate("/crea?flash=1")} data-testid="go-flash"><i><GameIcon name="fulmine" size={38} /></i><b>{t("home.flash")}</b></button>
+        <button type="button" className={`hd y${nuova ? " tn" : ""}`} onClick={() => navigate("/torre")} data-testid="go-torre"><i><GameIcon name="torre" size={38} /></i><b>{t("home.t.giorno")}</b>{nuova && <em data-testid="torre-nuova">{t("home.torre.nuova")}</em>}</button>
+        <button type="button" className="hd" onClick={() => navigate("/torri/nuova")} data-testid="go-torri-utente"><i><GameIcon name="muratore" size={38} /></i><b>{t("home.t.torre")}</b></button>
+        <button type="button" className="hd" onClick={() => navigate("/crea?solo=1")} data-testid="go-solo"><i><GameIcon name="pedina" size={38} /></i><b>{t("home.t.solo")}</b></button>
       </div>
       <div className="home-btns">
         <Btn onClick={() => navigate("/crea")} testId="go-create">{t("home.crea")}</Btn>
