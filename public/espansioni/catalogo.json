@@ -1,7 +1,702 @@
 {
- "versione": 7,
- "aggiornato": "2026-11-21",
+ "versione": 8,
+ "aggiornato": "2026-11-22",
  "mazzi": [
+  {
+   "id": "cosbottesp1",
+   "nome": "Botte spaziali",
+   "colore": "#13224a",
+   "prezzo": "€ 2,99",
+   "stato": "vendita",
+   "novita": true,
+   "descrizione": "I 27 migliori Cosplayer recuperati alla peggior fiera spaziale di settore!",
+   "personaggi": 27,
+   "frasi": 18,
+   "anteprima": 6,
+   "scatola": [
+    4,
+    1,
+    23
+   ],
+   "esempio": "Oggi sale sulla torre chi si crede invincibile solo perché ha un'arma luminosa.",
+   "cartella": "/espansioni/cosbottesp1/",
+   "carte": 27,
+   "frasiMegafono": [
+    {
+     "id": "COSBOTTESP1-01",
+     "testo": "chi si crede invincibile solo perché ha un'arma luminosa.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-02",
+     "testo": "i più teatrali quando devono dire una cosa semplice.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-03",
+     "testo": "quelli che si offendono se qualcuno li contraddice.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-04",
+     "testo": "chi sarebbe il peggior compagno di viaggio in una lunga trasferta.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-05",
+     "testo": "i più pronti a cambiare squadra per una promessa di potere.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-06",
+     "testo": "chi sostiene di non aver bisogno di nessuno, ma chiede aiuto ogni cinque minuti.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-07",
+     "testo": "quelli che parlano per enigmi quando basterebbe un sì o un no.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-08",
+     "testo": "i più coraggiosi solo quando gli altri stanno guardando.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-09",
+     "testo": "chi lasceresti da solo a fare la guardia di notte.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-10",
+     "testo": "quelli che si credono eroi ma scappano al primo guaio.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-11",
+     "testo": "i più leali, ma solo finché conviene.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-12",
+     "testo": "chi darebbe la colpa al pilota dopo aver sbagliato strada.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-13",
+     "testo": "i più convinti di avere sempre ragione, anche quando perdono.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "10+"
+    },
+    {
+     "id": "COSBOTTESP1-14",
+     "testo": "chi sostiene che il lato oscuro sia solo un malinteso.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "COSBOTTESP1-15",
+     "testo": "quelli che minacciano il mondo intero per una questione d'orgoglio.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "COSBOTTESP1-16",
+     "testo": "i più affascinanti, ma impossibili da fidarsi.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    },
+    {
+     "id": "COSBOTTESP1-17",
+     "testo": "chi sarebbe il peggior capo in una giornata storta.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "COSBOTTESP1-18",
+     "testo": "i più freddi con i nemici e ancora più freddi con gli amici.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "14+"
+    }
+   ],
+   "etichette": {
+    "carte": [
+     {
+      "tipi": {
+       "nerd": 3,
+       "vanitoso": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "spettacolo": 3,
+       "vanita": 2,
+       "tecnologia": 1,
+       "gioco": 1,
+       "feste": 1,
+       "social": 1
+      },
+      "ruoli": [
+       "nerd"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "nerd": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "spettacolo": 2,
+       "vanita": 3,
+       "moda": 2,
+       "cultura": 1,
+       "corpo": 1,
+       "feste": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "coraggioso": 2,
+       "nerd": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "coraggio": 2,
+       "gioco": 1,
+       "feste": 1
+      },
+      "ruoli": [
+       "nerd"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "vanitoso": 2,
+       "eccentrico": 2
+      },
+      "temi": {
+       "spettacolo": 2,
+       "vanita": 2,
+       "tecnologia": 1,
+       "feste": 1,
+       "caos": 1,
+       "cultura": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "guru": 3,
+       "nerd": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "spettacolo": 2,
+       "vanita": 2,
+       "vecchiaia": 1,
+       "tecnologia": 1,
+       "cultura": 1,
+       "feste": 1
+      },
+      "ruoli": [
+       "guru",
+       "nerd"
+      ],
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "pigro": 1,
+       "eccentrico": 2
+      },
+      "temi": {
+       "vecchiaia": 3,
+       "spettacolo": 2,
+       "tecnologia": 1,
+       "cultura": 1,
+       "pigrizia": 1,
+       "vanita": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "nerd": 2,
+       "testardo": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "spettacolo": 2,
+       "vanita": 1,
+       "moda": 2,
+       "gioco": 1,
+       "rabbia": 1
+      },
+      "ruoli": [
+       "nerd",
+       "atleta"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "vanitoso": 2,
+       "coraggioso": 1
+      },
+      "temi": {
+       "spettacolo": 3,
+       "vanita": 2,
+       "gioco": 1,
+       "tecnologia": 1,
+       "amicizia": 1,
+       "feste": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "giacca_pelle"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "nerd": 2,
+       "coraggioso": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "tecnologia": 1,
+       "mezzi": 1,
+       "moda": 2,
+       "coraggio": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "casco",
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "eccentrico": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "spettacolo": 2,
+       "moda": 2,
+       "imbarazzo": 2,
+       "vanita": 1,
+       "feste": 1,
+       "gioco": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "pantofole",
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "rabbioso": 3,
+       "pigro": 2,
+       "cinico": 1
+      },
+      "temi": {
+       "pigrizia": 3,
+       "rabbia": 2,
+       "animali": 2,
+       "casa": 2,
+       "tecnologia": 2
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "pantofole"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "vanitoso": 2,
+       "eccentrico": 2
+      },
+      "temi": {
+       "spettacolo": 3,
+       "vanita": 2,
+       "moda": 2,
+       "tecnologia": 1,
+       "imbarazzo": 2,
+       "gioco": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "maschera",
+       "capelli_colorati"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "arrogante": 2,
+       "nerd": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "cultura": 2,
+       "cibo": 1,
+       "fiducia": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "coraggioso": 2,
+       "nerd": 3
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "coraggio": 2,
+       "gioco": 1,
+       "moda": 1,
+       "rabbia": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "rabbioso": 3,
+       "drammatico": 2,
+       "testardo": 2
+      },
+      "temi": {
+       "rabbia": 3,
+       "caos": 2,
+       "spettacolo": 2,
+       "imbarazzo": 1,
+       "gioco": 1
+      },
+      "ruoli": [
+       "nerd"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "festaiolo": 1,
+       "mangione": 2
+      },
+      "temi": {
+       "cibo": 3,
+       "feste": 2,
+       "spettacolo": 2,
+       "vanita": 1,
+       "natura": 1,
+       "fumo": 1
+      },
+      "ruoli": [
+       "cuoco",
+       "nerd"
+      ],
+      "aspetto": [
+       "maschera",
+       "casco",
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "pigro": 3,
+       "mangione": 3,
+       "festaiolo": 2
+      },
+      "temi": {
+       "pigrizia": 3,
+       "cibo": 2,
+       "alcol": 2,
+       "feste": 2,
+       "animali": 1,
+       "spettacolo": 1
+      }
+     },
+     {
+      "tipi": {
+       "arrogante": 3,
+       "ambizioso": 2,
+       "rabbioso": 1
+      },
+      "temi": {
+       "politica": 2,
+       "lavoro": 2,
+       "carriera": 1,
+       "vanita": 1,
+       "legge": 1,
+       "tecnologia": 1
+      },
+      "ruoli": [
+       "manager"
+      ],
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "nerd": 2,
+       "arrogante": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "spettacolo": 2,
+       "vanita": 2,
+       "rabbia": 2,
+       "gioco": 1,
+       "imbarazzo": 1
+      },
+      "ruoli": [
+       "atleta",
+       "nerd"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "arrogante": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "moda": 3,
+       "spettacolo": 2,
+       "feste": 1,
+       "corpo": 1
+      },
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "eccentrico": 2,
+       "pigro": 1
+      },
+      "temi": {
+       "spettacolo": 2,
+       "tecnologia": 1,
+       "cibo": 1,
+       "vanita": 1,
+       "feste": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "coraggioso": 2,
+       "arrogante": 1
+      },
+      "temi": {
+       "spettacolo": 3,
+       "gioco": 2,
+       "vanita": 2,
+       "coraggio": 2,
+       "rabbia": 1,
+       "tecnologia": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "eccentrico": 2,
+       "goffo": 1
+      },
+      "temi": {
+       "spettacolo": 2,
+       "tecnologia": 2,
+       "imbarazzo": 3,
+       "vanita": 1,
+       "caos": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "occhiali",
+       "casco"
+      ]
+     },
+     {
+      "tipi": {
+       "ansioso": 3,
+       "nerd": 2,
+       "goffo": 1
+      },
+      "temi": {
+       "imbarazzo": 3,
+       "tecnologia": 2,
+       "spettacolo": 2,
+       "coraggio": 1,
+       "caos": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "festaiolo": 1,
+       "nerd": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "moda": 2,
+       "feste": 1,
+       "seduzione": 1,
+       "corpo": 1
+      }
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "vanitoso": 2,
+       "coraggioso": 1
+      },
+      "temi": {
+       "spettacolo": 2,
+       "vanita": 2,
+       "tecnologia": 1,
+       "feste": 1,
+       "imbarazzo": 1,
+       "coraggio": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "occhiali_sole",
+       "casco",
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "coraggioso": 2,
+       "genitore": 2
+      },
+      "temi": {
+       "spettacolo": 3,
+       "vanita": 2,
+       "bambini": 2,
+       "coraggio": 2,
+       "feste": 1,
+       "tecnologia": 1
+      },
+      "ruoli": [
+       "genitore",
+       "guardia"
+      ],
+      "aspetto": [
+       "casco",
+       "maschera"
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "cosplaysuper",
    "nome": "Cosplay Super 1",
