@@ -88,7 +88,7 @@ check("la partita arriva alla classifica finale", await vis("final"));
 console.log("Home: «Come si gioca» apre il tutorial; regolamento dal menu in partita");
 await p.goto(BASE + "/"); await p.waitForSelector('[data-testid="home"]');
 await p.evaluate(() => { localStorage.setItem("gdt.nochar", "1"); localStorage.setItem("gdt.mega", "off"); });
-await p.click('[data-testid="go-how"]'); await p.waitForSelector('[data-testid="intro-slides"]');
+await p.click('[data-testid="go-menu"]'); await p.click('[data-testid="go-how"]'); await p.waitForSelector('[data-testid="intro-slides"]');
 check("«Come si gioca» porta al tutorial (non al regolamento)", !(await vis("howto")));
 await p.click('[data-testid="intro-skip"]');
 await p.click('[data-testid="go-solo"]'); await p.fill("#nick", "Io"); await p.click('[data-testid="wiz-next"]'); await p.click('[data-testid="create-submit"]');

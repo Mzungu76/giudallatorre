@@ -1,5 +1,5 @@
 {
- "versione": 113,
+ "versione": 115,
  "aggiornato": "2026-11-21",
  "testi": {
   "intro.aria": {
@@ -1051,10 +1051,6 @@
   },
   "home.entra": {
    "t": "Entra con un codice",
-   "s": "Home"
-  },
-  "home.solo": {
-   "t": "Gioca da solo",
    "s": "Home"
   },
   "home.come": {
@@ -3049,10 +3045,6 @@
    "s": "Home",
    "n": "Partita di due turni, con amici o bot"
   },
-  "home.torre": {
-   "t": "Torre del giorno",
-   "s": "Home"
-  },
   "fm.flash.sopra": {
    "t": "Flash · due turni",
    "s": "Crea partita"
@@ -4508,11 +4500,6 @@
    "s": "Partita: turno normale",
    "n": "Compare sotto la frase libera se contiene parole per un pubblico più grande di quello della stanza"
   },
-  "tu.home.crea": {
-   "t": "Crea una torre",
-   "s": "Home",
-   "n": "Pulsante in Home: crea una torre da condividere"
-  },
   "tu.sopra": {
    "t": "La tua torre",
    "s": "Creazione",
@@ -5244,6 +5231,30 @@
   "tu.info.p3s": {
    "t": "Quando la torre chiude escono i risultati: cade la carta più votata (o tutte, a pari merito) e vedi la percentuale di voti su ogni carta.",
    "s": "Torri degli utenti"
+  },
+  "home.menu": {
+   "t": "Menu",
+   "s": "Home",
+   "n": "Pulsante in alto a destra: statistiche, espansioni, condividi, installa, come si gioca"
+  },
+  "home.menu.aria": {
+   "t": "Apri il menu",
+   "s": "Home"
+  },
+  "home.t.giorno": {
+   "t": "Del giorno",
+   "s": "Home",
+   "n": "Sotto l'icona della Torre del giorno"
+  },
+  "home.t.torre": {
+   "t": "Crea torre",
+   "s": "Home",
+   "n": "Sotto l'icona «Crea una torre»"
+  },
+  "home.t.solo": {
+   "t": "Da solo",
+   "s": "Home",
+   "n": "Sotto l'icona «Gioca da solo»"
   }
  }
 }
