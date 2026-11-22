@@ -28,8 +28,8 @@ export default function Home() {
       <div className="home-dock" data-testid="home-dock">
         <button type="button" className="hd" onClick={() => navigate("/crea?flash=1")} data-testid="go-flash"><i><GameIcon name="fulmine" size={38} /></i><b>{t("home.flash")}</b></button>
         <button type="button" className={`hd y${nuova ? " tn" : ""}`} onClick={() => navigate("/torre")} data-testid="go-torre"><i><GameIcon name="torre" size={38} /></i><b>{t("home.t.giorno")}</b>{nuova && <em data-testid="torre-nuova">{t("home.torre.nuova")}</em>}</button>
-        <button type="button" className="hd" onClick={() => navigate("/torri/nuova")} data-testid="go-torri-utente"><i><GameIcon name="muratore" size={38} /></i><b>{t("home.t.torre")}</b></button>
-        <button type="button" className="hd" onClick={() => navigate("/crea?solo=1")} data-testid="go-solo"><i><GameIcon name="pedina" size={38} /></i><b>{t("home.t.solo")}</b></button>
+        <button type="button" className="hd" onClick={() => navigate("/torri/nuova")} data-testid="go-torri-utente"><i><GameIcon name="costruisci" size={38} /></i><b>{t("home.t.torre")}</b></button>
+        <button type="button" className="hd" onClick={() => navigate("/crea?solo=1")} data-testid="go-solo"><i><GameIcon name="solo" size={38} /></i><b>{t("home.t.solo")}</b></button>
       </div>
       <div className="home-btns">
         <Btn onClick={() => navigate("/crea")} testId="go-create">{t("home.crea")}</Btn>
