@@ -1761,3 +1761,12 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .addbots{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font:800 12px Nunito;color:var(--navy)}
 .abot{font:400 13px/1 Anton;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);background:#fff7e0;border:3px solid var(--navy);border-radius:999px;box-shadow:0 3px 0 var(--navy);padding:6px 11px;cursor:pointer}
 .abot:active{transform:translateY(2px);box-shadow:0 1px 0 var(--navy)}
+
+/* Crea partita: «Con chi giochi?» e impostazioni nascoste */
+.wcho{display:flex;flex-direction:column;gap:12px;margin-bottom:6px}
+.wchoice{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border:3px solid var(--navy);border-radius:16px;background:#fff7e0;box-shadow:0 4px 0 var(--navy);color:var(--navy);cursor:pointer}
+.wchoice b{font:400 24px/1.1 Anton;letter-spacing:.03em;text-transform:uppercase}
+.wchoice small{font:800 13px/1.3 Nunito}
+.wchoice.on{background:var(--mus);box-shadow:0 4px 0 var(--navy),0 0 0 3px #fff inset}
+.wchoice:active{transform:translateY(2px);box-shadow:0 2px 0 var(--navy)}
+.wmore{align-self:center;margin:8px 0;background:none;border:0;font:800 14px Nunito;color:var(--navy);text-decoration:underline;cursor:pointer;padding:8px}

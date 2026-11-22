@@ -1,5 +1,5 @@
 {
- "versione": 116,
+ "versione": 117,
  "aggiornato": "2026-11-22",
  "testi": {
   "intro.aria": {
@@ -1387,10 +1387,6 @@
    "t": "Più bot",
    "s": "Crea / entra in partita"
   },
-  "fm.bot.nessuno": {
-   "t": "Nessuno",
-   "s": "Crea / entra in partita"
-  },
   "fm.bot.n": {
    "t": "{n} bot",
    "s": "Crea / entra in partita"
@@ -1890,11 +1886,6 @@
    "t": "Chi sei?",
    "s": "Crea la partita (passi)",
    "n": "Titolo del passo 1"
-  },
-  "fm.w.ultimi": {
-   "t": "Ultimi dettagli",
-   "s": "Crea la partita (passi)",
-   "n": "Titolo del passo 2 (bot, pubblico, timer)"
   },
   "fm.w.pers": {
    "t": "Il tuo personaggio",
@@ -5260,6 +5251,51 @@
    "t": "Aggiungi un bot di livello {lv}",
    "s": "Sala d'attesa",
    "n": "Etichetta accessibile del pulsante bot"
+  },
+  "fm.w.nome": {
+   "t": "Come ti chiami?",
+   "s": "Crea la partita (passi)",
+   "n": "Titolo del passo 1"
+  },
+  "fm.w.pers.t": {
+   "t": "Scegli il tuo personaggio",
+   "s": "Crea la partita (passi)",
+   "n": "Titolo del passo 2: si scorre con il dito"
+  },
+  "fm.w.con": {
+   "t": "Con chi giochi?",
+   "s": "Crea la partita (passi)",
+   "n": "Titolo del passo 3"
+  },
+  "fm.con.amici": {
+   "t": "Con i miei amici",
+   "s": "Crea la partita (passi)",
+   "n": "Scelta del passo 3"
+  },
+  "fm.con.amici.s": {
+   "t": "Ti do un codice da dare agli altri. Se qualcuno non arriva, puoi aggiungere dei bot.",
+   "s": "Crea la partita (passi)",
+   "n": "Spiegazione sotto «Con i miei amici»"
+  },
+  "fm.con.bot": {
+   "t": "Con i bot",
+   "s": "Crea la partita (passi)",
+   "n": "Scelta del passo 3"
+  },
+  "fm.con.bot.s": {
+   "t": "I bot sono giocatori del computer: si parte subito.",
+   "s": "Crea la partita (passi)",
+   "n": "Spiegazione sotto «Con i bot»"
+  },
+  "fm.w.altre": {
+   "t": "Altre impostazioni",
+   "s": "Crea la partita (passi)",
+   "n": "Pulsante che apre età, timer ed espansioni"
+  },
+  "fm.w.altre.no": {
+   "t": "Nascondi le impostazioni",
+   "s": "Crea la partita (passi)",
+   "n": "Pulsante che richiude le impostazioni"
   }
  }
 }
