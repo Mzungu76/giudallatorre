@@ -4,10 +4,10 @@
 //      npx tsx tools/oggi/genera.ts --indice           riscrive public/oggi/indice.json
 // Il giocatore è la Folla; il Megafono e gli altri due sono bot v2o Difficili. Il seme viene dalla data: stesso giorno = stessa Torre.
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
-import { applyAction, buildPhraseDeck, createGame, DEFAULT_AGE_BAND, megafonoOf, nextRandom, luoghiTurno, pregiudizioTurno, stereoVoteFlags } from "../../packages/game-engine/src/index.ts";
+import { applyAction, buildPhraseDeck, createGame, expansionPhraseCards, insertEarly, DEFAULT_AGE_BAND, megafonoOf, nextRandom, luoghiTurno, pregiudizioTurno, stereoVoteFlags } from "../../packages/game-engine/src/index.ts";
 import type { Action, GameState } from "../../packages/game-engine/src/index.ts";
 import { makeAgent, resolveStyles } from "../../packages/ai-lab/src/agents.ts";
-import { ACCUSE_DECK, CONFESSIONS, DECK, PHRASE_POOL } from "../../worker/src/content.ts";
+import { ACCUSE_DECK, CONFESSIONS, DECK, EXPANSIONS, PHRASE_POOL } from "../../worker/src/content.ts";
 
 const OUT = "public/oggi", INIZIO = "2026-11-16";
 const arg = (k: string) => { const i = process.argv.indexOf("--" + k); return i < 0 ? null : process.argv[i + 1] ?? ""; };
@@ -20,9 +20,18 @@ const IDS = ["p1", "p2", "p3", "p4"], TYPES = ["cade", "nulli", "noncade"] as co
 /** Una Torre = lo stato del motore al momento del voto (frase, carte sulla torre, segnalino posato, voti dei bot già dati): l'app lo mostra con le schermate di gioco di sempre e applica il voto del giocatore. */
 export interface Giorno { v: 2; n: number; umano: string; giocatori: { id: string; nickname: string; char: number; isBot: boolean }[]; stato: GameState; /** Per ogni voto possibile del giocatore: le statistiche dei luoghi comuni del turno (come in una partita normale), calcolate qui perché le etichette restano sul server. */ stereo: Record<number, NonNullable<GameState["stereo"]>> }
 
+/** La Torre del giorno usa TUTTE le espansioni pubblicate (in vendita nel catalogo), a prescindere da quelle possedute da chi gioca: carte e frasi di ogni mazzo si mescolano a quelle base. */
+const TUTTE = Object.values(EXPANSIONS);
+function mazzi(seed: number) {
+  const base = buildPhraseDeck(PHRASE_POOL!, CONFESSIONS, { age: DEFAULT_AGE_BAND, seed: seed ^ 0x5bd1e995, confessions: false });
+  const extra = TUTTE.flatMap((e, i) => expansionPhraseCards(e.phrases, { age: DEFAULT_AGE_BAND, seed: seed ^ (0x2f6b4a13 + i), idPrefix: `x${i + 1}` }));
+  return { deck: [...DECK, ...TUTTE.flatMap((e) => e.cards)], phraseDeck: base, extra };
+}
 function giorno(n: number, seed: number): Giorno {
   const rand = stream(seed ^ 0x9e3779b9), shared = new Map(), styles = resolveStyles(SEATS, stream(seed ^ 0xc2b2ae35)), agents = SEATS.map((s, i) => makeAgent(s, styles[i]!, shared));
-  let s: GameState = createGame({ players: IDS.map((id, i) => ({ id, name: "P" + (i + 1) })), seed, deck: DECK, phraseDeck: buildPhraseDeck(PHRASE_POOL!, CONFESSIONS, { age: DEFAULT_AGE_BAND, seed: seed ^ 0x5bd1e995, confessions: false }), miniGame: false, accuseDeck: ACCUSE_DECK }).state;
+  const { extra, ...mz } = mazzi(seed);
+  let s: GameState = createGame({ players: IDS.map((id, i) => ({ id, name: "P" + (i + 1) })), seed, ...mz, miniGame: false, accuseDeck: ACCUSE_DECK }).state;
+  s.phraseDraw = insertEarly(s.phraseDraw, extra, seed ^ 0x1b873593, 8);   // il motore rimescola le frasi: quelle delle espansioni si rimettono tra le prime
   for (let g = 0; s.phase !== "SUSPECT" && g < 40; g++) {   // frase e carte sulla torre: tutti decidono dallo stesso stato e poi si applica
     const snap = s; for (let i = 0; i < 4; i++) { const a = agents[i]!.decide(snap, IDS[i]!, rand); if (a) s = applyAction(s, a).state; }
   }

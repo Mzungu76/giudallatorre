@@ -55,6 +55,10 @@ function terraceBase(){
   for(let i=0;i<N;i++){const a=i/N*Math.PI*2+0.06,[x,y]=spPt(CX,mid.cy,mid.rx,mid.ry,a);ms.push({x,y,a})}
   ms.sort((p,q)=>p.y-q.y).forEach(({x,y,a})=>{o+=merlonG(x-14,y,28,26)});
   return o+'</svg>'}
+/** Punti in cui un uccello può posarsi sulla terrazza: la cima di ognuno dei merli (stessa geometria di `terraceBase`). */
+export function perchMerli(){const Ar={rx:182,ry:164,cy:468},H={rx:158,ry:122,cy:466},mid={rx:(Ar.rx+H.rx)/2,ry:(Ar.ry+H.ry)/2,cy:(Ar.cy+H.cy)/2},N=26,out=[];
+  for(let i=0;i<N;i++){const a=i/N*Math.PI*2+0.06,[x,y]=spPt(CX,mid.cy,mid.rx,mid.ry,a);out.push({x:Math.round(x),y:Math.round(y+2),k:y>mid.cy?'f':'b'})}
+  return out}
 /* ---- carta su piedini neri, con ombre ---- */
 function cardFace(i,w,h,state,lui){ // state: 'up' | 'down' | numero flip 0..1
   const back=`background:linear-gradient(135deg,#14a3a1 0 50%,#0e7d7c 50%);`;

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { terraceBaseHtml, terraceCardsHtml, terracePos, profileShaft } from "../scene/draw.ts";
-import { gabbianiHtml, skyLifeHtml } from "../scene/clouds.ts";
+import { terraceBaseHtml, terraceCardsHtml, terracePos, profileShaft, perchMerli } from "../scene/draw.ts";
+import { skyLifeHtml, uccelliHtml } from "../scene/clouds.ts";
 import { cardFull } from "../lib/cards.ts";
 import { FAST, useStage } from "../ui.tsx";
 import { usePersona } from "./Persona.tsx";
@@ -28,8 +28,22 @@ export function Terrace(p: TerraceProps) {
   const { ts, ty, H } = useStage(), n = p.cardIds.length, openPersona = usePersona();
   // il banco di nuvole sta verso la base dello schermo (a ~150 px dal fondo) e comunque sotto le due finestre del fusto (che finiscono a y 784 nello strato): la y si riporta nelle coordinate dello strato, scalato e spostato
   const bankTop = Math.round(Math.max(840, (H - 150 - 300 - ty) / ts + 300)), base = useMemo(() => terraceBaseHtml(bankTop), [bankTop]);
-  const sky = useMemo(() => skyLifeHtml(!FAST), []), gulls = useMemo(() => (FAST ? "" : gabbianiHtml()), []);
+  const sky = useMemo(() => skyLifeHtml(!FAST), []), gulls = useMemo(() => (FAST ? "" : uccelliHtml(6)), []), birdsRef = useRef<HTMLDivElement>(null);
   const pos = useMemo(() => terracePos(n, p.spread), [n, p.spread]);
+  // punti dove si posano gli uccelli: merli di tutto il bordo e cima delle carte; ad ogni giro l'uccello cambia punto
+  const perches = useRef<{ x: number; y: number }[]>([]);
+  perches.current = [...perchMerli(), ...Object.values(pos).flatMap((c) => [{ x: c.x + c.w * 0.3, y: c.f - c.h - 2 }, { x: c.x + c.w * 0.7, y: c.f - c.h - 2 }])];
+  useEffect(() => {
+    const root = birdsRef.current; if (!root) return undefined;
+    const usati = new Map<Element, number>(), sposta = (el: Element) => {
+      const L = perches.current; if (!L.length) return; const altri = new Set(usati.values()); let k = 0;
+      for (let t = 0; t < 8; t++) { k = Math.floor(Math.random() * L.length); if (!altri.has(k)) break; }
+      usati.set(el, k); const q = L[k]!, h = el as HTMLElement; h.style.left = `${q.x - 13}px`; h.style.top = `${q.y - 26}px`; h.style.setProperty("--d", Math.random() < 0.5 ? "-1" : "1");
+    };
+    root.querySelectorAll(".sk-gull").forEach(sposta);
+    const on = (e: Event) => { if ((e as AnimationEvent).animationName === "skgull" && e.target instanceof Element && e.target.classList.contains("sk-gull")) sposta(e.target); };
+    root.addEventListener("animationiteration", on); return () => root.removeEventListener("animationiteration", on);
+  }, [gulls]);
   const urls = useMemo(() => p.cardIds.map(cardFull), [p.cardIds.join("|")]); // eslint-disable-line react-hooks/exhaustive-deps
   const key = JSON.stringify([urls, p.down, p.show, p.pop, p.flip, p.votes, p.lastVote, p.marks, p.sink, p.spread]);
   const cards = useMemo(() => terraceCardsHtml(urls, n, { down: p.down, show: p.show, pop: p.pop, flip: p.flip, votes: p.votes, lastVote: p.lastVote, sink: p.sink, spread: p.spread, ...(p.marks?.length ? { luiList: p.marks } : {}) }), [key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -38,7 +52,7 @@ export function Terrace(p: TerraceProps) {
     <div className="layer" style={{ left: 0, top: 0, width: 372, height: H, zIndex: 0 }} dangerouslySetInnerHTML={{ __html: sky }} />
     <div className="layer" style={{ transformOrigin: "186px 300px", transform: `translateY(${ty}px) scale(${ts})` }} data-testid="terrace" onClick={(e) => { const el = (e.target as HTMLElement).closest("[data-pid]") as HTMLElement | null; if (el?.dataset.pid) openPersona?.(el.dataset.pid); }}>
       <div style={{ left: 0, top: 0, width: 372, height: 826 }} dangerouslySetInnerHTML={{ __html: base }} />
-      {gulls && <div style={{ left: 0, top: 0, width: 372, height: 826, zIndex: 40 }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: gulls }} />}
+      {gulls && <div ref={birdsRef} style={{ left: 0, top: 0, width: 372, height: 826, zIndex: 40 }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: gulls }} />}
       <div style={{ left: 0, top: 0, width: 372, height: 826 }} dangerouslySetInnerHTML={{ __html: cards }} />
       {p.onPick && Object.entries(pos).map(([i, c]) => {
         const num = Number(i) + 1;
