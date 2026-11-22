@@ -30,7 +30,7 @@ export default function Home() {
         <button type="button" className="hd" onClick={() => navigate("/crea?flash=1")} data-testid="go-flash"><i><GameIcon name="fulmine" size={38} /></i><b>{t("home.flash")}</b></button>
         <button type="button" className={`hd y${nuova ? " tn" : ""}`} onClick={() => navigate("/torre")} data-testid="go-torre"><i><GameIcon name="torre" size={38} /></i><b>{t("home.t.giorno")}</b>{nuova && <em data-testid="torre-nuova">{t("home.torre.nuova")}</em>}</button>
         <button type="button" className="hd" onClick={() => navigate("/torri/nuova")} data-testid="go-torri-utente"><i><GameIcon name="costruisci" size={38} /></i><b>{t("home.t.torre")}</b></button>
-        <button type="button" className="hd y big" onClick={() => navigate("/espansioni")} data-testid="go-espansioni"><i><GameIcon name="mazzo" size={54} /></i><b>{t("home.t.esp")}</b>{novita && <em data-testid="esp-nuove">{t("home.esp.nuove")}</em>}</button>
+        <button type="button" className="hd y" onClick={() => navigate("/espansioni")} data-testid="go-espansioni"><i><GameIcon name="mazzo" size={38} /></i><b>{t("home.t.esp")}</b>{novita && <em data-testid="esp-nuove">{t("home.esp.nuove")}</em>}</button>
       </div>
       <div className="home-btns">
         <Btn onClick={() => navigate("/crea")} testId="go-create">{t("home.crea")}</Btn>

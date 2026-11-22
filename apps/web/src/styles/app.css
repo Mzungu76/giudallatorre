@@ -1777,5 +1777,4 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .wtool::after{content:"▾";position:absolute;right:11px;top:10px;font-size:14px}
 .wtool.on{background:#d3f0ee}.wtool.on::after{content:"▴"}
 .wtool:active{transform:translateY(2px);box-shadow:0 2px 0 var(--navy)}
-.hd.big i{width:68px;height:68px;margin-top:-8px;background:radial-gradient(circle at 35% 30%,#ffe9a0,#ffc72c 70%);box-shadow:0 5px 0 #13224a,0 0 0 3px #fff7e0,0 0 0 6px #13224a}
 .home-dock{gap:2px}
