@@ -88,6 +88,12 @@ function Lobby({ room, send, ui, overlays }: { room: RoomMsg; send: (m: ClientMe
             <span>{txs(`room.age.${o.ageBand}` as TestoKey)}</span><span>{o.turnTimerSec === 0 ? tx("fm.w.libero") : txs("fm.w.sec", { n: o.turnTimerSec })}</span>
             {o.espansioni?.length ? <EspLine ids={o.espansioni} liv={o.espLivelli} /> : null}
           </div>
+          {host && room.players.length < 6 && (
+            <div className="addbots" data-testid="add-bots">
+              <span>{tx("room.bot.aggiungi")}</span>
+              {(["easy", "medium", "hard"] as const).map((l) => <button type="button" key={l} className="abot" onClick={() => send({ t: "addBot", level: l })} aria-label={txs("room.bot.aggiungi.aria", { lv: lv(l) })} data-testid={`add-bot-${l}`}>{lv(l)}</button>)}
+            </div>
+          )}
           {host
             ? <Btn disabled={room.players.length < 3} onClick={() => send({ t: "start" })} testId="start">{room.players.length < 3 ? tx("room.servono") : tx("room.avvia")}</Btn>
             : <div className="pp mini">{tx("room.aspetta.host")}</div>}

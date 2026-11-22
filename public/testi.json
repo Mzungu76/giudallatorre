@@ -1,6 +1,6 @@
 {
- "versione": 115,
- "aggiornato": "2026-11-21",
+ "versione": 116,
+ "aggiornato": "2026-11-22",
  "testi": {
   "intro.aria": {
    "t": "Come si gioca",
@@ -5251,10 +5251,15 @@
    "s": "Home",
    "n": "Sotto l'icona «Crea una torre»"
   },
-  "home.t.solo": {
-   "t": "Da solo",
-   "s": "Home",
-   "n": "Sotto l'icona «Gioca da solo»"
+  "room.bot.aggiungi": {
+   "t": "+ Aggiungi un bot",
+   "s": "Sala d'attesa",
+   "n": "Pulsante dell'host per aggiungere un bot"
+  },
+  "room.bot.aggiungi.aria": {
+   "t": "Aggiungi un bot di livello {lv}",
+   "s": "Sala d'attesa",
+   "n": "Etichetta accessibile del pulsante bot"
   }
  }
 }

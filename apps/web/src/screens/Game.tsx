@@ -58,7 +58,7 @@ function PhrasePicker({ view, send, ui, meta, age }: { view: PlayerView; send: G
           // la carta pescata dal mazzo: stesse proporzioni e contorno delle carte dei personaggi; le frasi sono scritte sopra
           <div className={`pcard${conf ? " conf" : ""}`} data-testid="phrase-card">
             <span className="pc-badge" aria-hidden><MegaIcon s={46} /></span>{conf && <span className="pc-rib">{tx("g.fr.confessalo")}</span>}
-            <div className="pc-face"><div className="pc-list">{card.phrases.map((t, k) => <PhraseCardOpt key={k} k={k} num={!single} text={t} theme={card.themes?.[k]} on={sel === k} onPick={() => setSel(k)} />)}</div></div>
+            <div className="pc-face"><div className={`pc-list${card.phrases.join("").length > 190 ? " dens2" : card.phrases.join("").length > 130 ? " dens" : ""}`}>{card.phrases.map((t, k) => <PhraseCardOpt key={k} k={k} num={!single} text={t} theme={card.themes?.[k]} on={sel === k} onPick={() => setSel(k)} />)}</div></div>
           </div>
         )}
         {own && (

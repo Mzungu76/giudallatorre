@@ -1324,7 +1324,7 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .pcard{position:relative;width:var(--pw);height:var(--ph);background:#fff7e0;border:4px solid var(--navy);border-radius:16px;box-shadow:0 7px 0 var(--navy),0 14px 0 #0003;padding:9px;transform:rotate(-1.2deg);font-size:calc(var(--pw)*.058)}
 .pc-face{height:100%;border:3px solid var(--navy);border-radius:9px;background:linear-gradient(#ffdca0,#f7b85c);padding:calc(var(--pw)*.1) calc(var(--pw)*.045) calc(var(--pw)*.04);overflow:hidden;display:flex}
 .pcard.conf .pc-face{background:linear-gradient(#ead9f7,#c9a8e6)}
-.pc-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:.35em}
+.pc-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.35em}.pc-list>:first-child{margin-top:auto}.pc-list>:last-child{margin-bottom:auto}.pc-list.dens{font-size:.86em}.pc-list.dens2{font-size:.74em}
 .pc-badge{position:absolute;left:-16px;top:-22px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#fff6cf,#ffc72c 65%,#f2a900);border:4px solid var(--navy);box-shadow:0 4px 0 var(--navy);display:grid;place-items:center;z-index:3}
 .pc-rib{position:absolute;right:-12px;top:-16px;z-index:3;background:#7b3fb0;color:#fff;font:400 1.5em/1 Anton;letter-spacing:.04em;text-transform:uppercase;padding:.3em .7em .2em;border:4px solid var(--navy);border-radius:10px;box-shadow:0 4px 0 var(--navy);transform:rotate(3deg)}
 .pco{display:flex;gap:.6em;align-items:flex-start;padding:.55em .5em;border-radius:12px;border:3px solid transparent;font:800 1em/1.25 Nunito;color:var(--navy);cursor:pointer;background:#ffffff55}
@@ -1756,3 +1756,8 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .home-pop{position:absolute;top:64px;right:12px;z-index:60;background:#fff7e0;border:3px solid #13224a;box-shadow:4px 5px 0 #13224a;padding:6px;display:flex;flex-direction:column;min-width:210px}
 .home-pop button{background:none;border:0;text-align:left;padding:11px 10px;font:800 15px Nunito;color:#13224a;cursor:pointer}.home-pop button+button{border-top:2px dashed #13224a33}.home-pop button:active{background:#ffc72c}
 @media (prefers-reduced-motion:reduce){.hc-c.in,.hc-c.cade,.hc-aah{animation:none}}
+
+/* Sala d'attesa: l'host aggiunge bot al posto di chi non si connette */
+.addbots{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font:800 12px Nunito;color:var(--navy)}
+.abot{font:400 13px/1 Anton;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);background:#fff7e0;border:3px solid var(--navy);border-radius:999px;box-shadow:0 3px 0 var(--navy);padding:6px 11px;cursor:pointer}
+.abot:active{transform:translateY(2px);box-shadow:0 1px 0 var(--navy)}
