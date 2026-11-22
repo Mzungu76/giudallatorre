@@ -1,0 +1,154 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Stage, Btn, Toast, FAST, navigate, useNow, useStage } from "../ui.tsx";
+import { useAudio } from "../lib/audio.ts";
+import { sfx } from "../lib/sfx.ts";
+import { Terrace } from "../components/Terrace.tsx";
+import { BSheet, PhrasePill, Row } from "../components/BUi.tsx";
+import { luiTok, terracePos } from "../scene/draw.ts";
+import { useCards } from "../lib/cards.ts";
+import { isIOS, isStandalone } from "../lib/install.ts";
+import { adminDi, annullaTorre, attivaPush, chiavePush, pushAttivo, pushSupportato, chiudiTorre, confermaEta, erroreTorre, etaConfermata, linkTorre, nickTorre, resta, segnalaTorre, vediTorre, votaTorre } from "../lib/torriUtente.ts";
+import type { VistaTorre } from "../lib/torriUtente.ts";
+import { disegnaTorre } from "../lib/torriOg.ts";
+import { t, ts } from "../lib/testi.ts";
+import type { TestoKey } from "../lib/testi.ts";
+
+const specDi = (e: string) => ({ slot: "s", k: 1, pts: e === "cade" ? 4 : e === "noncade" ? 2 : 0, effect: e });
+/** Percentuali di voto sulle carte (a torre chiusa), nella stessa posizione delle carte della terrazza. */
+function Percentuali({ n, pct, cadono }: { n: number; pct: number[]; cadono: number[] }) {
+  const { ts: sc, ty } = useStage(), pos = useMemo(() => terracePos(n, n > 4), [n]);
+  return <>{Object.entries(pos).map(([i, c]) => { const x = (c.x + c.w - 30 - 186) * sc + 186, y = (c.f - c.h + 26 - 300) * sc + 300 + ty, num = Number(i) + 1;
+    return <div key={i} className={`tu-pct${cadono.includes(num) ? " fall" : ""}`} style={{ left: x - 26, top: y - 14 }} data-testid={`tu-pct-${num}`}>{pct[Number(i)] ?? 0}%</div>; })}</>;
+}
+const tempo = (ms: number) => { const r = resta(ms); return r.g ? ts("tu.t.gh", { g: r.g, h: r.h }) : r.h ? ts("tu.t.hm", { h: r.h, m: r.m }) : ts("tu.t.m", { m: Math.max(1, r.m) }); };
+const frasePill = (v: VistaTorre) => ({ mode: "card", text: `Oggi ${v.verbo ?? "sale"} sulla torre ${v.frase ?? ""}` }) as never;
+
+/** La pagina di una torre condivisa (`/t/<id>`): conferma dell'età, voto, nickname, risultati; per l'autore anche condivisione e gestione. */
+export default function TorreUtente({ id }: { id: string }) {
+  const ready = useCards(), now = useNow(1000), admin = useMemo(() => adminDi(id), [id]);
+  const [v, setV] = useState<VistaTorre | null>(null), [errore, setErrore] = useState<string | null>(null), [nf, setNf] = useState(false), [sel, setSel] = useState(0), [busy, setBusy] = useState(false);
+  const [chiave, setChiave] = useState<string | null>(null), [push, setPush] = useState<"idle" | "busy" | "ok" | "negato" | "errore">(() => (pushAttivo(id) ? "ok" : "idle")), { sound } = useAudio(), [festa, setFesta] = useState(false), [avviso, setAvviso] = useState(false), [nickSt, setNickSt] = useState<null | { ok: boolean; testo: string }>(null), [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
+  const carica = useCallback(() => vediTorre(id, admin).then((x) => { setV(x); setNf(false); }).catch((e: { code?: string }) => { if (e?.code === "NON_TROVATA") setNf(true); else setErrore(erroreTorre(e)); }), [id, admin]);
+  useEffect(() => { void carica(); }, [carica]);
+  useEffect(() => { if (v?.stato === "aperta" && now >= v.chiude) void carica(); }, [now > 0 && v ? now >= v.chiude : false]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!msg) return undefined; const x = setTimeout(() => setMsg(null), 3200); return () => clearTimeout(x); }, [msg]);
+  useEffect(() => { void chiavePush().then(setChiave); }, []);
+  const iosDaInstallare = chiave !== null && isIOS() && !isStandalone(), pushPossibile = chiave !== null && pushSupportato() && !iosDaInstallare;
+  const attiva = async () => { if (!chiave || push === "busy") return; setPush("busy"); const r = await attivaPush(id, chiave); setPush(r); if (r === "ok") { toast(ts("tu.push.fatto")); try { navigator.vibrate?.(30); } catch { /* niente */ } } else toast(ts(r === "negato" ? "tu.push.negato" : "tu.push.errore")); };
+  const chiudiInfo = () => { setInfo(false); try { localStorage.setItem("gdt.tuInfo", "1"); } catch { /* niente */ } };
+  // la prima volta, a chi arriva da un link, la spiegazione si apre da sola (dopo la conferma dell'età)
+  useEffect(() => { if (!v || v.autore || v.stato !== "aperta" || v.mioVoto != null || (v.eta >= 14 && eta < v.eta)) return; try { if (!localStorage.getItem("gdt.tuInfo")) setInfo(true); } catch { /* niente */ } }, [v?.id, eta]); // eslint-disable-line react-hooks/exhaustive-deps
+  const toast = (s: string) => setMsg(s);
+  const fallita = (e: unknown) => toast(erroreTorre(e));
+  const ok = async (f: () => Promise<unknown>) => { if (busy) return; setBusy(true); try { await f(); await carica(); } catch (e) { fallita(e); } setBusy(false); };
+
+  const testo = (vv: VistaTorre) => ts("tu.share.testo", { eta: vv.eta >= 10 ? `${vv.eta}+ ` : "" });
+  const condividi = async (come: "wa" | "tg" | "sys" | "copia") => {
+    if (!v) return; const link = linkTorre(id), txt = testo(v);
+    if (come === "wa") window.open(`https://wa.me/?text=${encodeURIComponent(`${txt} ${link}`)}`, "_blank", "noopener");
+    else if (come === "tg") window.open(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+    else if (come === "sys" && navigator.share) { try { await navigator.share({ title: ts("tu.og.titolo"), text: txt, url: link }); } catch { /* annullato */ } }
+    else { try { await navigator.clipboard.writeText(link); toast(ts("tu.copiato")); } catch { toast(link); } }
+  };
+  const storia = async () => {
+    if (!v?.frase) return; setBusy(true);
+    try { const blob = await disegnaTorre({ carte: v.carte, frase: v.frase, verbo: v.verbo ?? "sale", eta: v.eta, chiude: v.chiude, formato: "storia" }), file = new File([blob], `torre-${id}.jpg`, { type: "image/jpeg" });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], url: linkTorre(id) }); else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); } } catch { /* annullato */ }
+    setBusy(false);
+  };
+  const ics = () => { if (!v) return; const f = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""), s = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GDT//IT", "BEGIN:VEVENT", `UID:${id}@giudallatorre`, `DTSTAMP:${f(Date.now())}`, `DTSTART:${f(v.chiude)}`, `DTEND:${f(v.chiude + 900_000)}`, `SUMMARY:${ts("tu.ics.titolo")}`, `DESCRIPTION:${linkTorre(id)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([s], { type: "text/calendar" })); a.download = `torre-${id}.ics`; a.click(); };
+
+  if (nf || v?.stato === "annullata" || v?.stato === "nascosta") return (
+    <Stage bg="sky" testId="tu-vuota"><div className="tu-msg"><h2>{t(nf ? "tu.nf.t" : v!.stato === "annullata" ? "tu.ann.t" : "tu.nas.t")}</h2><p>{t(nf ? "tu.nf.x" : v!.stato === "annullata" ? "tu.ann.x" : "tu.nas.x")}</p>
+      <Btn onClick={() => navigate("/torri/nuova")} testId="tu-crea">{t("tu.crea")}</Btn><Btn kind="pap" onClick={() => navigate("/")}>{t("tu.home")}</Btn></div></Stage>
+  );
+  if (!v) return <Stage bg="sky" testId="tu-carico"><div className="tu-msg"><p>{errore ?? t("tu.carico")}</p>{errore && <Btn onClick={() => { setErrore(null); void carica(); }}>{t("tu.riprova")}</Btn>}</div></Stage>;
+  if (v.eta >= 14 && eta < v.eta && !v.autore) return (
+    <Stage bg="sky" testId="tu-eta"><div className="tu-msg"><span className="tu-age" data-testid="tu-age">{v.eta}+</span><h2>{t("tu.eta.t")}</h2><p>{t("tu.eta.x", { eta: v.eta })}</p>
+      <Btn onClick={() => { confermaEta(v.eta); setEta(v.eta); }} testId="tu-eta-si">{t("tu.eta.si", { eta: v.eta })}</Btn><Btn kind="pap" onClick={() => navigate("/")} testId="tu-eta-no">{t("tu.eta.no")}</Btn><small>{t("tu.eta.nota")}</small></div></Stage>
+  );
+
+  const chiusa = v.stato === "chiusa" && !!v.risultati, n = v.carte.length, r = v.risultati, mioVoto = v.mioVoto ?? null, restoMs = v.chiude - now;
+  const marks = chiusa && r?.effetto && r.posSegnalino ? [{ pos: r.posSegnalino, spec: specDi(r.effetto) as never }] : !chiusa && v.posSegnalino ? [{ pos: v.posSegnalino, spec: null }] : null;
+  const vota = !chiusa && !v.autore && mioVoto === null, titolo = chiusa ? t("tu.ris.t") : v.autore ? t("tu.aut.t") : vota ? t("tu.vota.t") : t("tu.dopo.t");
+  const chiusuraAnticipo = async () => { if (!admin) return; setBusy(true); try { await chiudiTorre(id, admin, motivo, conf); setChiudi(null); setConf(""); await carica(); } catch (e) { fallita(e); } setBusy(false); };
+  return (
+    <Stage bg="sky" testId="tu">
+      {ready && <Terrace cardIds={v.carte} spread={n > 4} selected={chiusa ? null : vota ? sel || null : mioVoto} marks={marks} sink={chiusa && r ? r.cadono : undefined} onPick={vota ? (p) => setSel(p) : undefined} />}
+      {chiusa && r && <Percentuali n={n} pct={r.percento} cadono={r.cadono} />}
+      <div className="bl">
+        <div className="tu-top" style={{ pointerEvents: "auto" }}><span className="chip" data-testid="tu-stato">{chiusa ? t("tu.chiusa") : t("tu.chiude", { t: tempo(restoMs) })}</span><span className="tu-dx">{v.eta >= 10 && <span className="tu-age sm">{v.eta}+</span>}<button type="button" className="tu-ib" onClick={() => setInfo(true)} aria-label={ts("tu.info.aria")} data-testid="tu-info">i</button></span></div>
+        <PhrasePill phrase={frasePill(v)} megaName="" />
+        <div className="bsp" />
+        <BSheet title={titolo} sub={chiusa && v.scadeDati ? t("tu.ris.scade", { t: tempo(v.scadeDati - now) }) : vota ? t(v.semplice ? "tu.vota.x.s" : "tu.vota.x") : v.autore ? (v.numVoti !== null ? t("tu.aut.x", { n: v.numVoti }) : t(v.votato ? "tu.aut.xp" : "tu.aut.x0")) : t("tu.dopo.x", { t: tempo(restoMs) })}>
+          {vota && <Btn kind="red" disabled={!sel || busy} onClick={() => void ok(async () => { await votaTorre(id, sel); sfx.stamp(sound); try { navigator.vibrate?.(40); } catch { /* niente */ } if (FAST) setAvviso(true); else { setFesta(true); setTimeout(() => { setFesta(false); setAvviso(true); }, 1500); } })} testId="tu-conferma">{t("tu.vota.ok")}<small>{t("tu.vota.nota")}</small></Btn>}
+          {!vota && !chiusa && !v.autore && <>
+            {!v.semplice && <div className="tu-nick"><input value={nick || v.mioNick || ""} maxLength={20} onChange={(e) => { setNick(e.target.value); setNickSt(null); }} className={nickSt ? (nickSt.ok ? "ok" : "no") : ""} placeholder={ts("tu.nick.ph")} aria-label={ts("tu.nick.ph")} data-testid="tu-nick" />
+              <Btn kind={nickSt?.ok ? "mus" : "pap"} disabled={busy} onClick={() => void (async () => { if (busy) return; setBusy(true); try { const r = await nickTorre(id, nick || v.mioNick || ""); setNickSt({ ok: true, testo: r.nick === "Anonimo" ? ts("tu.nick.anon") : ts("tu.nick.come", { nick: r.nick }) }); setNick(r.nick === "Anonimo" ? "" : r.nick); try { navigator.vibrate?.(25); } catch { /* niente */ } await carica(); } catch (e) { setNickSt({ ok: false, testo: erroreTorre(e) }); } setBusy(false); })()} style={{ fontSize: 15, padding: "8px 10px" }} testId="tu-nick-ok">{nickSt?.ok ? t("tu.nick.salvato") : t("tu.nick.salva")}</Btn></div>}
+            {!v.semplice && nickSt && <div className={`tu-fb ${nickSt.ok ? "ok" : "no"}`} role="status" data-testid="tu-nick-fb">{nickSt.testo}</div>}
+            {pushPossibile && (push === "ok" ? <div className="tu-fb ok" role="status" data-testid="tu-push-ok">{t("tu.push.attive")}</div> : <Btn kind="mus" disabled={push === "busy"} onClick={() => void attiva()} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-push">{t("tu.push.btn")}</Btn>)}
+            <Row><Btn kind="pap" onClick={ics} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-ics">{t("tu.ricorda")}</Btn><Btn kind="pap" onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
+          </>}
+          {chiusa && r && <>
+            <div className="tu-ris" data-testid="tu-ris"><b>{r.cadono.length ? t("tu.ris.cade", { c: r.cadono.join(", "), p: Math.max(...r.percento) }) : t("tu.ris.nessuna")}</b>
+              {r.semplice ? <span>{t("tu.ris.indovinato", { p: r.indovinato })}{r.totale !== null ? ` · ${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>
+                : <span>{t("tu.ris.seg", { s: ts(`lui.e.${r.effetto ?? "nulli"}` as TestoKey), p: r.posSegnalino ?? 0, ok: ts(r.segnalinoCaduta === (r.effetto === "cade") ? "tu.ris.si" : "tu.ris.no") })}{r.totale !== null ? ` · ${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>}</div>
+            {r.semplice
+              ? <ul className="tu-bars" data-testid="tu-bars">{r.percento.map((p, i) => <li key={i} className={r.cadono.includes(i + 1) ? "fall" : ""}><i>{i + 1}</i><u><s style={{ width: `${p}%` }} /></u><b>{p}%</b></li>)}</ul>
+              : <ol className="tu-class" data-testid="tu-class">{r.classifica.slice(0, 8).map((x) => <li key={x.ordine} className={x.tu ? "tu" : ""}><i>{x.ordine}</i><span>{x.nick}{x.tu ? ` ${ts("tu.tu")}` : ""}</span><b>{x.punti}</b></li>)}{!r.classifica.length && <li className="vuota">{t("tu.ris.nessuno")}</li>}</ol>}
+            <Row><Btn kind="pap" onClick={() => void condividi(typeof navigator.share === "function" ? "sys" : "copia")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.condividi")}</Btn><Btn onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
+          </>}
+          {v.autore && !chiusa && !chiudi && <>
+            <Row><Btn onClick={() => void condividi("wa")} style={{ fontSize: 15, padding: "8px 4px" }} testId="tu-wa">{t("tu.wa")}</Btn><Btn kind="pap" onClick={() => void condividi("tg")} style={{ fontSize: 15, padding: "8px 4px" }}>{t("tu.tg")}</Btn></Row>
+            <Row><Btn kind="pap" onClick={() => void condividi("copia")} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-copia">{t("tu.copia")}</Btn><Btn kind="pap" disabled={busy} onClick={() => void storia()} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-storia">{t("tu.storia")}</Btn>{typeof navigator.share === "function" && <Btn kind="pap" onClick={() => void condividi("sys")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.altro")}</Btn>}</Row>
+            {pushPossibile && (push === "ok" ? <div className="tu-fb ok" role="status">{t("tu.push.attive")}</div> : <Btn kind="pap" disabled={push === "busy"} onClick={() => void attiva()} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-push">{t("tu.push.btn.aut")}</Btn>)}
+            {v.annullabile ? <Btn kind="red" disabled={busy} onClick={() => void ok(() => annullaTorre(id, admin!))} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-annulla">{t("tu.annulla", { t: tempo(v.creata + 600_000 - now) })}</Btn>
+              : <Btn kind="pap" onClick={() => setChiudi("motivo")} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-chiudi">{t("tu.chiudi")}</Btn>}
+          </>}
+          {v.autore && chiudi === "motivo" && <><span className="hint">{t("tu.chiudi.m")}</span><div className="wchips g3">{["errore", "frase", "altro"].map((m) => <button key={m} type="button" className={`wchip${motivo === m ? " on" : ""}`} onClick={() => setMotivo(m)}>{t(`tu.motivo.${m}` as TestoKey)}</button>)}</div><Row><Btn kind="pap" onClick={() => setChiudi(null)} style={{ fontSize: 15, padding: "8px 6px" }}>{t("tu.indietro")}</Btn><Btn onClick={() => setChiudi("conferma")} style={{ fontSize: 15, padding: "8px 6px" }}>{t("tu.avanti")}</Btn></Row></>}
+          {v.autore && chiudi === "conferma" && <><span className="hint">{t("tu.chiudi.c")}</span><input className="tn-cerca" value={conf} onChange={(e) => setConf(e.target.value)} placeholder="CHIUDI" aria-label="CHIUDI" data-testid="tu-conf" /><Row><Btn kind="pap" onClick={() => setChiudi("motivo")} style={{ fontSize: 15, padding: "8px 6px" }}>{t("tu.indietro")}</Btn><Btn kind="red" disabled={busy || conf.trim().toUpperCase() !== "CHIUDI"} onClick={() => void chiusuraAnticipo()} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-chiudi-ok">{t("tu.chiudi.ok")}</Btn></Row></>}
+          {!v.autore && <button type="button" className="linkbtn" onClick={() => { if (segn) { void segnalaTorre(id).then(() => toast(ts("tu.segnalata"))).catch(fallita); setSegn(false); } else setSegn(true); }} data-testid="tu-segnala">{segn ? t("tu.segnala.conf") : t("tu.segnala")}</button>}
+        </BSheet>
+      </div>
+      {festa && (
+        <div className="tu-festa" data-testid="tu-festa" role="status"><div className="tu-stamp">{t("tu.festa.t")}<small>{t("tu.festa.x")}</small></div></div>
+      )}
+      {avviso && !festa && (
+        <div className="tu-over tu-avv" data-testid="tu-avviso" onClick={() => setAvviso(false)}>
+          <div className="tu-sheet" role="dialog" aria-label={ts("tu.avv.t")} onClick={(e) => e.stopPropagation()}>
+            <span className="tu-bell" aria-hidden="true">🔔</span>
+            <h3>{t("tu.avv.t")}</h3>
+            <p className="tu-gioco">{t("tu.avv.x", { t: tempo(restoMs) })}</p>
+            {pushPossibile && <Btn disabled={push === "busy"} onClick={() => void attiva().then(() => setAvviso(false))} testId="tu-avv-push">{t("tu.push.si")}</Btn>}
+            {iosDaInstallare && <p className="tu-gioco" data-testid="tu-avv-ios">{t("tu.push.ios")}</p>}
+            <Btn kind={pushPossibile ? "pap" : "mus"} onClick={() => { ics(); toast(ts("tu.avv.ics.ok")); setAvviso(false); }} style={pushPossibile ? { fontSize: 16, padding: "9px 6px" } : undefined} testId="tu-avv-ics">{t("tu.avv.ics")}</Btn>
+            <Btn kind="pap" onClick={() => { void condividi("copia"); setAvviso(false); }} style={{ fontSize: 16, padding: "9px 6px" }}>{t("tu.avv.link")}</Btn>
+            <button type="button" className="linkbtn" onClick={() => setAvviso(false)} data-testid="tu-avv-no">{t("tu.avv.no")}</button>
+          </div>
+        </div>
+      )}
+      {info && (
+        <div className="tu-over" data-testid="tu-info-sheet" onClick={chiudiInfo}>
+          <div className="tu-sheet" role="dialog" aria-label={ts("tu.info.t")} onClick={(e) => e.stopPropagation()}>
+            <h3>{t("tu.info.t")}</h3>
+            <p className="tu-p"><i>1</i><span>{t("tu.info.p1")}</span></p>
+            {!v.semplice && <div className="tu-lui" data-testid="tu-info-lui">
+              <p className="tu-p"><i>2</i><span><b>{t("tu.info.seg.t")}</b> {t("tu.info.seg.x")}</span></p>
+              <div className="tu-toks">
+                <figure><span dangerouslySetInnerHTML={{ __html: luiTok(null, 58, true) }} /><figcaption>{t("tu.info.coperto")}</figcaption></figure>
+                <span className="tu-freccia" aria-hidden="true">→</span>
+                {(["cade", "noncade", "nulli"] as const).map((e) => <figure key={e}><span dangerouslySetInnerHTML={{ __html: luiTok(specDi(e), 58) }} /><figcaption>{t(`tu.info.${e}` as TestoKey)}</figcaption></figure>)}
+              </div>
+            </div>}
+            <p className="tu-p"><i>{v.semplice ? 2 : 3}</i><span>{t(v.semplice ? "tu.info.p3s" : "tu.info.p3")}</span></p>
+            <p className="tu-gioco">{t("tu.info.gioco")}</p>
+            <Btn onClick={chiudiInfo} testId="tu-info-ok">{t("tu.info.ok")}</Btn>
+            <Row><Btn kind="pap" onClick={() => navigate("/")} style={{ fontSize: 15, padding: "8px 4px" }} testId="tu-info-gioco">{t("tu.info.scopri")}</Btn><Btn kind="pap" onClick={() => navigate("/torri/nuova")} style={{ fontSize: 15, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
+          </div>
+        </div>
+      )}
+      <Toast text={msg} />
+    </Stage>
+  );
+}

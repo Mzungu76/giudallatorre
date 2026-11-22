@@ -1,0 +1,62 @@
+import { ts } from "./testi.ts";
+import type { TestoKey } from "./testi.ts";
+
+/** Torri degli utenti (docs/TORRI_UTENTE.md): chiamate al server, identità del dispositivo e archivio delle proprie torri. */
+export type Eta = 6 | 10 | 14 | 18;
+export type Effetto = "cade" | "noncade" | "nulli";
+export interface Riga { nick: string; punti: number; ordine: number; tu: boolean }
+export interface Risultati { /** Quanti hanno votato; null se sono pochi (si mostrano solo le percentuali). */ totale: number | null; percento: number[]; cadono: number[]; /** % dei voti andata alle carte che cadono. */ indovinato: number; semplice: boolean; segnalinoCaduta: boolean; classifica: Riga[]; effetto: Effetto | null; posSegnalino: number | null; votoAutore: number; annullati: number }
+export interface VistaTorre {
+  id: string; stato: "aperta" | "chiusa" | "annullata" | "nascosta"; eta: Eta; chiude: number; creata: number; carte: string[]; /** Null finché i voti sono pochi. */ numVoti: number | null; votato: boolean; semplice: boolean; hasOg: boolean;
+  verbo?: "sale" | "salgono"; frase?: string; posSegnalino?: number | null; mioVoto?: number | null; mioNick?: string | null; autore?: boolean; annullabile?: boolean; chiusaPrima?: boolean; risultati?: Risultati; scadeDati?: number;
+}
+export interface MiaTorre { id: string; admin: string; creata: number; frase: string }
+
+const LS_DEV = "gdt.dev", LS_MIE = "gdt.torri", LS_ETA = "gdt.etaOk";
+function rnd(n: number) { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+/** Identificativo casuale di questo dispositivo (un voto per dispositivo): resta nel browser, il server ne salva solo l'impronta. */
+export function dispositivo(): string { try { let d = localStorage.getItem(LS_DEV); if (!d) { d = rnd(16); localStorage.setItem(LS_DEV, d); } return d; } catch { return rnd(16); } }
+export function mie(): MiaTorre[] { try { const x = JSON.parse(localStorage.getItem(LS_MIE) ?? "[]") as MiaTorre[]; return Array.isArray(x) ? x : []; } catch { return []; } }
+export function salvaMia(m: MiaTorre) { try { localStorage.setItem(LS_MIE, JSON.stringify([m, ...mie().filter((x) => x.id !== m.id)].slice(0, 30))); } catch { /* memoria piena */ } }
+export const adminDi = (id: string) => mie().find((m) => m.id === id)?.admin;
+/** Fascia d'età già confermata su questo dispositivo (chi ha dichiarato 18 non deve riconfermare 14). */
+export const etaConfermata = (): number => { try { return Number(localStorage.getItem(LS_ETA) ?? 0) || 0; } catch { return 0; } };
+export const confermaEta = (e: number) => { try { localStorage.setItem(LS_ETA, String(Math.max(e, etaConfermata()))); } catch { /* niente */ } };
+
+export class TorreApiErr extends Error { constructor(public code: string, public status: number) { super(code); } }
+async function call<T>(path: string, body?: unknown): Promise<T> {
+  let r: Response;
+  try { r = await fetch(path, body === undefined ? { cache: "no-store" } : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); } catch { throw new TorreApiErr("NETWORK", 0); }
+  const j = (await r.json().catch(() => ({}))) as { error?: string } & T; if (!r.ok) throw new TorreApiErr(j.error ?? "SERVER", r.status); return j;
+}
+export const erroreTorre = (e: unknown) => { const c = e instanceof TorreApiErr ? e.code : "altro"; return ts((TESTI_ERR.includes(c) ? `tu.err.${c}` : "tu.err.altro") as TestoKey); };
+const TESTI_ERR = ["CARTE", "CARTA_NON_VALIDA", "FRASE", "FRASE_VIETATA", "FRASE_ETA", "NOME_PERSONA", "SEGNALINO", "VOTO", "DURATA", "NON_TROVATA", "CHIUSA", "GIA_VOTATO", "NICK", "NON_AUTORE", "TARDI", "CONFERMA", "NON_AMMESSO", "RATE_LIMIT", "NETWORK", "PIENA"];
+
+export interface NuovaTorre { carte: string[]; frase: string; eta?: number; personaggioPubblico: boolean; segnalino: { pos: number; effetto: Effetto } | null; votoAutore: number; durata: "30m" | "1h" | "3h" | "12h" | "24h" | "3g" | "7g" }
+export const creaTorre = (b: NuovaTorre) => call<{ id: string; admin: string; chiude: number; eta: Eta }>("/api/torri", b);
+export const vediTorre = (id: string, admin?: string) => call<VistaTorre>(`/api/torri/${id}/view?d=${encodeURIComponent(dispositivo())}${admin ? `&a=${encodeURIComponent(admin)}` : ""}`);
+export const votaTorre = (id: string, pos: number) => call<{ ok: true }>(`/api/torri/${id}/vote`, { dev: dispositivo(), pos });
+export const nickTorre = (id: string, nick: string) => call<{ ok: true; nick: string }>(`/api/torri/${id}/nick`, { dev: dispositivo(), nick });
+export const annullaTorre = (id: string, admin: string) => call<{ ok: true }>(`/api/torri/${id}/cancel`, { admin });
+export const chiudiTorre = (id: string, admin: string, motivo: string, conferma: string) => call<{ ok: true }>(`/api/torri/${id}/close`, { admin, motivo, conferma });
+export const segnalaTorre = (id: string) => call<{ ok: true }>(`/api/torri/${id}/report`, { dev: dispositivo() });
+export const caricaOg = (id: string, admin: string, jpeg: Blob) => new Promise<void>((ok, ko) => { const r = new FileReader(); r.onload = () => { const s = String(r.result), i = s.indexOf(","); call(`/api/torri/${id}/og`, { admin, img: s.slice(i + 1) }).then(() => ok(), ko); }; r.onerror = () => ko(r.error); r.readAsDataURL(jpeg); });
+/** Notifiche push (alla chiusura della torre). La chiave pubblica la dà il server solo se le notifiche sono configurate (altrimenti null e la funzione resta nascosta). */
+export const chiavePush = () => call<{ chiave: string | null }>("/api/torri/push").then((r) => r.chiave).catch(() => null);
+export const pushSupportato = () => typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const u8 = (b64: string) => { const p = b64.replace(/-/g, "+").replace(/_/g, "/"), r = atob(p + "=".repeat((4 - (p.length % 4)) % 4)); return Uint8Array.from(r, (c) => c.charCodeAt(0)); };
+export const pushAttivo = (id: string) => { try { return localStorage.getItem(`gdt.push.${id}`) === "1"; } catch { return false; } };
+/** Chiede il permesso, si iscrive e lo comunica al server. Esiti: ok, negato (permesso rifiutato), errore. */
+export async function attivaPush(id: string, chiave: string): Promise<"ok" | "negato" | "errore"> {
+  try {
+    if ((await Notification.requestPermission()) !== "granted") return "negato";
+    const reg = await navigator.serviceWorker.ready, sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(chiave) }));
+    await call(`/api/torri/${id}/push`, { dev: dispositivo(), sub: sub.toJSON() });
+    try { localStorage.setItem(`gdt.push.${id}`, "1"); } catch { /* niente */ }
+    return "ok";
+  } catch { return "errore"; }
+}
+export const linkTorre = (id: string) => `${location.origin}/t/${id}`;
+
+/** «2 g 21 h», «5 h 12 min», «8 min»: tempo mancante. */
+export function resta(ms: number): { g: number; h: number; m: number } { const m = Math.max(0, Math.floor(ms / 60_000)); return { g: Math.floor(m / 1440), h: Math.floor((m % 1440) / 60), m: m % 60 }; }

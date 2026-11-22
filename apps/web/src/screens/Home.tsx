@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
-import { Stage, Btn, navigate } from "../ui.tsx";
+import { useEffect, useMemo, useState } from "react";
+import { Stage, Btn, FAST, navigate, useStage } from "../ui.tsx";
 import { IntroSlides } from "../components/Intro.tsx";
 import HomeTools from "../components/HomeTools.tsx";
 import { t } from "../lib/testi.ts";
 import { dayId, loadTorre, nuovaTorre } from "../lib/torre.ts";
+import GameIcon from "../components/GameIcon.tsx";
+import HomeCarte, { POSTI_HOME } from "../components/HomeCarte.tsx";
+import { Uccelli } from "../components/Uccelli.tsx";
+import { skyLifeHtml, cloudBankHtml } from "../scene/clouds.ts";
 
 export default function Home() {
   const [how, setHow] = useState(false), [nuova, setNuova] = useState(() => nuovaTorre(loadTorre(), dayId()));
@@ -14,28 +18,39 @@ export default function Home() {
   }, []);
   return (
     <Stage bg="sky" testId="home">
-      <div className="logo">
-        <div className="l1">{t("home.l1")}</div><div className="l2">{t("home.l2")}</div><div className="l3">{t("home.l3")}</div>
+      <HomeScena>
+        <div className="logo">
+          <div className="l1">{t("home.l1")}</div><div className="l2">{t("home.l2")}</div><div className="l3">{t("home.l3")}</div>
+        </div>
+        <HomeCarte />
+        <img alt="" src="/scene/tower_pop.webp" style={{ position: "absolute", left: 36, top: 316, width: 300, zIndex: 6 }} />
+      </HomeScena>
+      <div className="home-dock" data-testid="home-dock">
+        <button type="button" className="hd" onClick={() => navigate("/crea?flash=1")} data-testid="go-flash"><i><GameIcon name="fulmine" size={38} /></i><b>{t("home.flash")}</b></button>
+        <button type="button" className={`hd y${nuova ? " tn" : ""}`} onClick={() => navigate("/torre")} data-testid="go-torre"><i><GameIcon name="torre" size={38} /></i><b>{t("home.t.giorno")}</b>{nuova && <em data-testid="torre-nuova">{t("home.torre.nuova")}</em>}</button>
+        <button type="button" className="hd" onClick={() => navigate("/torri/nuova")} data-testid="go-torri-utente"><i><GameIcon name="costruisci" size={38} /></i><b>{t("home.t.torre")}</b></button>
       </div>
-      <img className="cut stk" alt="" src="/cutouts/p05-i01.webp" style={{ position: "absolute", height: 136, left: 66, top: 283, zIndex: 5 }} />
-      <img className="cut stk" alt="" src="/cutouts/p05-i02.webp" style={{ position: "absolute", height: 148, left: 134, top: 262, zIndex: 5 }} />
-      <img className="cut stk" alt="" src="/cutouts/p05-i03.webp" style={{ position: "absolute", height: 136, left: 212, top: 283, zIndex: 5 }} />
-      <img alt="" src="/scene/tower_pop.webp" style={{ position: "absolute", left: 52, top: 322, width: 261, zIndex: 6 }} />
       <div className="home-btns">
         <Btn onClick={() => navigate("/crea")} testId="go-create">{t("home.crea")}</Btn>
         <Btn kind="red" onClick={() => navigate("/entra")} testId="go-join">{t("home.entra")}</Btn>
-        <div className="seg">
-          <Btn kind="pap" onClick={() => navigate("/crea?flash=1")} style={{ fontSize: 16, padding: "10px 6px" }} testId="go-flash">⚡ {t("home.flash")}</Btn>
-          <Btn kind={nuova ? "mus" : "pap"} onClick={() => navigate("/torre")} className={nuova ? "tn" : ""} style={{ fontSize: 16, padding: "10px 6px" }} testId="go-torre">🏰 {t("home.torre")}{nuova && <i className="tnew" data-testid="torre-nuova">{t("home.torre.nuova")}</i>}</Btn>
-        </div>
-        <div className="seg">
-          <Btn kind="pap" onClick={() => navigate("/crea?solo=1")} style={{ fontSize: 16, padding: "10px 6px" }} testId="go-solo">{t("home.solo")}</Btn>
-          <Btn kind="pap" onClick={() => setHow(true)} style={{ fontSize: 16, padding: "10px 6px" }} testId="go-how">{t("home.come")}</Btn>
-        </div>
       </div>
-      <HomeTools />
+      <HomeTools onHow={() => setHow(true)} />
       <div className="credit" data-testid="credit">{t("home.credito")}</div>
       {how && <IntroSlides onClose={() => setHow(false)} />}
     </Stage>
+  );
+}
+
+/** Cielo vivo (nuvole che scorrono, uccellini) e banco di nuvole in basso, dietro e davanti alla torre della Home. */
+function HomeScena({ children }: { children: React.ReactNode }) {
+  const { H } = useStage(), cielo = useMemo(() => skyLifeHtml(!FAST), []), banco = useMemo(() => cloudBankHtml(0), []);
+  const posatoi = useMemo(() => [...POSTI_HOME.flatMap((p) => [{ x: p.x + p.w * 0.3, y: p.y - 1 }, { x: p.x + p.w * 0.72, y: p.y - 1 }]), { x: 58, y: 330 }, { x: 98, y: 322 }, { x: 274, y: 322 }, { x: 316, y: 332 }], []);
+  return (
+    <>
+      <div className="hs-cielo" style={{ height: H }} dangerouslySetInnerHTML={{ __html: cielo }} />
+      {children}
+      <Uccelli posatoi={posatoi} n={6} z={8} h={H} />
+      <div className="hs-banco" style={{ top: H - 150, height: 160 }} dangerouslySetInnerHTML={{ __html: banco }} />
+    </>
   );
 }

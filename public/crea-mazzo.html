@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Crea mazzo · Giù dalla Torre</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));--bg:#f6f1e7;--card:#fff;--ink:#2a2118;--mut:#7a6b5a;--line:#e3d8c4;--acc:#b5471f;--ok:#2f7d4f;--err:#b3261e;--paper:#f4e3bd;--red:#e8362b;--mus:#ffc72c;--navy:#13224a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-left:var(--gut);padding-right:var(--gutr)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:#fff;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gutr));padding:10px var(--gutr) 10px var(--gut);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:16px;margin:0;flex:1 1 auto}
+button,.btn{font:inherit;border:0;border-radius:8px;padding:8px 12px;background:var(--acc);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.4;cursor:default}
+main{max-width:1100px;margin:0 auto;padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+section h2{margin:0 0 8px;font-size:16px}
+section p.h{margin:0 0 10px;color:var(--mut);font-size:13.5px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sw i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}
+.thumbs div{position:relative;aspect-ratio:2/3;background:#ddd center/cover;border-radius:5px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.thumbs div b{position:absolute;left:2px;top:2px;background:#fff;border-radius:99px;font-size:11px;padding:0 5px}
+.thumbs div.sel{box-shadow:0 0 0 3px var(--acc)}.thumbs div.sel b{background:var(--acc);color:#fff}
+.msg{font-size:13px;margin:6px 0}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.fr{display:grid;grid-template-columns:1fr 112px 64px 24px;gap:6px;margin-bottom:6px;align-items:start}
+.fr .e{grid-column:1/-1;font-size:12px;color:var(--err);margin:-3px 0 2px}
+.fr button{padding:6px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600}
+.names{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;margin-top:6px;max-height:320px;overflow:auto;align-items:center;font-size:13px}
+.et-sel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.et-sel button{padding:5px 9px;font-size:13px}.et-sel button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.et-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:5px;max-height:230px;overflow:auto;margin:6px 0}
+.et-list div{position:relative;aspect-ratio:2/3;background:#ddd center/cover;border-radius:5px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.et-list div.on{box-shadow:0 0 0 3px var(--acc)}.et-list div i{position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid #fff}
+.et-fr{display:flex;flex-direction:column;gap:4px;max-height:230px;overflow:auto;margin:6px 0}.et-fr button{text-align:left;padding:6px 9px;font-size:13px;background:#fff;color:var(--ink);border:1px solid var(--line)}.et-fr button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.et-fr button i{font-style:normal;color:var(--ok);margin-left:4px}
+.et-ed{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fcfaf5;margin-top:8px}
+.et-ed h3{margin:0 0 6px;font-size:14px}.et-ed h4{margin:10px 0 4px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:12.5px;background:#fff;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.chip.nuovo{border-style:dashed;border-color:#c77c00}.chip select{border:0;background:transparent;color:inherit;padding:0;width:auto;font-size:12px}.chip b{cursor:pointer;opacity:.8}
+.et-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.et-tools input[type=text]{flex:1 1 140px}
+.avv{background:#fffbe9;border:1px solid #ecdca0;border-radius:8px;padding:8px 10px;font-size:12.5px;margin:8px 0}
+.prev{position:sticky;top:calc(60px + env(safe-area-inset-top,0px))}
+.prev h2{font-size:14px;color:var(--mut);margin:0 0 6px}
+.stage{position:relative;height:290px;border-radius:14px;overflow:hidden;background:repeating-conic-gradient(from -4deg at 50% 34%,#79d3ee 0 6deg,#4fbce6 6deg 12deg);border:3px solid var(--navy);margin-bottom:12px}
+.stage .box{position:absolute;left:44px;top:34px}
+.sheet{position:relative;background:var(--paper);border:3px solid var(--navy);border-radius:14px;padding:12px 14px;color:var(--navy);font-family:Nunito,system-ui,sans-serif}
+/* ---- stessi stili dell'app (pagina Espansioni): scatola 3D e foglio ---- */
+.eb-sc{perspective:900px;position:relative}
+.eb-k{position:absolute;left:12px;top:22px;transform-origin:0 0}
+.eb{position:relative;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-30deg)}
+.eb>div{position:absolute;border:4px solid var(--navy);backface-visibility:hidden}
+.eb-f{background:var(--a);overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.eb-f::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0 20%,transparent 22%) 0 0/9px 9px;opacity:.13}
+.eb-band{position:relative;width:100%;background:var(--navy);color:var(--mus);font:400 11px/1 Anton;letter-spacing:.18em;text-align:center;padding:5px 0 4px;z-index:2}
+.eb-nm{position:relative;z-index:2;font:400 var(--fs)/.88 Anton;text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 var(--navy),4px 4px 0 var(--navy);text-align:center;margin-top:8px;padding:0 6px;transform:rotate(-3deg)}
+.eb-art{position:absolute;left:0;right:0;bottom:6px;height:46%;z-index:2}
+.eb-art i{position:absolute;aspect-ratio:2/3;background:center/cover #fff;border:3px solid #fff;border-radius:6px;box-shadow:2px 3px 0 var(--navy)}
+.eb-sd{background:var(--a);filter:brightness(.62);display:grid;place-items:center;overflow:hidden}
+.eb-sd span{font:400 15px/1 Anton;color:#fff;letter-spacing:.14em;text-transform:uppercase;transform:rotate(90deg);white-space:nowrap}
+.eb-tp{background:var(--a);filter:brightness(1.18)}
+.eb-tp::after{content:"";position:absolute;left:12%;right:12%;top:35%;height:30%;background:#fff7e0;border:2px solid var(--navy);opacity:.9}
+.p-lb{display:block;font:400 20px/1 'Caveat Brush',cursive;transform:rotate(-1deg)}
+.p-tit{display:block;font:400 30px/.95 Anton;text-transform:uppercase}
+.p-meta{display:block;font:800 12px/1.3 Nunito;opacity:.85;margin-top:3px}
+.p-price{font:400 22px/1 Anton;background:var(--mus);border:3px solid var(--navy);box-shadow:3px 3px 0 var(--navy);padding:5px 9px;transform:rotate(4deg);display:inline-block}
+.p-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.p-desc{font:700 13.5px/1.35 Nunito;margin:0 0 10px}
+.p-mini{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.p-mini i{display:block;aspect-ratio:2/3;background:center/cover #fff;border:2px solid #fff;border-radius:5px;box-shadow:1px 2px 0 var(--navy)}
+.p-mini i.lk{filter:grayscale(1) brightness(.5)}
+.p-phr{background:var(--red);color:#fff;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy);padding:9px 12px;font:700 14px/1.25 Nunito;margin:10px 0 4px}
+.p-phr small{display:block;font:400 11px/1 Anton;letter-spacing:.1em;text-transform:uppercase;opacity:.9;margin-bottom:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Crea mazzo · Giù dalla Torre</h1>
+  <button class="sec" id="nuovo">Nuovo mazzo</button>
+  <button id="scarica" disabled>Scarica ZIP</button>
+</header>
+<main>
+<div>
+  <section id="bozza">
+    <h2>Bozza e progetto</h2>
+    <p class="h">Il lavoro si salva da solo in questo browser. Per riprenderlo su un altro dispositivo, o conservarlo, esporta il progetto in un file e riaprilo quando vuoi.</p>
+    <div class="avv" id="ripresa" hidden><span id="ripresaTxt"></span> <div class="et-tools"><button id="ripresaSi">Riprendi la bozza</button><button class="sec" id="ripresaNo">Scartala</button></div></div>
+    <div class="row"><div><label>Salva da solo ogni</label><select id="autoN"><option value="3">3 modifiche</option><option value="5">5 modifiche</option><option value="10" selected>10 modifiche</option><option value="20">20 modifiche</option><option value="50">50 modifiche</option></select></div>
+      <div style="align-self:end"><button class="sec" id="salvaOra" style="width:100%">Salva ora</button></div></div>
+    <div class="msg" id="autoMsg">Nessuna modifica da salvare.</div>
+    <div class="et-tools"><button class="sec" id="esportaProg">Esporta il progetto (.json)</button><label class="btn sec" style="margin:0;font-weight:400;border:1px solid var(--line);background:#fff;color:var(--ink)">Riprendi un progetto…<input type="file" id="progFile" accept=".json,application/json" hidden></label></div>
+    <div class="msg" id="progMsg"></div>
+  </section>
+  <section>
+    <h2>1 · Mazzo da modificare (facoltativo)</h2>
+    <p class="h">Per cambiare un mazzo già pubblicato scegli qui il suo nome. Il catalogo viene letto da <code>/espansioni/catalogo.json</code>; se apri la pagina da file, caricalo a mano.</p>
+    <div class="row"><select id="esist"><option value="">Nuovo mazzo</option></select><input type="file" id="catFile" accept=".json"></div>
+    <div class="msg" id="catMsg"></div>
+  </section>
+  <section>
+    <h2>2 · Fogli delle carte</h2>
+    <p class="h">Carica i fogli (immagini con 9 carte, 3×3, su fondo bianco). Le carte vengono ritagliate in 320×480 nell'ordine: foglio per foglio, da sinistra a destra e dall'alto in basso. Un mazzo ha di norma 4 fogli (36 carte).</p>
+    <input type="file" id="fogli" accept="image/*" multiple>
+    <div class="msg" id="foglMsg"></div>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+  <section>
+    <h2>3 · Scatola e pagina</h2>
+    <div class="row"><div><label>Nome del mazzo</label><input type="text" id="nome" maxlength="16" placeholder="Es. Anni '90"></div>
+      <div><label>Identificativo (a-z, 0-9)</label><input type="text" id="id" maxlength="12" placeholder="anni90"></div></div>
+    <div class="row"><div><label>Colore della scatola</label><input type="color" id="colore" value="#8e44c8"><div class="sw" id="sw"></div></div>
+      <div><label>Prezzo</label><input type="text" id="prezzo" value="€ 2,99"></div>
+      <div><label>Stato</label><select id="stato"><option value="vendita">In vendita</option><option value="arrivo">In arrivo (non giocabile)</option></select></div></div>
+    <div class="row"><div><label>Carte d'anteprima in chiaro</label><input type="number" id="anteprima" min="0" max="36" value="6"></div>
+      <div><label><input type="checkbox" id="novita"> Bollino «Novità»</label></div></div>
+    <label>Descrizione (pagina del mazzo)</label><textarea id="descr" placeholder="Una o due frasi che presentano il mazzo."></textarea>
+    <label>Le 3 carte sul fronte della scatola (tocca le miniature qui sotto, nell'ordine)</label>
+    <div class="msg">Scelte: <span id="scelte">–</span></div>
+    <div class="thumbs" id="thumbs2"></div>
+    <details><summary>Nomi delle carte (facoltativo: testo alternativo per i lettori di schermo)</summary><div class="names" id="names"></div></details>
+  </section>
+  <section>
+    <h2>4 · Frasi del Megafono</h2>
+    <p class="h">Ogni frase completa: «Oggi sale/salgono sulla torre <i>…</i>». Scrivi solo la parte dopo «sulla torre»: deve iniziare con <b>chi</b>, <b>i più</b>, <b>quelli che</b> o <b>il più</b>, finire con un punto ed essere lunga al massimo 80 caratteri. Il verbo si sceglie da solo («i più»/«quelli che» → salgono). Di norma 18.</p>
+    <div id="frasi"></div>
+    <div class="row"><button class="sec" id="addFrase">+ Aggiungi frase</button><button class="sec" id="incolla">Incolla più frasi (una per riga)</button></div>
+    <div id="incollaBox" hidden style="margin-top:8px"><textarea id="incollaTxt" placeholder="chi …&#10;i più …"></textarea><div class="row" style="margin-top:6px"><button id="incollaOk">Aggiungi le frasi</button><button class="sec" id="incollaNo">Annulla</button></div></div>
+    <div class="avv" id="genBox" hidden>
+      <b>Claude scrive le frasi</b> · propone frasi nuove nello stile del gioco, in base a nome, descrizione e carte del mazzo. Usa il tuo account Claude; controlla e correggi le frasi proposte.
+      <div class="row"><div><label>Quante frasi</label><input type="number" id="genN" min="1" max="30" value="18"></div>
+        <div><label>Tono ed età</label><select id="genTono"><option value="misto">Misto (10+ e 14+)</option><option value="soft">Leggero (10+)</option><option value="deciso">Più pungente (14+)</option></select></div></div>
+      <label>Idee o temi da toccare (facoltativo)</label><textarea id="genExtra" style="min-height:56px" placeholder="Es. supereroi che falliscono nelle cose quotidiane; evitare battute sul lavoro"></textarea>
+      <label style="font-weight:400"><input type="checkbox" id="genImg" checked> Fai guardare a Claude anche le carte (se caricate in questa sessione)</label>
+      <label style="font-weight:400"><input type="checkbox" id="genSost"> Sostituisci le frasi che ci sono già (altrimenti si aggiungono)</label>
+      <div class="et-tools"><button id="genVai">Genera le frasi</button><button class="sec" id="genStop" hidden>Ferma</button></div>
+      <div class="msg" id="genMsg"></div>
+    </div>
+    <label>Frase d'esempio mostrata nella pagina</label><select id="esempio"></select>
+    <div class="msg" id="frMsg"></div>
+  </section>
+  <section>
+    <h2>5 · Etichette per i bot (facoltativo)</h2>
+    <p class="h">Servono ai giocatori virtuali per capire chi è chi: una carta con certi <b>tipi</b> (che persona è) e <b>temi</b> (di cosa si parla) viene abbinata alle frasi con le stesse etichette. Senza etichette i bot giocano le carte alla cieca. Scegli una carta o una frase, poi tocca le etichette (al massimo 3 tipi e 6 temi, con peso da 1 «accenno» a 3 «tratto dominante»).</p>
+    <div class="avv">Un tipo o un tema <b>nuovo</b> funziona solo se compare sia su carte sia su frasi (anche di questo mazzo): etichetta quindi anche le frasi. <b>Ruolo</b> e <b>aspetto</b> attivano i «luoghi comuni» del gioco (es. politico → ipocrita, giacca e cravatta → ambizioso): usali con giudizio, soprattutto per persone reali. Non si possono inventare.</div>
+    <div class="msg" id="etMsg"></div>
+    <div class="avv" id="etAI" hidden>
+      <b>Suggerimenti di Claude</b> · Claude guarda l'immagine e propone le etichette (usa il tuo account Claude, ti chiede il permesso la prima volta). Controlla sempre e correggi.
+      <label style="font-weight:400"><input type="checkbox" id="reali"> Persone reali: niente tipi di carattere, solo temi, ruolo e abbigliamento visibile</label>
+      <div class="et-tools"><button class="sec" id="sugUna">Suggerisci per questa carta/frase</button><button class="sec" id="sugTutte">Suggerisci per tutte quelle senza etichette</button><button class="sec" id="sugStop" hidden>Ferma</button></div>
+      <div class="msg" id="sugMsg"></div>
+    </div>
+    <details id="etJson"><summary>Importa o copia le etichette (JSON)</summary>
+      <p class="h" style="margin-top:6px">Per farti aiutare in una chat con Claude: «Copia» e incolla il testo nella chat; Claude ti risponde con lo stesso formato e lo metti nella casella con «Applica». Le etichette si abbinano a carte e frasi in ordine.</p>
+      <textarea id="etJsonTxt" placeholder='{"carte":[{"tipi":{"furbo":2},"temi":{"viaggio":3}}],"frasi":[]}'></textarea>
+      <div class="et-tools"><button class="sec" id="etCopia">Copia le etichette attuali</button><button id="etApplica">Applica il JSON incollato</button></div>
+      <div class="msg" id="etJsonMsg"></div>
+    </details>
+    <div class="et-sel"><button class="sec on" data-v="carta">Carte</button><button class="sec" data-v="frase">Frasi</button></div>
+    <div id="etPick"></div>
+    <div class="et-ed" id="etEd"></div>
+  </section>
+  <section>
+    <h2>6 · Installazione</h2>
+    <p class="h">«Scarica ZIP» crea: le carte <code>public/espansioni/&lt;id&gt;/cNN.webp</code> e il nuovo <code>public/espansioni/catalogo.json</code> (con tutti gli altri mazzi, versione + 1). Scompatta lo ZIP nella cartella principale del progetto (sovrascrivendo), fai commit e pubblica; oppure caricalo in chat e lo inserisco io. Non occorre altro: il gioco legge frasi e carte dal catalogo. Le etichette per i bot sono incluse nel catalogo.</p>
+    <div class="msg" id="errMsg"></div>
+  </section>
+</div>
+<aside class="prev">
+  <h2>Anteprima della scatola</h2>
+  <div class="stage" id="stage"></div>
+  <h2>Anteprima della pagina del mazzo</h2>
+  <div class="sheet" id="sheet" style="--a:#8e44c8"></div>
+</aside>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const FAMIGLIE = ["etichetta", "collettivo", "confronto", "convinzione", "ribaltato"], ETA = ["10+", "14+", "18+", "6+"];
+const COLORI = ["#e8362b", "#8e44c8", "#14a3a1", "#ff7aa8", "#ffc72c", "#2f7be0", "#3aa655", "#8a5a3b", "#13224a"];
+let carte = [];              // [{ url, blob? }] in ordine
+let sceltaBox = [];          // numeri carta (1..N) del fronte della scatola
+let frasi = [];              // [{ testo, famiglia, eta }]
+let catalogo = null, modifica = null, vocab = null, vistaEt = "carta", bersaglio = 0;
+fetch("/espansioni/vocabolario.json").then((r) => r.json()).then((v) => { vocab = v; etichette(); })
+.catch(() => { vocab = VOCAB_INCLUSO; etichette(); });   // aperta da file: elenco incluso nella pagina
+const VOCAB_INCLUSO = /*VOC*/{"nota":"Generato da tools/espansioni/vocabolario.mjs: non modificare a mano.","limiti":{"pesi":[1,2,3],"max_tipi":3,"max_temi":6},"tipi":[{"id":"vanitoso","def":"Si crede il migliore, cura l'immagine, ama farsi guardare e applaudire."},{"id":"arrogante","def":"Prepotente e presuntuoso, vuole avere ragione e comandare."},{"id":"bugiardo","def":"Mente, inganna, racconta cose non vere."},{"id":"ipocrita","def":"Dice una cosa e ne fa un'altra; sorride in faccia e pugnala alle spalle."},{"id":"furbo","def":"Approfittatore, paraculo, trova la scorciatoia a spese altrui."},{"id":"avaro","def":"Tirchio, scrocca, non paga mai, non restituisce."},{"id":"spendaccione","def":"Spende senza freni, sperpera, vive sopra le possibilità."},{"id":"pigro","def":"Scansafatiche, divano, evita fatica e responsabilità."},{"id":"goffo","def":"Maldestro, combina disastri, rompe cose, inciampa."},{"id":"distratto","def":"Smemorato, svampito, perde chiavi e filo del discorso."},{"id":"rabbioso","def":"Nervoso, litigioso, perde la pazienza, brontola."},{"id":"vendicativo","def":"Rancoroso, non perdona, si vendica."},{"id":"drammatico","def":"Teatrale, si lamenta, fa la vittima, esagera le emozioni."},{"id":"saputello","def":"Sa tutto lui, corregge gli altri, pedante."},{"id":"moralista","def":"Predica bene e fa la morale agli altri."},{"id":"pettegolo","def":"Sparla, spettegola, racconta i fatti altrui."},{"id":"impiccione","def":"Curioso dei fatti altrui, si intromette, spia."},{"id":"influencer","def":"Vive per i social, foto, follower, visibilità."},{"id":"ambizioso","def":"Lavoratore o arrivista, carriera, capo, ufficio."},{"id":"genitore","def":"Mamma o papà, accudisce, apprensivo con i figli."},{"id":"sportivo","def":"Atletico, vive di sport, palestra, gare."},{"id":"religioso","def":"Devoto o bigotto, chiesa, preghiera, santarello."},{"id":"complottista","def":"Vede complotti, teorie strane, superstizioso."},{"id":"politico","def":"Politico o che ragiona da politico: promesse, voti, potere."},{"id":"ribelle","def":"Anticonformista, infrange le regole, trasgressivo."},{"id":"eccentrico","def":"Strano, bizzarro, fuori dagli schemi."},{"id":"nerd","def":"Appassionato di tecnologia, scienza, fumetti, giochi."},{"id":"artista","def":"Creativo, musicista, pittore, attore, bohémien."},{"id":"guru","def":"Esperto o maestro autoproclamato, santone, motivatore."},{"id":"festaiolo","def":"Animatore di feste, sempre in giro, vita notturna."},{"id":"romantico","def":"Sentimentale, corteggiatore, sognatore d'amore."},{"id":"infedele","def":"Tradisce, seduttore seriale, non fedele."},{"id":"geloso","def":"Possessivo, controllante, geloso del partner."},{"id":"coraggioso","def":"Audace, affronta il pericolo (anche per vantarsi)."},{"id":"codardo","def":"Vigliacco, scappa, si nasconde, evita i rischi."},{"id":"ingenuo","def":"Credulone, si fa fregare, candido."},{"id":"noioso","def":"Pedante, monotono, antipatico, spegne l'atmosfera."},{"id":"impulsivo","def":"Agisce senza pensare, precipitoso."},{"id":"mangione","def":"Vive per il cibo, ingordo, a sbafo."},{"id":"egoista","def":"Pensa solo a sé, non condivide, non aiuta."},{"id":"invidioso","def":"Invidia gli altri, rosica, non sopporta i successi altrui."},{"id":"maleducato","def":"Scortese, sfacciato, non saluta, non rispetta le regole di buona educazione."},{"id":"testardo","def":"Cocciuto, non cede, non ammette di aver torto o perso."},{"id":"ansioso","def":"Preoccupato, in apprensione, vive di paure e allarmi."},{"id":"viziato","def":"Capriccioso, abituato ad avere tutto, pretenzioso."},{"id":"ruffiano","def":"Lecchino, adulatore, ruffiano con chi comanda."},{"id":"inaffidabile","def":"Non mantiene le promesse, arriva tardi, non ci si può contare."},{"id":"cinico","def":"Disilluso, sarcastico, diffida di tutti."},{"id":"chiacchierone","def":"Parla troppo, rumoroso, non sta zitto."},{"id":"dispettoso","def":"Fa dispetti, punzecchia, piccole cattiverie."},{"id":"pignolo","def":"Perfezionista, maniaco dei dettagli e del controllo."}],"temi":[{"id":"amore","def":"Relazioni sentimentali, innamoramento, coppia."},{"id":"tradimento","def":"Infedeltà, corna, amanti, tradire un amico."},{"id":"seduzione","def":"Rimorchiare, flirt, sesso, conquista."},{"id":"famiglia","def":"Parenti, genitori, suoceri, casa di famiglia."},{"id":"amicizia","def":"Amici, compagnia, lealtà tra amici."},{"id":"bambini","def":"Figli piccoli, infanzia, baby-sitter."},{"id":"giovinezza","def":"Giovani, adolescenti, ragazzi."},{"id":"vecchiaia","def":"Anziani, pensione, nonni."},{"id":"scuola","def":"Scuola, università, studio, insegnanti."},{"id":"lavoro","def":"Ufficio, capo, colleghi, lavoro di gruppo."},{"id":"carriera","def":"Promozioni, ambizione, aumenti, curriculum."},{"id":"soldi","def":"Denaro, conti, prestiti, mance, spese."},{"id":"truffe","def":"Inganni economici, raggiri, corruzione."},{"id":"legge","def":"Tribunale, polizia, multe, regole, carcere."},{"id":"politica","def":"Elezioni, governo, partiti, potere."},{"id":"religione","def":"Chiesa, preghiera, funerali, fede."},{"id":"superstizione","def":"Sfortuna, scaramanzia, oroscopi, complotti."},{"id":"social","def":"Social network, foto, follower, messaggi."},{"id":"tecnologia","def":"Telefoni, computer, internet, gadget."},{"id":"spettacolo","def":"Cinema, TV, teatro, palco, celebrità."},{"id":"musica","def":"Musica, concerti, strumenti, cantare."},{"id":"arte","def":"Pittura, creatività, mostre, scrivere."},{"id":"cultura","def":"Libri, sapere, musei, discussioni colte."},{"id":"moda","def":"Vestiti, trucco, look, stile."},{"id":"corpo","def":"Aspetto fisico, palestra, bellezza, igiene."},{"id":"salute","def":"Malattie, medici, dieta, benessere."},{"id":"sport","def":"Sport, partite, squadra, arbitro."},{"id":"natura","def":"Montagna, campeggio, escursioni, aria aperta."},{"id":"animali","def":"Cani, gatti, animali domestici."},{"id":"ambiente","def":"Ecologia, rifiuti, riciclo."},{"id":"viaggio","def":"Vacanze, gite, aeroporti, valigie."},{"id":"mezzi","def":"Auto, treno, traffico, parcheggio."},{"id":"casa","def":"Abitazione, vicini, condominio, pulizie, bricolage."},{"id":"cibo","def":"Cucina, ristoranti, mangiare, cene."},{"id":"alcol","def":"Bere, ubriacarsi, bar."},{"id":"fumo","def":"Sigarette, fumare."},{"id":"feste","def":"Feste, compleanni, serate, ricorrenze."},{"id":"notte","def":"Vita notturna, locali, discoteca, tardi."},{"id":"imbarazzo","def":"Figuracce, vergogna, situazioni imbarazzanti."},{"id":"bugie","def":"Menzogne, scuse, segreti nascosti."},{"id":"pettegolezzo","def":"Voci, chiacchiere, sparlare."},{"id":"segreti","def":"Confessioni, cose nascoste, privacy."},{"id":"fiducia","def":"Lealtà, promesse, affidabilità, scarica barile."},{"id":"rabbia","def":"Litigi, rancore, vendetta, nervosismo."},{"id":"coraggio","def":"Paura, rischio, audacia, codardia."},{"id":"pigrizia","def":"Fare niente, rimandare, divano."},{"id":"caos","def":"Disordine, disastri, rovinare, distrazione."},{"id":"gioco","def":"Giochi, scommesse, fortuna, carte."},{"id":"morte","def":"Funerali, lutto, eredità, defunti."},{"id":"vanita","def":"Vantarsi, presunzione, volersi mettere in mostra."}],"ruoli":[{"id":"politico","def":"Fa politica o amministra: comizi, cartelli, mazzette, municipio"},{"id":"religioso","def":"Uomo di chiesa o monaco"},{"id":"insegnante","def":"Insegna o spiega davanti a una classe"},{"id":"studente","def":"Va a scuola o all'università: zaino, quaderni, libri"},{"id":"sanitario","def":"Lavora in ospedale: divisa, stetoscopio"},{"id":"giudice","def":"Giudice: toga, martelletto"},{"id":"cuoco","def":"Cucina di mestiere: cappello, pentole"},{"id":"tassista","def":"Guida un taxi"},{"id":"ciclista","def":"In bici su strada"},{"id":"meccanico","def":"Ripara auto"},{"id":"corriere","def":"Consegna pacchi o posta"},{"id":"venditore","def":"Vende porta a porta o al banco"},{"id":"guardia","def":"Guardia giurata, sicurezza"},{"id":"hacker","def":"Computer, cappuccio, maschera anonima"},{"id":"giornalista","def":"Microfono, telecamera, giornale"},{"id":"comico","def":"Fa ridere su un palco"},{"id":"artista","def":"Dipinge, fotografa, crea"},{"id":"musicista","def":"Suona o canta"},{"id":"rapper","def":"Rap, catene, microfono"},{"id":"punk","def":"Sottocultura punk: creste, borchie"},{"id":"hippie","def":"Sottocultura hippie: pace e amore"},{"id":"turista","def":"In vacanza: cappello, macchina fotografica, valigia"},{"id":"istruttore","def":"Personal trainer, istruttore di palestra o yoga"},{"id":"influencer","def":"Vive di social: telefono, treppiede, prodotti"},{"id":"guru","def":"Maestro spirituale o motivatore"},{"id":"manager","def":"Affari e carriera: giacca, valigetta"},{"id":"impiegato","def":"Lavoro d'ufficio"},{"id":"trader","def":"Finanza, criptovalute, monitor di borsa"},{"id":"nerd","def":"Computer, giochi da tavolo, fumetti, invenzioni"},{"id":"attivista","def":"Protesta o fa campagne: cartelli, striscioni"},{"id":"genitore","def":"Padre o madre con i figli"},{"id":"presentatore","def":"Conduce o partecipa a un programma tv"},{"id":"scienziato","def":"Professore o ricercatore: lavagne, formule"},{"id":"atleta","def":"Corre, si allena, combatte"},{"id":"mago","def":"Cartomante, indovino, mago"},{"id":"reginetta","def":"Concorso di bellezza: fascia e corona"},{"id":"architetto","def":"Progetta: planimetrie, cantieri"},{"id":"bibliotecario","def":"Biblioteca: scaffali, libri"}],"aspetti":[{"id":"occhiali","def":"Occhiali da vista"},{"id":"occhiali_sole","def":"Occhiali da sole"},{"id":"completo","def":"Giacca e cravatta, tailleur"},{"id":"catena_oro","def":"Catene e collane vistose, d'oro"},{"id":"cappellino","def":"Cappellino da baseball"},{"id":"berretto","def":"Berretto di lana"},{"id":"divisa","def":"Divisa o abiti da lavoro (cuoco, sanitario, toga, tonaca, sicurezza)"},{"id":"abito_elegante","def":"Abito da sera o da cerimonia"},{"id":"abbigliamento_sportivo","def":"Tuta, canotta, pantaloncini, costume da gara"},{"id":"cuffie","def":"Cuffie o auricolari"},{"id":"sandali","def":"Sandali, anche con i calzini"},{"id":"camicia_hawaiana","def":"Camicia a fiori da vacanza"},{"id":"giacca_pelle","def":"Giubbotto di pelle"},{"id":"borchie","def":"Borchie e stivali da punk"},{"id":"fascia_corona","def":"Fascia di concorso e corona"},{"id":"pantofole","def":"Pantofole"},{"id":"collana","def":"Collane etniche o spirituali"},{"id":"cappello_stagnola","def":"Cappello di stagnola"},{"id":"casco","def":"Casco da moto o da bici"},{"id":"maschera","def":"Maschera sul volto"},{"id":"capelli_colorati","def":"Capelli colorati o cresta"},{"id":"sciarpa","def":"Sciarpa o foulard"},{"id":"cravatta","def":"Cravatta"}]}/*FINE*/;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12);
+const verboDi = (t) => (/^(i più|quelli che)(?=\s)/.test(t) ? "salgono" : "sale");
+
+// ---------- catalogo esistente ----------
+function leggiCatalogo(c, daMemoria) {
+  catalogo = c; if (!daMemoria) { try { localStorage.setItem("cm.catalogo", JSON.stringify(c)); } catch (e) { /* memoria non disponibile */ } } const sel = $("esist"); sel.innerHTML = '<option value="">Nuovo mazzo</option>' + c.mazzi.map((m) => `<option value="${m.id}">${esc(m.nome)} (${m.id})</option>`).join("");
+  $("catMsg").className = "msg ok"; $("catMsg").textContent = `Catalogo versione ${c.versione}: ${c.mazzi.length} mazzi.${daMemoria ? " (ricordato dall'ultima volta: se è cambiato, caricalo di nuovo)" : ""}`;
+}
+fetch("/espansioni/catalogo.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : Promise.reject()).then(leggiCatalogo).catch(() => { let m = null; try { m = JSON.parse(localStorage.getItem("cm.catalogo") || "null"); } catch (e) { /* niente */ } if (m && m.mazzi) { leggiCatalogo(m, true); return; } $("catMsg").className = "msg err"; $("catMsg").textContent = "Catalogo non trovato: caricalo a mano (public/espansioni/catalogo.json) per non perdere gli altri mazzi."; });
+$("catFile").onchange = async (e) => { try { leggiCatalogo(JSON.parse(await e.target.files[0].text())); } catch { $("catMsg").className = "msg err"; $("catMsg").textContent = "File non valido."; } };
+$("esist").onchange = () => {
+  const m = catalogo && catalogo.mazzi.find((x) => x.id === $("esist").value); modifica = m || null; if (!m) return;
+  $("nome").value = m.nome; $("id").value = m.id; $("id").disabled = true; $("colore").value = m.colore; $("prezzo").value = m.prezzo; $("stato").value = m.stato; $("anteprima").value = m.anteprima; $("novita").checked = !!m.novita; $("descr").value = m.descrizione;
+  carte = Array.from({ length: m.carte }, (_, i) => ({ url: `${m.cartella}c${String(i + 1).padStart(2, "0")}.webp`, nome: (m.nomi || [])[i] || "", et: copiaEt(((m.etichette || {}).carte || [])[i]) }));
+  sceltaBox = (m.scatola || []).slice(); frasi = (m.frasiMegafono || []).map((f, i) => ({ testo: f.testo, famiglia: f.famiglia, eta: f.eta, et: copiaEt(((m.etichette || {}).frasi || [])[i]) })); bersaglio = 0;
+  $("esempio").dataset.v = m.esempio; $("foglMsg").className = "msg ok"; $("foglMsg").textContent = `Uso le ${m.carte} carte già pubblicate. Carica nuovi fogli solo per sostituirle.`;
+  tutto();
+};
+$("nuovo").onclick = () => { modifica = null; modificaId = null; carte = []; sceltaBox = []; frasi = []; ["nome", "id", "descr"].forEach((k) => { $(k).value = ""; }); $("id").disabled = false; $("esist").value = ""; $("fogli").value = ""; $("foglMsg").textContent = ""; $("esempio").dataset.v = ""; tutto(); };
+
+// ---------- ritaglio dei fogli ----------
+function corse(v, minLen) { const r = []; let s = null; v.forEach((x, i) => { if (x && s === null) s = i; if (!x && s !== null) { if (i - s >= minLen) r.push([s, i]); s = null; } }); if (s !== null && v.length - s >= minLen) r.push([s, v.length]); return r; }
+async function ritaglia(file) {
+  const bmp = await createImageBitmap(file), W = bmp.width, H = bmp.height, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(bmp, 0, 0); const d = cx.getImageData(0, 0, W, H).data;
+  const colN = new Float32Array(W), rowN = new Float32Array(H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (d[i] + d[i + 1] + d[i + 2] < 735 && d[i + 3] > 10) { colN[x]++; rowN[y]++; } }
+  let cols = [], rows = [];
+  for (const t of [0.2, 0.12, 0.3]) { cols = corse(Array.from(colN, (v) => v / H > t), W * 0.057); rows = corse(Array.from(rowN, (v) => v / W > t), H * 0.04); if (cols.length === 3 && rows.length === 3) break; }
+  if (cols.length !== 3 || rows.length !== 3) throw new Error(`${file.name}: non trovo una griglia 3×3 (trovate ${cols.length} colonne e ${rows.length} righe)`);
+  const out = [];
+  for (const [y0, y1] of rows) for (const [x0, x1] of cols) {
+    const c = document.createElement("canvas"); c.width = 320; c.height = 480; c.getContext("2d").drawImage(bmp, x0, y0, x1 - x0, y1 - y0, 0, 0, 320, 480);
+    const blob = await new Promise((r) => c.toBlob(r, "image/webp", 0.88)); if (blob.type !== "image/webp") throw new Error("Questo browser non sa salvare in WebP: usa Chrome, Edge o Firefox.");
+    out.push({ blob, url: URL.createObjectURL(blob), nome: "", et: vuoto() });
+  }
+  return out;
+}
+$("fogli").onchange = async (e) => {
+  const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); if (!files.length) return;
+  $("foglMsg").className = "msg"; $("foglMsg").textContent = "Ritaglio…"; const nuove = [];
+  try { for (const f of files) nuove.push(...await ritaglia(f)); } catch (err) { $("foglMsg").className = "msg err"; $("foglMsg").textContent = err.message; return; }
+  nuove.forEach((c, i) => { c.et = (carte[i] && carte[i].et) || vuoto(); }); carte = nuove; sceltaBox = sceltaBox.filter((n) => n <= carte.length);
+  $("foglMsg").className = "msg ok"; $("foglMsg").textContent = `${files.length} fogli → ${carte.length} carte${carte.length === 36 ? "" : " (di norma sono 36)"}. L'ordine è quello dei fogli: controlla le miniature.`;
+  tutto();
+};
+
+// ---------- colori, miniature, nomi ----------
+$("sw").innerHTML = COLORI.map((c) => `<i style="background:${c}" data-c="${c}"></i>`).join(""); $("sw").onclick = (e) => { if (e.target.dataset.c) { $("colore").value = e.target.dataset.c; anteprima(); } };
+function miniature() {
+  const h = carte.map((c, i) => `<div data-n="${i + 1}" style="background-image:url(${c.url})"><b>${i + 1}</b></div>`).join("");
+  $("thumbs").innerHTML = h;
+  $("thumbs2").innerHTML = carte.map((c, i) => { const k = sceltaBox.indexOf(i + 1); return `<div data-n="${i + 1}" class="${k >= 0 ? "sel" : ""}" style="background-image:url(${c.url})"><b>${k >= 0 ? k + 1 : i + 1}</b></div>`; }).join("");
+  $("scelte").textContent = sceltaBox.length ? sceltaBox.map((n) => "carta " + n).join(", ") : "–";
+  $("names").innerHTML = carte.map((c, i) => `<span>${i + 1}</span><input type="text" data-i="${i}" value="${esc(c.nome || "")}" placeholder="Nome carta ${i + 1}">`).join("");
+}
+$("thumbs2").onclick = (e) => { const n = +(e.target.closest("[data-n]")?.dataset.n || 0); if (!n) return; const k = sceltaBox.indexOf(n); if (k >= 0) sceltaBox.splice(k, 1); else if (sceltaBox.length < 3) sceltaBox.push(n); else { sceltaBox.shift(); sceltaBox.push(n); } miniature(); anteprima(); };
+$("names").oninput = (e) => { if (e.target.dataset.i) carte[+e.target.dataset.i].nome = e.target.value; };
+
+// ---------- frasi ----------
+function righeFrasi() {
+  $("frasi").innerHTML = frasi.map((f, i) => `<div class="fr" data-i="${i}">
+    <input type="text" data-k="testo" value="${esc(f.testo)}" placeholder="chi …">
+    <select data-k="famiglia">${FAMIGLIE.map((x) => `<option${x === f.famiglia ? " selected" : ""}>${x}</option>`).join("")}</select>
+    <select data-k="eta">${ETA.map((x) => `<option${x === f.eta ? " selected" : ""}>${x}</option>`).join("")}</select>
+    <button class="sec" data-x="1" title="Togli">×</button><div class="e" id="e${i}"></div></div>`).join("");
+  controllaFrasi(); esempi(); anteprima(); if (typeof etichette === "function") etichette();
+}
+function erroriFrase(f, tutte) {
+  const e = [], t = f.testo.trim(); if (!t) return ["vuota"];
+  if (!/^(i più|quelli che|chi|il più)(?=[\s,])/.test(t)) e.push("deve iniziare con chi / i più / quelli che / il più");
+  if (!t.endsWith(".")) e.push("deve finire con un punto"); if (t.length > 80) e.push(`troppo lunga (${t.length}/80)`);
+  if (tutte.filter((x) => x.testo.trim().toLowerCase() === t.toLowerCase()).length > 1) e.push("doppione");
+  return e;
+}
+function controllaFrasi() {
+  let n = 0; frasi.forEach((f, i) => { const e = erroriFrase(f, frasi); n += e.length ? 1 : 0; const el = $("e" + i); if (el) el.textContent = e.join(" · "); });
+  $("frMsg").className = "msg " + (n ? "err" : "ok"); $("frMsg").textContent = `${frasi.length} frasi${n ? `, ${n} da correggere` : ""}${frasi.length !== 18 ? " (di norma sono 18)" : ""}.`;
+}
+function esempi() { const v = $("esempio").value || $("esempio").dataset.v || ""; $("esempio").innerHTML = frasi.filter((f) => f.testo.trim()).map((f) => { const t = `Oggi ${verboDi(f.testo.trim())} sulla torre ${f.testo.trim()}`; return `<option${t === v ? " selected" : ""}>${esc(t)}</option>`; }).join(""); }
+$("frasi").oninput = (e) => { const r = e.target.closest(".fr"); if (!r || !e.target.dataset.k) return; frasi[+r.dataset.i][e.target.dataset.k] = e.target.value; controllaFrasi(); esempi(); anteprima(); };
+$("frasi").onclick = (e) => { if (e.target.dataset.x) { frasi.splice(+e.target.closest(".fr").dataset.i, 1); righeFrasi(); } };
+$("addFrase").onclick = () => { frasi.push({ testo: "", famiglia: "confronto", eta: "10+", et: vuoto() }); righeFrasi(); };
+$("incolla").onclick = () => { $("incollaBox").hidden = !$("incollaBox").hidden; if (!$("incollaBox").hidden) $("incollaTxt").focus(); };
+$("incollaNo").onclick = () => { $("incollaBox").hidden = true; };
+$("incollaOk").onclick = () => { const t = $("incollaTxt").value; $("incollaTxt").value = ""; $("incollaBox").hidden = true; t.split("\n").map((s) => s.trim()).filter(Boolean).forEach((s) => frasi.push({ testo: s, famiglia: /^(i più|quelli che)/.test(s) ? "etichetta" : "confronto", eta: "10+", et: vuoto() })); righeFrasi(); };
+
+// ---------- anteprima ----------
+function scatola(nome, colore, urls, k) {
+  const W = 150, H = 200, D = 46, fs = nome.length > 7 ? 28 : 34, pos = [{ b: 4, l: W * 0.06, r: -8, z: 1 }, { b: 10, l: W * 0.52, r: 8, z: 2 }, { b: 0, l: W * 0.29, r: -1, z: 3 }];
+  return `<div class="eb-sc" style="width:${(W + D) * k}px;height:${(H + 20) * k}px"><div class="eb-k" style="transform:scale(${k})"><div class="eb" style="--a:${colore};--fs:${fs}px;width:${W}px;height:${H}px">
+   <div class="eb-f" style="width:${W}px;height:${H}px;transform:translateZ(${D / 2}px)"><div class="eb-band">ESPANSIONE</div><div class="eb-nm">${esc(nome)}</div><div class="eb-art">${urls.slice(0, 3).map((u, i) => `<i style="bottom:${pos[i].b}px;left:${pos[i].l}px;width:${W * 0.4}px;transform:rotate(${pos[i].r}deg);z-index:${pos[i].z};background-image:url(${u})"></i>`).join("")}</div></div>
+   <div class="eb-sd" style="width:${D}px;height:${H}px;left:${(W - D) / 2}px;transform:rotateY(90deg) translateZ(${W / 2}px)"><span>${esc(nome)}</span></div>
+   <div class="eb-tp" style="width:${W}px;height:${D}px;top:${(H - D) / 2}px;transform:rotateX(90deg) translateZ(${H / 2}px)"></div></div></div></div>`;
+}
+function anteprima() {
+  const nome = $("nome").value.trim() || "Nome", col = $("colore").value, urls = (sceltaBox.length ? sceltaBox : [1, 2, 3]).map((n) => carte[n - 1]?.url).filter(Boolean);
+  $("stage").innerHTML = `<div class="box">${scatola(nome, col, urls, 1)}</div>`;
+  const ant = Math.max(0, Math.min(carte.length, +$("anteprima").value || 0)), ex = $("esempio").value || "";
+  $("sheet").style.setProperty("--a", col);
+  $("sheet").innerHTML = `<div class="p-head"><div><span class="p-lb">Espansione</span><b class="p-tit">${esc(nome)}</b><span class="p-meta">${carte.length} personaggi · ${frasi.length} frasi</span></div><span class="p-price">${esc($("prezzo").value)}</span></div>
+   <p class="p-desc">${esc($("descr").value)}</p><div class="p-mini">${carte.map((c, i) => `<i class="${i >= ant ? "lk" : ""}" style="background-image:url(${c.url})"></i>`).join("")}</div>
+   <div class="p-phr"><small>Frase del Megafono</small>${esc(ex)}</div>`;
+  controllo();
+}
+["nome", "colore", "prezzo", "anteprima", "descr", "stato", "novita", "esempio"].forEach((k) => { $(k).oninput = $(k).onchange = () => { if (k === "nome" && !modifica && !$("id").dataset.manuale) $("id").value = slug($("nome").value); anteprima(); }; });
+$("id").oninput = () => { $("id").dataset.manuale = "1"; $("id").value = slug($("id").value); controllo(); };
+
+// ---------- etichette per i bot ----------
+const vuoto = () => ({ tipi: {}, temi: {}, ruoli: [], aspetto: [] });
+function copiaEt(e) { const v = vuoto(); if (e) { Object.assign(v.tipi, e.tipi || {}); Object.assign(v.temi, e.temi || {}); v.ruoli = (e.ruoli || []).slice(); v.aspetto = (e.aspetto || []).slice(); } return v; }
+const haEt = (e) => !!e && (Object.keys(e.tipi).length || Object.keys(e.temi).length || e.ruoli.length || e.aspetto.length);
+const nomeTag = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim().replace(/[\s-]+/g, "_").replace(/[^a-z_]/g, "");
+const lista = () => (vistaEt === "carta" ? carte : frasi.filter(() => true));
+function etichette() {
+  const L = lista(); if (bersaglio >= L.length) bersaglio = 0;
+  document.querySelectorAll(".et-sel button").forEach((b) => b.classList.toggle("on", b.dataset.v === vistaEt));
+  const nc = carte.filter((c) => haEt(c.et)).length, nf = frasi.filter((f) => haEt(f.et)).length;
+  $("etMsg").className = "msg ok"; $("etMsg").textContent = `Etichettate: ${nc}/${carte.length} carte, ${nf}/${frasi.length} frasi.`;
+  $("etPick").innerHTML = vistaEt === "carta"
+    ? `<div class="et-list">${carte.map((c, i) => `<div data-i="${i}" class="${i === bersaglio ? "on" : ""}" style="background-image:url(${c.url})">${haEt(c.et) ? "<i></i>" : ""}</div>`).join("")}</div>`
+    : `<div class="et-fr">${frasi.map((f, i) => `<button data-i="${i}" class="${i === bersaglio ? "on" : ""}">${i + 1}. ${esc(f.testo || "(vuota)")}${haEt(f.et) ? "<i>●</i>" : ""}</button>`).join("")}</div>`;
+  const t = L[bersaglio]; if (!t) { $("etEd").innerHTML = '<span class="msg">Niente da etichettare: carica le carte o scrivi le frasi.</span>'; return; }
+  if (!vocab) { $("etEd").innerHTML = '<span class="msg">Carico l\'elenco delle etichette…</span>'; return; }
+  const e = t.et, q = ($("etCerca") && $("etCerca").value || "").toLowerCase();
+  const nuoviTipi = Object.keys(e.tipi).filter((k) => !vocab.tipi.some((x) => x.id === k)), nuoviTemi = Object.keys(e.temi).filter((k) => !vocab.temi.some((x) => x.id === k));
+  const gruppo = (kind, titolo, max, voc, ev) => {
+    const sel = Object.keys(e[kind]);
+    const scelte = sel.map((k) => `<span class="chip on${voc.some((x) => x.id === k) ? "" : " nuovo"}">${esc(k)} <select data-w="${kind}|${k}">${[1, 2, 3].map((w) => `<option${e[kind][k] === w ? " selected" : ""}>${w}</option>`).join("")}</select><b data-r="${kind}|${k}" title="Togli">×</b></span>`).join("") || '<span class="msg">nessuna</span>';
+    const disp = voc.filter((x) => !sel.includes(x.id) && (!q || x.id.includes(q) || (x.def || "").toLowerCase().includes(q))).map((x) => `<span class="chip" data-a="${kind}|${x.id}" title="${esc(x.def || "")}">${x.id}</span>`).join("");
+    return `<h4>${titolo} (${sel.length}/${max})</h4><div class="chips">${scelte}</div><div class="chips" style="margin-top:6px">${disp}</div>
+      <div class="et-tools"><input type="text" data-n="${kind}" placeholder="Nuovo ${kind === "tipi" ? "tipo" : "tema"} (es. ${kind === "tipi" ? "cinefilo" : "cinema"})"><button class="sec" data-nn="${kind}">Aggiungi nuovo</button></div>`;
+  };
+  const lista2 = (kind, titolo, voc) => `<h4>${titolo}</h4><div class="chips">${voc.map((x) => `<span class="chip${e[kind].includes(x.id) ? " on" : ""}" data-l="${kind}|${x.id}" title="${esc(x.def || "")}">${x.id}</span>`).join("")}</div>`;
+  const nome = vistaEt === "carta" ? `Carta ${bersaglio + 1}${t.nome ? " · " + esc(t.nome) : ""}` : `Frase ${bersaglio + 1}: «${esc(t.testo)}»`;
+  $("etEd").innerHTML = `<h3>${nome}</h3><input type="text" id="etCerca" placeholder="Cerca tra le etichette (nome o definizione)…" value="${esc(q)}" style="margin-bottom:4px">
+    ${gruppo("tipi", "Tipi · che persona è", 3, vocab.tipi)}${gruppo("temi", "Temi · di cosa si parla", 6, vocab.temi)}
+    ${vistaEt === "carta" ? lista2("ruoli", "Ruolo (attiva i luoghi comuni del mestiere)", vocab.ruoli) + lista2("aspetto", "Aspetto · abbigliamento e accessori (attiva i luoghi comuni)", vocab.aspetti) : ""}
+    <div class="et-tools"><button class="sec" data-azione="svuota">Svuota queste etichette</button>${vistaEt === "carta" ? '<button class="sec" data-azione="copia">Copia su tutte le carte senza etichette</button>' : ""}</div>`;
+}
+document.querySelector(".et-sel").onclick = (e) => { if (e.target.dataset.v) { vistaEt = e.target.dataset.v; bersaglio = 0; etichette(); } };
+$("etPick").onclick = (e) => { const d = e.target.closest("[data-i]"); if (d) { bersaglio = +d.dataset.i; etichette(); } };
+function aggiungiTag(kind, k) {
+  const e = lista()[bersaglio].et, max = kind === "tipi" ? 3 : 6; if (Object.keys(e[kind]).length >= max) { $("etMsg").className = "msg err"; $("etMsg").textContent = `Al massimo ${max} ${kind}: togline uno prima.`; return; }
+  e[kind][k] = e[kind][k] || 2; etichette();
+}
+$("etEd").onclick = (e) => {
+  const t = lista()[bersaglio]; if (!t) return; const d = e.target.dataset;
+  if (d.a) { const [kind, k] = d.a.split("|"); aggiungiTag(kind, k); }
+  else if (d.r) { const [kind, k] = d.r.split("|"); delete t.et[kind][k]; etichette(); }
+  else if (d.l) { const [kind, k] = d.l.split("|"), a = t.et[kind], i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else a.push(k); etichette(); }
+  else if (d.nn) { const inp = $("etEd").querySelector(`input[data-n="${d.nn}"]`), k = nomeTag(inp.value); if (!/^[a-z][a-z_]{1,24}$/.test(k)) { $("etMsg").className = "msg err"; $("etMsg").textContent = "Il nome nuovo deve avere 2–25 lettere minuscole (senza numeri)."; return; } aggiungiTag(d.nn, k); }
+  else if (d.azione === "svuota") { t.et = vuoto(); etichette(); }
+  else if (d.azione === "copia") { carte.forEach((c) => { if (!haEt(c.et)) c.et = copiaEt(t.et); }); etichette(); }
+};
+$("etEd").onchange = (e) => { const w = e.target.dataset.w; if (w) { const [kind, k] = w.split("|"); lista()[bersaglio].et[kind][k] = +e.target.value; } };
+$("etEd").oninput = (e) => { if (e.target.id === "etCerca") { const pos = e.target.selectionStart; etichette(); const c = $("etCerca"); c.focus(); c.setSelectionRange(pos, pos); } };
+
+// ---------- capacità opzionali dell'artefatto di Claude (assenti: la pagina funziona lo stesso) ----------
+const CAP = { sample: null, dl: null, img: null };
+(async () => {
+  try {
+    if (window.claude && window.claude.use) {
+      CAP.sample = await window.claude.use("sample"); CAP.dl = await window.claude.use("downloads");
+      if (CAP.sample && CAP.sample.limits) { try { CAP.img = (await CAP.sample.limits()).images || null; } catch (e) { /* senza immagini */ } }
+    }
+  } catch (e) { /* niente */ }
+  $("etAI").hidden = !CAP.sample; $("genBox").hidden = !CAP.sample; etichette();
+})();
+const vocTesto = (l) => l.map((x) => `- ${x.id}: ${x.def}`).join("\n");
+async function immagineCarta(c) {
+  let blob = c.blob; if (!blob) { try { blob = await (await fetch(c.url)).blob(); } catch (e) { return null; } }
+  const tipi = CAP.img && CAP.img.mediaTypes; if (!tipi || tipi.includes(blob.type)) return blob;
+  const bmp = await createImageBitmap(blob), cv = document.createElement("canvas"); cv.width = bmp.width; cv.height = bmp.height; cv.getContext("2d").drawImage(bmp, 0, 0);
+  return await new Promise((r) => cv.toBlob(r, "image/jpeg", 0.88));
+}
+function pulisciSug(r, carta) {
+  const ids = (voc) => new Set(voc.map((x) => x.id)), T = ids(vocab.tipi), M = ids(vocab.temi), R = ids(vocab.ruoli), A = ids(vocab.aspetti), reali = $("reali").checked;
+  const pesi = (src, set, max) => Object.fromEntries(Object.entries(src || {}).filter(([k]) => set.has(k)).slice(0, max).map(([k, w]) => [k, Math.max(1, Math.min(3, Math.round(+w) || 2))]));
+  const o = vuoto(); o.tipi = reali ? {} : pesi(r.tipi, T, 3); o.temi = pesi(r.temi, M, 6);
+  if (carta) { o.ruoli = (r.ruoli || []).filter((k) => R.has(k)).slice(0, 3); o.aspetto = (r.aspetto || []).filter((k) => A.has(k)).slice(0, 4); }
+  return o;
+}
+async function suggerisci(kind, i) {
+  const t = (kind === "carta" ? carte : frasi)[i], reali = $("reali").checked, carta = kind === "carta";
+  const regole = `Rispondi SOLO con un oggetto JSON valido, senza altro testo, di questa forma: {"tipi":{"<id>":<peso>},"temi":{"<id>":<peso>}${carta ? ',"ruoli":["<id>"],"aspetto":["<id>"]' : ""}}.
+Regole: ${reali ? "NON usare tipi (lascia \"tipi\":{}); " : "al massimo 3 tipi (che persona è) e "}al massimo 6 temi (di cosa si parla); pesi 1 = accenno, 2 = presente, 3 = tratto dominante; usa SOLO gli id degli elenchi qui sotto${carta ? "; ruoli e aspetto solo se si vedono chiaramente (mestiere, abbigliamento, accessori)" : ""}.${reali ? " Le carte raffigurano persone reali: non dedurre chi siano dal volto, non attribuire colpe, caratteri o giudizi a persone reali; vale ciò che si vede (abbigliamento, accessori, scenografia) e il nome indicato dall'utente." : ""}
+Le etichette servono ai giocatori virtuali per abbinare le carte alle frasi del Megafono («Oggi sale sulla torre chi…»).
+TIPI:\n${vocTesto(vocab.tipi)}\nTEMI:\n${vocTesto(vocab.temi)}${carta ? `\nRUOLI:\n${vocTesto(vocab.ruoli)}\nASPETTO:\n${vocTesto(vocab.aspetti)}` : ""}`;
+  const mazzo = `Mazzo «${$("nome").value.trim() || "senza nome"}»${$("descr").value.trim() ? ": " + $("descr").value.trim() : ""}.`;
+  let input, opts = { modelTier: "default" };
+  if (carta) {
+    const img = await immagineCarta(t); if (!img) throw { code: "no_image", message: "serve il foglio caricato in questa sessione" };
+    opts.images = [img];
+    input = `Etichetta la carta personaggio allegata (carta ${i + 1}). ${mazzo}${t.nome ? ` Nome indicato dall'utente: ${t.nome}.` : ""}\n\n${regole}`;
+  } else input = `Etichetta questa frase del Megafono: «Oggi ${verboDi(t.testo)} sulla torre ${t.testo}». ${mazzo}\n\n${regole}`;
+  const r = await CAP.sample.json(input, opts); t.et = pulisciSug(r, carta);
+}
+const messaggioErr = (e) => ({ not_granted: "Permesso negato: le funzioni di Claude restano spente.", rate_limited: "Troppe richieste: aspetta un momento e riprova.", no_image: "Per le carte già pubblicate serve caricare di nuovo il foglio (l'immagine non è raggiungibile da qui).", cancelled: "Fermato." }[e && e.code] || `Non riesco a ottenere il suggerimento (${(e && (e.code || e.message)) || "errore"}).`);
+let fermo = false;
+$("sugUna").onclick = async () => {
+  if (!vocab) return; $("sugMsg").className = "msg"; $("sugMsg").textContent = "Claude sta guardando…"; $("sugUna").disabled = true;
+  try { await suggerisci(vistaEt, bersaglio); $("sugMsg").className = "msg ok"; $("sugMsg").textContent = "Suggerimento applicato: controlla e correggi."; } catch (e) { $("sugMsg").className = "msg err"; $("sugMsg").textContent = messaggioErr(e); }
+  $("sugUna").disabled = false; etichette();
+};
+$("sugTutte").onclick = async () => {
+  if (!vocab) return; const L = lista(), da = L.map((t, i) => i).filter((i) => !haEt(L[i].et)); if (!da.length) { $("sugMsg").textContent = "Sono già tutte etichettate."; return; }
+  fermo = false; $("sugStop").hidden = false; $("sugTutte").disabled = $("sugUna").disabled = true; let n = 0;
+  for (const i of da) {
+    if (fermo) break; $("sugMsg").className = "msg"; $("sugMsg").textContent = `Claude sta guardando… ${n}/${da.length}`;
+    try { await suggerisci(vistaEt, i); n++; bersaglio = i; etichette(); } catch (e) { $("sugMsg").className = "msg err"; $("sugMsg").textContent = `${messaggioErr(e)} Fatte ${n} su ${da.length}.`; fermo = true; break; }
+  }
+  if (!$("sugMsg").classList.contains("err")) { $("sugMsg").className = "msg ok"; $("sugMsg").textContent = `${n} suggerimenti applicati: controlla e correggi.`; }
+  $("sugStop").hidden = true; $("sugTutte").disabled = $("sugUna").disabled = false; etichette();
+};
+$("sugStop").onclick = () => { fermo = true; };
+$("etCopia").onclick = async () => {
+  const et = (x) => (haEt(x) ? { ...(Object.keys(x.tipi).length ? { tipi: x.tipi } : {}), ...(Object.keys(x.temi).length ? { temi: x.temi } : {}), ...(x.ruoli.length ? { ruoli: x.ruoli } : {}), ...(x.aspetto.length ? { aspetto: x.aspetto } : {}) } : null);
+  const txt = JSON.stringify({ carte: carte.map((c) => et(c.et)), frasi: frasi.map((f) => et(f.et)) }); $("etJsonTxt").value = txt;
+  try { await navigator.clipboard.writeText(txt); $("etJsonMsg").className = "msg ok"; $("etJsonMsg").textContent = "Copiato."; } catch (e) { $("etJsonTxt").select(); $("etJsonMsg").className = "msg"; $("etJsonMsg").textContent = "Selezionato: copia con Ctrl/Cmd+C."; }
+};
+$("etApplica").onclick = () => {
+  if (!vocab) return; let d; try { d = JSON.parse($("etJsonTxt").value); } catch (e) { $("etJsonMsg").className = "msg err"; $("etJsonMsg").textContent = "JSON non valido."; return; }
+  const R = new Set(vocab.ruoli.map((x) => x.id)), A = new Set(vocab.aspetti.map((x) => x.id)); let n = 0;
+  const applica = (arr, dest) => (arr || []).forEach((e, i) => { if (!e || !dest[i]) return; const v = copiaEt(e); v.ruoli = v.ruoli.filter((k) => R.has(k)); v.aspetto = v.aspetto.filter((k) => A.has(k)); if (dest === frasi) { v.ruoli = []; v.aspetto = []; }
+    for (const k of ["tipi", "temi"]) for (const [t, w] of Object.entries(v[k])) { if (!/^[a-z][a-z_]{1,24}$/.test(t)) delete v[k][t]; else v[k][t] = Math.max(1, Math.min(3, Math.round(+w) || 2)); }
+    v.tipi = Object.fromEntries(Object.entries(v.tipi).slice(0, 3)); v.temi = Object.fromEntries(Object.entries(v.temi).slice(0, 6)); dest[i].et = v; n++; });
+  applica(d.carte, carte); applica(d.frasi, frasi); $("etJsonMsg").className = "msg ok"; $("etJsonMsg").textContent = `Applicate le etichette a ${n} elementi: controllale qui sopra.`; etichette();
+};
+
+// ---------- controlli ed esportazione ----------
+function problemi() {
+  const p = [], id = $("id").value.trim();
+  if (!$("nome").value.trim()) p.push("manca il nome"); if (!/^[a-z0-9]{2,12}$/.test(id)) p.push("identificativo non valido (2–12 caratteri, a-z e 0-9)");
+  if (!modifica && catalogo && catalogo.mazzi.some((m) => m.id === id)) p.push(`esiste già un mazzo «${id}»: sceglilo in alto per modificarlo`);
+  if (!catalogo) p.push("catalogo non caricato (serve per non perdere gli altri mazzi)");
+  if (carte.length < 12) p.push("servono le carte (almeno 12, di norma 36)"); if (sceltaBox.length !== 3) p.push("scegli le 3 carte del fronte della scatola");
+  if (!frasi.length) p.push("mancano le frasi"); if (frasi.some((f) => erroriFrase(f, frasi).length)) p.push("ci sono frasi da correggere");
+  if (!$("descr").value.trim()) p.push("manca la descrizione"); if (!$("esempio").value) p.push("manca la frase d'esempio");
+  return p;
+}
+function controllo() { const p = problemi(); $("errMsg").className = "msg " + (p.length ? "err" : "ok"); $("errMsg").innerHTML = p.length ? "Prima di scaricare: " + p.map(esc).join(" · ") : "Tutto a posto: puoi scaricare lo ZIP."; $("scarica").disabled = p.length > 0; }
+function tutto() { miniature(); righeFrasi(); anteprima(); etichette(); }
+
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; })();
+function zip(files) {   // ZIP senza compressione: abbastanza per immagini già compresse e JSON piccoli
+  const enc = new TextEncoder(), parts = [], dir = []; let off = 0;
+  const u16 = (n) => new Uint8Array([n & 255, (n >> 8) & 255]), u32 = (n) => new Uint8Array([n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255]);
+  const cartelle = [...new Set(files.flatMap((f) => f.name.split("/").slice(0, -1).map((_, i, a) => a.slice(0, i + 1).join("/") + "/")))];   // cartelle esplicite: alcuni programmi non mostrano i percorsi dei soli file
+  const voci = [...cartelle.map((n) => ({ name: n, data: new Uint8Array(0) })), ...files];
+  for (const f of voci) {
+    const name = enc.encode(f.name), crc = CRC(f.data), size = f.data.length, esDir = f.name.endsWith("/");
+    const head = [u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(size), u32(size), u16(name.length), u16(0), name];
+    head.forEach((h) => parts.push(h)); parts.push(f.data);
+    dir.push([u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(size), u32(size), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(esDir ? 0x10 : 0), u32(off), name]);
+    off += 30 + name.length + size;
+  }
+  let dsz = 0; dir.forEach((d) => d.forEach((x) => { parts.push(x); dsz += x.length; }));
+  [u32(0x06054b50), u16(0), u16(0), u16(voci.length), u16(voci.length), u32(dsz), u32(off), u16(0)].forEach((x) => parts.push(x));
+  return new Blob(parts, { type: "application/zip" });
+}
+function voce() {
+  const id = $("id").value.trim(), nomi = carte.map((c) => (c.nome || "").trim()), ex = $("esempio").value;
+  const m = { id, nome: $("nome").value.trim(), colore: $("colore").value, prezzo: $("prezzo").value.trim(), stato: $("stato").value };
+  if ($("novita").checked) m.novita = true;
+  Object.assign(m, { descrizione: $("descr").value.trim(), personaggi: carte.length, frasi: frasi.length, anteprima: Math.max(0, Math.min(carte.length - 1, +$("anteprima").value || 0)), scatola: sceltaBox.slice(0, 3), esempio: ex, cartella: `/espansioni/${id}/`, carte: carte.length });
+  if (nomi.some(Boolean)) m.nomi = nomi.map((n, i) => n || `Carta ${i + 1}`);
+  const et = (x) => { if (!haEt(x)) return null; const o = {}; if (Object.keys(x.tipi).length) o.tipi = x.tipi; if (Object.keys(x.temi).length) o.temi = x.temi; if (x.ruoli.length) o.ruoli = x.ruoli; if (x.aspetto.length) o.aspetto = x.aspetto; return o; };
+  const cut = (a) => { while (a.length && !a[a.length - 1]) a.pop(); return a; }, ec = cut(carte.map((c) => et(c.et))), ef = cut(frasi.map((f) => et(f.et)));
+  m.frasiMegafono = frasi.map((f, i) => ({ id: `${id.toUpperCase()}-${String(i + 1).padStart(2, "0")}`, testo: f.testo.trim(), verbo: verboDi(f.testo.trim()), famiglia: f.famiglia, eta: f.eta }));
+  if (ec.length || ef.length) m.etichette = { ...(ec.length ? { carte: ec } : {}), ...(ef.length ? { frasi: ef } : {}) };
+  return m;
+}
+$("scarica").onclick = async () => {
+  const p = problemi(); if (p.length) return; const m = voce(), enc = new TextEncoder(), files = [];
+  const cat = JSON.parse(JSON.stringify(catalogo)), i = cat.mazzi.findIndex((x) => x.id === m.id); if (i >= 0) cat.mazzi[i] = m; else cat.mazzi.unshift(m);
+  cat.versione += 1; cat.aggiornato = new Date().toISOString().slice(0, 10);
+  files.push({ name: "public/espansioni/catalogo.json", data: enc.encode(JSON.stringify(cat, null, 1)) });
+  for (let n = 0; n < carte.length; n++) if (carte[n].blob) files.push({ name: `public/espansioni/${m.id}/c${String(n + 1).padStart(2, "0")}.webp`, data: new Uint8Array(await carte[n].blob.arrayBuffer()) });
+  files.push({ name: "LEGGIMI.txt", data: enc.encode(`Mazzo «${m.nome}» (${m.id})\n\n1. Scompatta questo ZIP nella cartella principale del progetto, sovrascrivendo.\n2. Fai commit e pubblica.\n3. (Facoltativo) aggiungi le etichette per i bot in content/etichette e fai girare npm test.\n\n${carte.some((c) => c.blob) ? "" : "Questo ZIP non contiene le carte: restano quelle già pubblicate.\n"}`) });
+  await consegna(zip(files), `mazzo-${m.id}.zip`, $("errMsg"));
+};
+async function consegna(blob, nome, msg) {   // dentro Claude passa dal permesso «downloads»; altrove è un normale scaricamento
+  if (CAP.dl) { try { await CAP.dl.save({ filename: nome, data: blob }); } catch (e) { if (e && e.code !== "declined") { msg.className = "msg err"; msg.textContent = "Non riesco a salvare il file in questa vista (" + (e.code || "errore") + ")."; } } return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; a.click();
+}
+
+// ---------- bozza automatica (IndexedDB del browser) e progetto esportabile ----------
+let modifiche = 0, modificaId = null;
+const idb = () => new Promise((ok, ko) => { const r = indexedDB.open("cm-bozze", 1); r.onupgradeneeded = () => r.result.createObjectStore("b"); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+const idbPut = async (k, v) => { const db = await idb(); return new Promise((ok, ko) => { const t = db.transaction("b", "readwrite"); t.objectStore("b").put(v, k); t.oncomplete = ok; t.onerror = () => ko(t.error); }); };
+const idbGet = async (k) => { const db = await idb(); return new Promise((ok, ko) => { const q = db.transaction("b").objectStore("b").get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ko(q.error); }); };
+const idbDel = async (k) => { const db = await idb(); return new Promise((ok) => { const t = db.transaction("b", "readwrite"); t.objectStore("b").delete(k); t.oncomplete = ok; }); };
+const CAMPI = ["nome", "id", "colore", "prezzo", "stato", "anteprima", "descr"];
+function statoCorrente() {
+  const o = { v: 1, quando: Date.now(), modificaId: modifica ? (modifica.id || $("id").value) : null, scatola: sceltaBox.slice(), esempio: $("esempio").value || $("esempio").dataset.v || "", novita: $("novita").checked, idManuale: !!$("id").dataset.manuale };
+  CAMPI.forEach((k) => { o[k] = $(k).value; });
+  o.carte = carte.map((c) => ({ blob: c.blob || null, url: c.blob ? null : c.url, nome: c.nome || "", et: c.et })); o.frasi = frasi.map((f) => ({ testo: f.testo, famiglia: f.famiglia, eta: f.eta, et: f.et }));
+  return o;
+}
+function applicaStato(o) {
+  CAMPI.forEach((k) => { if (o[k] !== undefined) $(k).value = o[k]; }); $("novita").checked = !!o.novita; if (o.idManuale) $("id").dataset.manuale = "1"; else delete $("id").dataset.manuale;
+  carte = (o.carte || []).map((c) => ({ blob: c.blob || undefined, url: c.blob ? URL.createObjectURL(c.blob) : c.url, nome: c.nome || "", et: copiaEt(c.et) }));
+  frasi = (o.frasi || []).map((f) => ({ testo: f.testo, famiglia: f.famiglia, eta: f.eta, et: copiaEt(f.et) })); sceltaBox = (o.scatola || []).slice();
+  modificaId = o.modificaId || null; modifica = modificaId ? ((catalogo && catalogo.mazzi.find((m) => m.id === modificaId)) || { id: modificaId }) : null; $("id").disabled = !!modificaId;
+  $("esempio").dataset.v = o.esempio || ""; bersaglio = 0; tutto();
+}
+const ora = (t) => new Date(t).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+async function salvaBozza(motivo) {
+  try { const o = statoCorrente(); await idbPut("corrente", o); modifiche = 0; $("autoMsg").className = "msg ok"; $("autoMsg").textContent = `Bozza salvata alle ${ora(o.quando)}${motivo ? " (" + motivo + ")" : ""}.`; }
+  catch (e) { $("autoMsg").className = "msg err"; $("autoMsg").textContent = "Non riesco a salvare la bozza in questo browser: esporta il progetto per non perdere il lavoro."; }
+}
+function segna() {
+  modifiche++; const n = +$("autoN").value || 10;
+  if (modifiche >= n) salvaBozza("automatico"); else { $("autoMsg").className = "msg"; $("autoMsg").textContent = `${modifiche} modifiche da salvare (salvo a ${n}).`; }
+}
+try { const n = localStorage.getItem("cm.autoN"); if (n && [...$("autoN").options].some((o) => o.value === n)) $("autoN").value = n; } catch (e) { /* niente */ }
+$("autoN").onchange = () => { try { localStorage.setItem("cm.autoN", $("autoN").value); } catch (e) { /* niente */ } };
+$("salvaOra").onclick = () => salvaBozza("manuale");
+const mainEl = document.querySelector("main");
+mainEl.addEventListener("input", (e) => { if (!e.target.closest("#bozza") && e.target.type !== "file") segna(); });
+mainEl.addEventListener("change", (e) => { if (!e.target.closest("#bozza") && e.target.type !== "file") segna(); });
+mainEl.addEventListener("click", (e) => { if (e.target.closest("[data-a],[data-r],[data-l],[data-nn],[data-azione],#thumbs2 [data-n],#frasi [data-x],#addFrase,#incollaOk,#etApplica,#sugUna,#sugTutte,#genVai,#sw i")) segna(); });
+$("fogli").addEventListener("change", () => setTimeout(segna, 1500));
+(async () => {   // c'è una bozza di una sessione precedente?
+  try { const b = await idbGet("corrente"); if (b && (b.carte.length || b.frasi.length || b.nome)) { $("ripresa").hidden = false; $("ripresaTxt").textContent = `Hai una bozza salvata alle ${ora(b.quando)} del ${new Date(b.quando).toLocaleDateString("it-IT")}: «${b.nome || "senza nome"}», ${b.carte.length} carte, ${b.frasi.length} frasi.`;
+    $("ripresaSi").onclick = () => { applicaStato(b); $("ripresa").hidden = true; $("autoMsg").textContent = "Bozza ripresa."; }; $("ripresaNo").onclick = async () => { await idbDel("corrente"); $("ripresa").hidden = true; }; } } catch (e) { /* niente bozza */ }
+})();
+const aDataUrl = (blob) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+$("esportaProg").onclick = async () => {
+  $("progMsg").className = "msg"; $("progMsg").textContent = "Preparo il file…"; const o = statoCorrente(); let senzaImg = 0;
+  for (const c of o.carte) { let b = c.blob; if (!b && c.url) { try { b = await (await fetch(c.url)).blob(); } catch (e) { senzaImg++; } } c.img = b ? await aDataUrl(b) : null; delete c.blob; }
+  const nome = ($("id").value || slug($("nome").value) || "mazzo");
+  await consegna(new Blob([JSON.stringify({ progetto: "giu-dalla-torre-mazzo", ...o })], { type: "application/json" }), `progetto-${nome}.json`, $("progMsg"));
+  $("progMsg").className = "msg ok"; $("progMsg").textContent = `Progetto pronto${senzaImg ? ` (${senzaImg} carte pubblicate non raggiungibili da qui: restano quelle del sito)` : ""}.`;
+};
+$("progFile").onchange = async (e) => {
+  try {
+    const o = JSON.parse(await e.target.files[0].text()); if (o.progetto !== "giu-dalla-torre-mazzo") throw new Error("non è un progetto di questo strumento");
+    for (const c of o.carte || []) { if (c.img) { c.blob = await (await fetch(c.img)).blob(); c.url = null; } delete c.img; }
+    applicaStato(o); $("progMsg").className = "msg ok"; $("progMsg").textContent = `Progetto ripreso: «${o.nome || "senza nome"}», ${o.carte.length} carte, ${o.frasi.length} frasi.`; segna();
+  } catch (err) { $("progMsg").className = "msg err"; $("progMsg").textContent = "Non riesco a leggere il progetto: " + err.message; }
+  e.target.value = "";
+};
+
+// ---------- frasi del Megafono scritte da Claude ----------
+const montaggio = async () => {   // una sola immagine con tutte le carte caricate in questa sessione
+  const con = carte.filter((c) => c.blob).slice(0, 36); if (!con.length || !CAP.img) return null;
+  const col = 6, w = 100, h = 150, cv = document.createElement("canvas"); cv.width = col * w; cv.height = Math.ceil(con.length / col) * h; const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < con.length; i++) { const b = await createImageBitmap(con[i].blob); cx.drawImage(b, (i % col) * w, Math.floor(i / col) * h, w, h); }
+  return await new Promise((r) => cv.toBlob(r, "image/jpeg", 0.85));
+};
+let genFermo = false;
+$("genVai").onclick = async () => {
+  if (!CAP.sample) return; const n = Math.max(1, Math.min(30, +$("genN").value || 18)), tono = $("genTono").value, sost = $("genSost").checked, msg = $("genMsg");
+  const esistenti = sost ? [] : frasi.map((f) => f.testo.trim()).filter(Boolean), nomi = carte.map((c) => (c.nome || "").trim()).filter(Boolean);
+  const esempi = ((catalogo && catalogo.mazzi) || []).filter((m) => m.id !== (modifica && modifica.id)).flatMap((m) => (m.frasiMegafono || []).slice(0, 4)).slice(0, 12).map((f) => `- [${f.famiglia}, ${f.eta}] ${f.testo}`);
+  const eta = { misto: "circa due terzi con età \"10+\" e un terzo con \"14+\"", soft: "tutte con età \"10+\" (adatte a famiglie e ragazzi)", deciso: "tutte con età \"14+\" (più taglienti, mai volgari né espliciti)" }[tono];
+  const prompt = `Scrivi ${n} nuove frasi del Megafono per un mazzo di espansione del party game «Giù dalla Torre». Il gioco nasce dalla domanda «chi butteresti giù dalla torre tra questi personaggi?»: la frase del Megafono dà mordente al voto. La frase completa è «Oggi sale (o salgono) sulla torre…» e tu scrivi solo la parte dopo «sulla torre».
+MAZZO: «${$("nome").value.trim() || "senza nome"}»${$("descr").value.trim() ? ". Descrizione: " + $("descr").value.trim() : ""}.${nomi.length ? " Nomi delle carte: " + nomi.slice(0, 40).join("; ") + "." : ""}${$("genImg").checked ? " Se è allegata, l'immagine mostra le carte del mazzo: usala per capire il tema." : ""}
+${$("genExtra").value.trim() ? "IDEE DELL'AUTORE: " + $("genExtra").value.trim() + "\n" : ""}REGOLE: ogni frase è una sola clausola, chiara alla prima lettura ad alta voce; inizia con «chi», «i più», «quelli che» o «il più»; finisce con un punto; al massimo 80 caratteri; parla di un tratto di carattere o di una situazione ipotetica semplice (non un aneddoto); niente gergo o nicchie; mai nomi di persone, personaggi, film, partiti o Paesi; nessuna accusa o fatto specifico su persone reali; ammesso il positivo ribaltato se il lato negativo è chiaro. Per «i più…» e «quelli che…» il verbo è «salgono», per «chi…» è «sale» (lo aggiungo io).
+FAMIGLIE (usa un buon mix): "etichetta" = tratto al plurale («i più…»); "collettivo" = gruppo («quelli che…»); "confronto" = confronto semplice («chi sarebbe il peggior…», «chi lasceresti…»); "convinzione" = cosa uno crede o sostiene («chi sostiene che…»); "ribaltato" = positivo con lato negativo («i più generosi solo quando c'è pubblico»).
+ETÀ: ${eta}.
+${esempi.length ? "ESEMPI DI TONO (di altri mazzi):\n" + esempi.join("\n") + "\n" : ""}${esistenti.length ? "FRASI GIÀ PRESENTI (non ripeterle e non scriverne di simili):\n" + esistenti.map((t) => "- " + t).join("\n") + "\n" : ""}
+Rispondi SOLO con un array JSON valido, senza altro testo: [{"testo":"chi …","famiglia":"confronto","eta":"10+"}, …]`;
+  genFermo = false; $("genVai").disabled = true; $("genStop").hidden = false; msg.className = "msg"; msg.textContent = "Claude sta scrivendo…";
+  try {
+    const opts = { modelTier: "default" }; if ($("genImg").checked) { try { const m = await montaggio(); if (m) opts.images = [m]; } catch (e) { /* senza immagine */ } }
+    const r = await CAP.sample.json(prompt, opts), arr = Array.isArray(r) ? r : (r && (r.frasi || r.items)) || [];
+    const tenute = sost ? [] : frasi.slice(), nuove = []; let scartate = 0;
+    for (const x of arr) {
+      let t = String((x && x.testo) || "").trim().replace(/^oggi\s+(sale|salgono)\s+sulla\s+torre\s+/i, ""); if (t && !t.endsWith(".")) t += ".";
+      const f = { testo: t, famiglia: FAMIGLIE.includes(x && x.famiglia) ? x.famiglia : (/^(i più|quelli che)/.test(t) ? "etichetta" : "confronto"), eta: ETA.includes(x && x.eta) ? x.eta : "10+", et: vuoto() };
+      if (erroriFrase(f, [...tenute, ...nuove, f]).length || genFermo) { scartate++; continue; } nuove.push(f);
+    }
+    frasi = [...tenute, ...nuove.slice(0, n)]; righeFrasi(); segna();
+    msg.className = "msg ok"; msg.textContent = `${Math.min(nuove.length, n)} frasi aggiunte${scartate ? `, ${scartate} scartate perché non rispettavano le regole` : ""}. Controllale e correggile; puoi generarne altre.`;
+  } catch (e) { msg.className = "msg err"; msg.textContent = messaggioErr(e); }
+  $("genVai").disabled = false; $("genStop").hidden = true;
+};
+$("genStop").onclick = () => { genFermo = true; };
+
+tutto();
+</script>
+</body>
+</html>

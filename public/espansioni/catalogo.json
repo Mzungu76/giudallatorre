@@ -1,0 +1,2248 @@
+{
+ "versione": 7,
+ "aggiornato": "2026-11-21",
+ "mazzi": [
+  {
+   "id": "cosplaysuper",
+   "nome": "Cosplay Super 1",
+   "colore": "#e8362b",
+   "prezzo": "€ 2,99",
+   "stato": "vendita",
+   "novita": true,
+   "descrizione": "Abbiamo cercato i migliori supereroi del pianeta. Non erano disponibili. Questi erano in zona! I cosplayer migliori sulla piazza! (Forse)",
+   "personaggi": 36,
+   "frasi": 10,
+   "anteprima": 6,
+   "scatola": [
+    17,
+    8,
+    32
+   ],
+   "esempio": "Oggi sale sulla torre chi vuole salvare l'umanità, anche se l'umanità non gliel'ha mai chiesto.",
+   "cartella": "/espansioni/cosplaysuper/",
+   "carte": 36,
+   "frasiMegafono": [
+    {
+     "id": "COSPLAYSUPER-01",
+     "testo": "chi si sente supereroe, ma ha bisogno di qualcuno che gli allacci il mantello.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "6+"
+    },
+    {
+     "id": "COSPLAYSUPER-02",
+     "testo": "chi è pronto a salvare il mondo, purché non debba fare gli straordinari.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "6+"
+    },
+    {
+     "id": "COSPLAYSUPER-03",
+     "testo": "chi combatte il crimine, ma perde regolarmente le chiavi di casa.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "6+"
+    },
+    {
+     "id": "COSPLAYSUPER-04",
+     "testo": "chi vuole salvare l'umanità, anche se l'umanità non gliel'ha mai chiesto.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "6+"
+    },
+    {
+     "id": "COSPLAYSUPER-05",
+     "testo": "chi ha più muscoli che neuroni.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "6+"
+    },
+    {
+     "id": "COSPLAYSUPER-06",
+     "testo": "chi ha un passato tormentato, un futuro incerto e un presente imbarazzante.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "6+"
+    },
+    {
+     "id": "COSPLAYSUPER-07",
+     "testo": "chi ha il potere di diventare invisibile quando arriva il conto.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "6+"
+    },
+    {
+     "id": "COSPLAYSUPER-08",
+     "testo": "chi ha sempre una soluzione, soprattutto quando non c'è nessun problema.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "6+"
+    },
+    {
+     "id": "COSPLAYSUPER-09",
+     "testo": "chi ha fatto più figure di merda che esperienze sessuali.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "18+"
+    },
+    {
+     "id": "COSPLAYSUPER-10",
+     "testo": "chi è la prova vivente che il preservativo deve essere messo qualche volta.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "18+"
+    }
+   ],
+   "etichette": {
+    "carte": [
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "nerd": 2,
+       "pigro": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 1,
+       "animali": 1,
+       "corpo": 2,
+       "imbarazzo": 2,
+       "cibo": 1
+      },
+      "ruoli": [
+       "nerd",
+       "studente"
+      ],
+      "aspetto": [
+       "occhiali",
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "nerd": 2,
+       "eccentrico": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "tecnologia": 2,
+       "casa": 2,
+       "spettacolo": 1,
+       "corpo": 1,
+       "caos": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "occhiali",
+       "casco"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "coraggioso": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "coraggio": 2,
+       "spettacolo": 2,
+       "corpo": 1,
+       "politica": 1,
+       "moda": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "coraggioso": 2,
+       "festaiolo": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "coraggio": 2,
+       "spettacolo": 1,
+       "corpo": 1,
+       "imbarazzo": 1,
+       "sport": 1
+      },
+      "aspetto": [
+       "sandali"
+      ]
+     },
+     {
+      "tipi": {
+       "rabbioso": 3,
+       "impulsivo": 2,
+       "goffo": 1
+      },
+      "temi": {
+       "rabbia": 3,
+       "corpo": 2,
+       "caos": 2,
+       "coraggio": 1,
+       "spettacolo": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "coraggioso": 2,
+       "arrogante": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "coraggio": 2,
+       "spettacolo": 2,
+       "legge": 1,
+       "tecnologia": 1,
+       "corpo": 1
+      },
+      "ruoli": [
+       "guardia"
+      ],
+      "aspetto": [
+       "capelli_colorati"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "coraggioso": 2,
+       "sportivo": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "sport": 2,
+       "coraggio": 2,
+       "spettacolo": 1,
+       "corpo": 1,
+       "natura": 1
+      },
+      "ruoli": [
+       "atleta"
+      ],
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "coraggioso": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "coraggio": 2,
+       "spettacolo": 1,
+       "corpo": 2,
+       "moda": 1,
+       "imbarazzo": 1
+      },
+      "aspetto": [
+       "maschera",
+       "collana"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "eccentrico": 2,
+       "guru": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "superstizione": 2,
+       "cultura": 1,
+       "moda": 1
+      },
+      "ruoli": [
+       "mago",
+       "nerd"
+      ],
+      "aspetto": [
+       "occhiali",
+       "collana"
+      ]
+     },
+     {
+      "tipi": {
+       "goffo": 3,
+       "nerd": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "caos": 3,
+       "animali": 2,
+       "tecnologia": 2,
+       "imbarazzo": 2,
+       "spettacolo": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "arrogante": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "moda": 1,
+       "corpo": 1,
+       "imbarazzo": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "coraggioso": 2,
+       "eccentrico": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "coraggio": 2,
+       "animali": 1,
+       "caos": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "casco",
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "eccentrico": 3,
+       "festaiolo": 1
+      },
+      "temi": {
+       "vanita": 2,
+       "spettacolo": 2,
+       "moda": 2,
+       "caos": 1,
+       "corpo": 1
+      },
+      "aspetto": [
+       "occhiali",
+       "cuffie"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "coraggioso": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "coraggio": 2,
+       "animali": 2,
+       "spettacolo": 1,
+       "moda": 1,
+       "casa": 1
+      }
+     },
+     {
+      "tipi": {
+       "goffo": 3,
+       "vanitoso": 2,
+       "coraggioso": 1
+      },
+      "temi": {
+       "imbarazzo": 3,
+       "caos": 2,
+       "vanita": 2,
+       "coraggio": 1,
+       "salute": 1
+      },
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "rabbioso": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "rabbia": 2,
+       "legge": 1,
+       "vanita": 1,
+       "imbarazzo": 1,
+       "casa": 1
+      },
+      "ruoli": [
+       "guardia"
+      ],
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "rabbioso": 3,
+       "eccentrico": 2,
+       "coraggioso": 1
+      },
+      "temi": {
+       "rabbia": 3,
+       "cibo": 2,
+       "casa": 2,
+       "imbarazzo": 2,
+       "feste": 1,
+       "corpo": 1
+      },
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "romantico": 3,
+       "eccentrico": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "amore": 3,
+       "cibo": 2,
+       "spettacolo": 1,
+       "vanita": 1,
+       "seduzione": 1,
+       "casa": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 3,
+       "vanitoso": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "spettacolo": 2,
+       "vanita": 3,
+       "corpo": 2,
+       "imbarazzo": 2,
+       "moda": 1,
+       "tecnologia": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "eccentrico": 2,
+       "festaiolo": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "corpo": 2,
+       "moda": 2,
+       "spettacolo": 1,
+       "natura": 1,
+       "imbarazzo": 1
+      },
+      "aspetto": [
+       "capelli_colorati"
+      ]
+     },
+     {
+      "tipi": {
+       "eccentrico": 3,
+       "nerd": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "spettacolo": 2,
+       "caos": 3,
+       "animali": 2,
+       "casa": 2,
+       "pigrizia": 1,
+       "cibo": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "maschera",
+       "sciarpa"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "arrogante": 2,
+       "eccentrico": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "corpo": 2,
+       "moda": 2,
+       "imbarazzo": 1,
+       "caos": 1
+      },
+      "aspetto": [
+       "casco"
+      ]
+     },
+     {
+      "tipi": {
+       "rabbioso": 3,
+       "testardo": 1,
+       "eccentrico": 1
+      },
+      "temi": {
+       "animali": 3,
+       "vecchiaia": 2,
+       "rabbia": 2,
+       "salute": 2,
+       "pigrizia": 1,
+       "casa": 1
+      },
+      "ruoli": [
+       "scienziato"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta",
+       "pantofole"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "influencer": 2,
+       "nerd": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "social": 3,
+       "spettacolo": 2,
+       "moda": 2,
+       "tecnologia": 1,
+       "feste": 1
+      },
+      "ruoli": [
+       "influencer",
+       "nerd"
+      ]
+     },
+     {
+      "tipi": {
+       "mangione": 3,
+       "nerd": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "cibo": 3,
+       "spettacolo": 2,
+       "feste": 2,
+       "vanita": 1,
+       "imbarazzo": 1,
+       "gioco": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "eccentrico": 2,
+       "nerd": 2
+      },
+      "temi": {
+       "musica": 3,
+       "spettacolo": 2,
+       "vanita": 2,
+       "moda": 1,
+       "tecnologia": 1,
+       "feste": 1
+      },
+      "ruoli": [
+       "nerd",
+       "musicista"
+      ],
+      "aspetto": [
+       "maschera",
+       "cuffie",
+       "giacca_pelle"
+      ]
+     },
+     {
+      "tipi": {
+       "eccentrico": 3,
+       "coraggioso": 2,
+       "impulsivo": 2
+      },
+      "temi": {
+       "caos": 3,
+       "vanita": 2,
+       "ambiente": 2,
+       "spettacolo": 1,
+       "gioco": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "sportivo": 1,
+       "eccentrico": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "corpo": 2,
+       "viaggio": 1,
+       "natura": 1,
+       "spettacolo": 1,
+       "moda": 1
+      },
+      "ruoli": [
+       "atleta"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "ribelle": 2,
+       "eccentrico": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "mezzi": 2,
+       "moda": 2,
+       "spettacolo": 1,
+       "corpo": 1
+      },
+      "ruoli": [
+       "punk"
+      ],
+      "aspetto": [
+       "occhiali_sole",
+       "giacca_pelle",
+       "borchie",
+       "capelli_colorati"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "vanitoso": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "superstizione": 2,
+       "spettacolo": 2,
+       "vanita": 1,
+       "moda": 1,
+       "notte": 1
+      },
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "coraggioso": 2,
+       "arrogante": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "notte": 2,
+       "coraggio": 2,
+       "spettacolo": 1,
+       "moda": 1,
+       "corpo": 1
+      },
+      "ruoli": [
+       "nerd"
+      ],
+      "aspetto": [
+       "divisa",
+       "sciarpa"
+      ]
+     },
+     {
+      "tipi": {
+       "mangione": 3,
+       "pigro": 1,
+       "eccentrico": 1
+      },
+      "temi": {
+       "cibo": 3,
+       "natura": 1,
+       "corpo": 1,
+       "feste": 1,
+       "pigrizia": 1
+      },
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "festaiolo": 1,
+       "eccentrico": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "corpo": 2,
+       "spettacolo": 1,
+       "feste": 1,
+       "tecnologia": 1,
+       "natura": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "eccentrico": 2,
+       "coraggioso": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 2,
+       "moda": 1,
+       "corpo": 1,
+       "casa": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "eccentrico": 2,
+       "arrogante": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "corpo": 2,
+       "spettacolo": 1,
+       "animali": 1,
+       "natura": 1,
+       "casa": 1
+      },
+      "aspetto": [
+       "catena_oro",
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "sportivo": 2,
+       "coraggioso": 1
+      },
+      "temi": {
+       "corpo": 3,
+       "vanita": 2,
+       "sport": 2,
+       "cibo": 1,
+       "moda": 1,
+       "ambiente": 1
+      },
+      "ruoli": [
+       "atleta"
+      ],
+      "aspetto": [
+       "occhiali",
+       "abbigliamento_sportivo",
+       "capelli_colorati"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "anni90",
+   "nome": "Anni '90",
+   "colore": "#e8362b",
+   "prezzo": "€ 2,99",
+   "stato": "vendita",
+   "novita": true,
+   "descrizione": "Personaggi cult dei film degli anni '90: 36 caricature e 18 frasi del Megafono su eroi, mattatori e antieroi da grande schermo.",
+   "personaggi": 36,
+   "frasi": 18,
+   "anteprima": 6,
+   "scatola": [
+    1,
+    29,
+    30
+   ],
+   "esempio": "Oggi sale sulla torre chi citerebbe un film a memoria in ogni occasione.",
+   "cartella": "/espansioni/anni90/",
+   "carte": 36,
+   "nomi": [
+    "Ace Ventura",
+    "Lloyd Christmas",
+    "Harry Dunne",
+    "Austin Powers",
+    "Cher Horowitz",
+    "Gomez Addams",
+    "Mercoledì Addams",
+    "Mrs. Doubtfire",
+    "Wayne Campbell",
+    "Ian Malcolm",
+    "Jack Dawson",
+    "Rose DeWitt",
+    "Will Hunting",
+    "Rick O'Connell",
+    "Morpheus",
+    "Tyler Durden",
+    "William Wallace",
+    "Zorro",
+    "John McClane",
+    "Ethan Hunt",
+    "Blade",
+    "Clarice Starling",
+    "Hannibal Lecter",
+    "Jules Winnfield",
+    "Vincent Vega",
+    "Sarah Connor",
+    "Silent Bob",
+    "Edward Mani di forbice",
+    "The Mask",
+    "Marty McFly",
+    "T-800",
+    "Kevin McCallister",
+    "Jack Sparrow",
+    "Forrest Gump",
+    "Neo",
+    "Léon"
+   ],
+   "frasiMegafono": [
+    {
+     "id": "ANNI90-01",
+     "testo": "chi citerebbe un film a memoria in ogni occasione.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-02",
+     "testo": "i più bravi a farsi notare entrando in una stanza.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-03",
+     "testo": "chi si presenterebbe a una festa vestito in modo assurdo.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-04",
+     "testo": "chi trasformerebbe una sciocchezza in una catastrofe.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-05",
+     "testo": "i più sicuri di sé senza avere un piano.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-06",
+     "testo": "chi tornerebbe indietro nel tempo per rifare tutto.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-07",
+     "testo": "chi se la caverebbe sempre senza un graffio.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-08",
+     "testo": "i più convinti di essere i protagonisti della storia.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "ANNI90-09",
+     "testo": "chi svelerebbe un segreto per un minuto di attenzione.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "ANNI90-10",
+     "testo": "chi avrebbe una risposta pronta anche quando sbaglia.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-11",
+     "testo": "chi lasceresti a guardia di casa per un weekend.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-12",
+     "testo": "i più bravi a cavarsela con una battuta.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-13",
+     "testo": "chi ha lo sguardo da duro e il cuore tenero.",
+     "verbo": "sale",
+     "famiglia": "ribaltato",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-14",
+     "testo": "chi si caccerebbe nei guai per una scommessa.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-15",
+     "testo": "chi lascerebbe tutto per inseguire un’avventura.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-16",
+     "testo": "i più teatrali anche per una cosa da niente.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-17",
+     "testo": "chi sarebbe il peggior coinquilino.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "ANNI90-18",
+     "testo": "chi sembra tranquillo ma nasconde un lato inquietante.",
+     "verbo": "sale",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    }
+   ],
+   "etichette": {
+    "carte": [
+     {
+      "tipi": {
+       "eccentrico": 3,
+       "chiacchierone": 2,
+       "dispettoso": 1
+      },
+      "temi": {
+       "animali": 3,
+       "caos": 2,
+       "imbarazzo": 1
+      },
+      "aspetto": [
+       "camicia_hawaiana"
+      ]
+     },
+     {
+      "tipi": {
+       "ingenuo": 3,
+       "distratto": 2,
+       "chiacchierone": 1
+      },
+      "temi": {
+       "amicizia": 3,
+       "viaggio": 2,
+       "imbarazzo": 2
+      },
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "ingenuo": 3,
+       "distratto": 2,
+       "pigro": 1
+      },
+      "temi": {
+       "amicizia": 3,
+       "viaggio": 2,
+       "pigrizia": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "festaiolo": 2,
+       "eccentrico": 2
+      },
+      "temi": {
+       "seduzione": 3,
+       "moda": 2,
+       "feste": 2,
+       "spettacolo": 1
+      },
+      "aspetto": [
+       "occhiali",
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "viziato": 2,
+       "saputello": 1
+      },
+      "temi": {
+       "moda": 3,
+       "scuola": 2,
+       "soldi": 1
+      }
+     },
+     {
+      "tipi": {
+       "eccentrico": 3,
+       "romantico": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "famiglia": 3,
+       "amore": 2,
+       "fumo": 2
+      },
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "cinico": 3,
+       "dispettoso": 2,
+       "vendicativo": 1
+      },
+      "temi": {
+       "morte": 3,
+       "famiglia": 1,
+       "scuola": 1
+      }
+     },
+     {
+      "tipi": {
+       "genitore": 3,
+       "eccentrico": 1
+      },
+      "temi": {
+       "famiglia": 3,
+       "casa": 3,
+       "bambini": 2
+      },
+      "ruoli": [
+       "genitore"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "festaiolo": 3,
+       "ingenuo": 1,
+       "ribelle": 1
+      },
+      "temi": {
+       "musica": 3,
+       "feste": 2,
+       "amicizia": 2
+      },
+      "ruoli": [
+       "musicista"
+      ],
+      "aspetto": [
+       "cappellino"
+      ]
+     },
+     {
+      "tipi": {
+       "saputello": 3,
+       "vanitoso": 2,
+       "cinico": 1
+      },
+      "temi": {
+       "caos": 3,
+       "tecnologia": 2,
+       "natura": 2,
+       "seduzione": 1
+      },
+      "ruoli": [
+       "scienziato"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "romantico": 3,
+       "ribelle": 1,
+       "artista": 2
+      },
+      "temi": {
+       "amore": 3,
+       "viaggio": 2,
+       "arte": 2
+      }
+     },
+     {
+      "tipi": {
+       "romantico": 3,
+       "ribelle": 2,
+       "viziato": 1
+      },
+      "temi": {
+       "amore": 3,
+       "viaggio": 2,
+       "soldi": 1
+      },
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "saputello": 2,
+       "ribelle": 2,
+       "nerd": 2
+      },
+      "temi": {
+       "scuola": 3,
+       "amicizia": 2,
+       "cultura": 2
+      }
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "impulsivo": 1
+      },
+      "temi": {
+       "viaggio": 3,
+       "coraggio": 3,
+       "natura": 1
+      }
+     },
+     {
+      "tipi": {
+       "guru": 3,
+       "complottista": 1
+      },
+      "temi": {
+       "tecnologia": 3,
+       "segreti": 2,
+       "fiducia": 2
+      },
+      "ruoli": [
+       "guru"
+      ],
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "tipi": {
+       "ribelle": 3,
+       "cinico": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "rabbia": 3,
+       "caos": 2,
+       "corpo": 1
+      },
+      "aspetto": [
+       "occhiali_sole",
+       "giacca_pelle"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "testardo": 2,
+       "impulsivo": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "rabbia": 2,
+       "famiglia": 1
+      }
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "romantico": 1,
+       "eccentrico": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "legge": 1,
+       "seduzione": 1
+      },
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "testardo": 2,
+       "maleducato": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "legge": 2,
+       "caos": 2
+      },
+      "ruoli": [
+       "guardia"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "furbo": 2,
+       "ambizioso": 1
+      },
+      "temi": {
+       "segreti": 3,
+       "coraggio": 2,
+       "tecnologia": 1
+      },
+      "ruoli": [
+       "guardia"
+      ],
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 2,
+       "ribelle": 2,
+       "vendicativo": 1
+      },
+      "temi": {
+       "notte": 3,
+       "morte": 2,
+       "caos": 1
+      },
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 2,
+       "ambizioso": 2,
+       "ansioso": 1
+      },
+      "temi": {
+       "legge": 3,
+       "carriera": 2,
+       "segreti": 1
+      },
+      "ruoli": [
+       "guardia"
+      ]
+     },
+     {
+      "tipi": {
+       "cinico": 3,
+       "saputello": 2,
+       "arrogante": 1
+      },
+      "temi": {
+       "segreti": 2,
+       "cultura": 2,
+       "morte": 1
+      },
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "moralista": 2,
+       "arrogante": 1,
+       "vendicativo": 1
+      },
+      "temi": {
+       "religione": 2,
+       "legge": 1,
+       "cibo": 1
+      },
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "pigro": 2,
+       "vanitoso": 1,
+       "impulsivo": 1
+      },
+      "temi": {
+       "fumo": 2,
+       "notte": 2,
+       "musica": 1
+      },
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "coraggioso": 3,
+       "testardo": 2,
+       "ansioso": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "famiglia": 2,
+       "tecnologia": 1
+      },
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "tipi": {
+       "pigro": 2,
+       "cinico": 1,
+       "noioso": 1
+      },
+      "temi": {
+       "amicizia": 2,
+       "spettacolo": 2,
+       "pigrizia": 1
+      },
+      "aspetto": [
+       "cappellino"
+      ]
+     },
+     {
+      "tipi": {
+       "ingenuo": 2,
+       "romantico": 2,
+       "ansioso": 2
+      },
+      "temi": {
+       "amore": 2,
+       "arte": 2,
+       "imbarazzo": 2,
+       "natura": 1
+      },
+      "aspetto": [
+       "borchie"
+      ]
+     },
+     {
+      "tipi": {
+       "eccentrico": 3,
+       "festaiolo": 2,
+       "dispettoso": 1
+      },
+      "temi": {
+       "caos": 3,
+       "spettacolo": 2,
+       "feste": 2
+      },
+      "aspetto": [
+       "maschera"
+      ]
+     },
+     {
+      "tipi": {
+       "impulsivo": 2,
+       "ingenuo": 1,
+       "coraggioso": 1
+      },
+      "temi": {
+       "viaggio": 3,
+       "giovinezza": 3,
+       "mezzi": 2,
+       "tecnologia": 1
+      },
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "tipi": {
+       "testardo": 3,
+       "cinico": 2,
+       "pignolo": 1
+      },
+      "temi": {
+       "tecnologia": 3,
+       "morte": 2,
+       "mezzi": 1
+      },
+      "aspetto": [
+       "occhiali_sole",
+       "giacca_pelle"
+      ]
+     },
+     {
+      "tipi": {
+       "furbo": 3,
+       "dispettoso": 2,
+       "coraggioso": 1
+      },
+      "temi": {
+       "casa": 3,
+       "bambini": 3,
+       "feste": 1
+      }
+     },
+     {
+      "tipi": {
+       "furbo": 3,
+       "eccentrico": 2,
+       "inaffidabile": 2
+      },
+      "temi": {
+       "viaggio": 3,
+       "alcol": 2,
+       "truffe": 1
+      }
+     },
+     {
+      "tipi": {
+       "ingenuo": 3,
+       "romantico": 1,
+       "coraggioso": 1
+      },
+      "temi": {
+       "amore": 2,
+       "sport": 2,
+       "amicizia": 2
+      },
+      "aspetto": [
+       "completo"
+      ]
+     },
+     {
+      "tipi": {
+       "nerd": 2,
+       "coraggioso": 2,
+       "ingenuo": 1
+      },
+      "temi": {
+       "tecnologia": 3,
+       "coraggio": 2
+      },
+      "ruoli": [
+       "hacker"
+      ],
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "tipi": {
+       "pignolo": 2,
+       "cinico": 1,
+       "ansioso": 1
+      },
+      "temi": {
+       "natura": 2,
+       "segreti": 2,
+       "amicizia": 1
+      },
+      "aspetto": [
+       "occhiali_sole",
+       "berretto"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "summit",
+   "nome": "Summit",
+   "colore": "#8e44c8",
+   "prezzo": "€ 2,99",
+   "stato": "vendita",
+   "novita": false,
+   "descrizione": "Caricature di figure pubbliche della politica mondiale: 36 personaggi e 18 frasi del Megafono sui vizi del potere.",
+   "personaggi": 36,
+   "frasi": 18,
+   "anteprima": 6,
+   "scatola": [
+    1,
+    19,
+    10
+   ],
+   "esempio": "Oggi sale sulla torre chi non ammetterebbe mai di aver sbagliato.",
+   "cartella": "/espansioni/summit/",
+   "carte": 36,
+   "nomi": [
+    "Donald Trump – Stati Uniti",
+    "JD Vance – Stati Uniti",
+    "Giorgia Meloni – Italia",
+    "Emmanuel Macron – Francia",
+    "Friedrich Merz – Germania",
+    "Ursula von der Leyen – Unione Europea",
+    "Pedro Sánchez – Spagna",
+    "Donald Tusk – Polonia",
+    "Mark Carney – Canada",
+    "Vladimir Putin – Russia",
+    "Volodymyr Zelensky – Ucraina",
+    "Xi Jinping – Cina",
+    "Narendra Modi – India",
+    "Sanae Takaichi – Giappone",
+    "Recep Tayyip Erdoğan – Turchia",
+    "Benjamin Netanyahu – Israele",
+    "Mohammed bin Salman – Arabia Saudita",
+    "Masoud Pezeshkian – Iran",
+    "Prabowo Subianto – Indonesia",
+    "Lee Jae-myung – Corea del Sud",
+    "Shehbaz Sharif – Pakistan",
+    "Ferdinand Marcos Jr. – Filippine",
+    "Tô Lâm – Vietnam",
+    "Anthony Albanese – Australia",
+    "Cyril Ramaphosa – Sudafrica",
+    "Bola Tinubu – Nigeria",
+    "William Ruto – Kenya",
+    "Luiz Inácio Lula da Silva – Brasile",
+    "Javier Milei – Argentina",
+    "Claudia Sheinbaum – Messico",
+    "Nayib Bukele – El Salvador",
+    "Gustavo Petro – Colombia",
+    "Daniel Noboa – Ecuador",
+    "Abiy Ahmed – Etiopia",
+    "Tarique Rahman – Bangladesh",
+    "Andy Burnham – Regno Unito"
+   ],
+   "frasiMegafono": [
+    {
+     "id": "SUMMIT-01",
+     "testo": "chi promette di più e mantiene di meno.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-02",
+     "testo": "i più bravi a dare la colpa a qualcun altro.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-03",
+     "testo": "chi farebbe un discorso di tre ore per non dire niente.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-04",
+     "testo": "chi cambierebbe idea appena cambia il sondaggio.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "SUMMIT-05",
+     "testo": "i più attaccati alla poltrona.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-06",
+     "testo": "chi non ammetterebbe mai di aver sbagliato.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-07",
+     "testo": "chi riusciresti a convincere a pagare il conto per tutti.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-08",
+     "testo": "chi litigherebbe con tutti a una cena di famiglia.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-09",
+     "testo": "i più convinti di essere indispensabili.",
+     "verbo": "salgono",
+     "famiglia": "convinzione",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-10",
+     "testo": "chi si farebbe fare un monumento da vivo.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "SUMMIT-11",
+     "testo": "chi si prenderebbe il merito del lavoro altrui.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "SUMMIT-12",
+     "testo": "i più simpatici mentre ti stanno fregando.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    },
+    {
+     "id": "SUMMIT-13",
+     "testo": "chi lasceresti da solo a gestire un’emergenza.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-14",
+     "testo": "chi dichiarerebbe guerra per un parcheggio.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "SUMMIT-15",
+     "testo": "i più testardi quando hanno torto.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "10+"
+    },
+    {
+     "id": "SUMMIT-16",
+     "testo": "chi manderebbe avanti gli altri e resterebbe nelle retrovie.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "SUMMIT-17",
+     "testo": "chi avrebbe sempre un piano B per scappare.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "SUMMIT-18",
+     "testo": "i più pronti a stringerti la mano e a pugnalarti alle spalle.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    }
+   ],
+   "etichette": {
+    "carte": [
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta",
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "divisa",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta",
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta",
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "politico": 1
+      },
+      "temi": {
+       "politica": 3
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta",
+       "occhiali"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -3,3 +3,4 @@ dist/
 .wrangler/
 *.log
 apps/web/dist/
+.dev.vars

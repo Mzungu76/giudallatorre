@@ -15,7 +15,7 @@ const shot = async (n) => { if (SHOTS) await p.screenshot({ path: `${SHOTS}/${n}
 const txt = async (id) => (await p.locator(`[data-testid="${id}"]`).first().innerText().catch(() => "")) ?? "";
 
 await p.goto(BASE + "/"); await p.waitForSelector('[data-testid="home"]');
-await p.click('[data-testid="go-solo"]'); await p.fill("#nick", "Io"); await p.click('[data-testid="wiz-next"]'); await p.click('[data-testid="bot-hard"]'); 
+await p.goto(BASE + "/crea?solo=1"); await p.fill("#nick", "Io"); await p.click('[data-testid="wiz-next"]'); await p.click('[data-testid="bot-hard"]'); 
 await p.click('[data-testid="create-submit"]'); await p.waitForURL(/\/stanza\//); await p.waitForSelector('[data-testid="lobby"]'); await sleep(400);
 await p.click('[data-testid="start"]'); await p.waitForSelector('[data-testid="game"]');
 
@@ -88,10 +88,10 @@ check("la partita arriva alla classifica finale", await vis("final"));
 console.log("Home: «Come si gioca» apre il tutorial; regolamento dal menu in partita");
 await p.goto(BASE + "/"); await p.waitForSelector('[data-testid="home"]');
 await p.evaluate(() => { localStorage.setItem("gdt.nochar", "1"); localStorage.setItem("gdt.mega", "off"); });
-await p.click('[data-testid="go-how"]'); await p.waitForSelector('[data-testid="intro-slides"]');
+await p.click('[data-testid="go-menu"]'); await p.click('[data-testid="go-how"]'); await p.waitForSelector('[data-testid="intro-slides"]');
 check("«Come si gioca» porta al tutorial (non al regolamento)", !(await vis("howto")));
 await p.click('[data-testid="intro-skip"]');
-await p.click('[data-testid="go-solo"]'); await p.fill("#nick", "Io"); await p.click('[data-testid="wiz-next"]'); await p.click('[data-testid="create-submit"]');
+await p.goto(BASE + "/crea?solo=1"); await p.fill("#nick", "Io"); await p.click('[data-testid="wiz-next"]'); await p.click('[data-testid="create-submit"]');
 await p.waitForSelector('[data-testid="lobby"]'); await p.click('[data-testid="start"]'); await p.waitForSelector('[data-testid="legend-btn"]');
 await p.click('[data-testid="legend-btn"]'); await p.click('[data-testid="help-rules"]'); await p.waitForSelector('[data-testid="howto"]');
 check("regolamento: passi con miniature delle videate", (await p.locator('[data-testid="howto"] .brg-th').count()) >= 4);
