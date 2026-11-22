@@ -3,6 +3,7 @@ import { cardFull, loadCards } from "../lib/cards.ts";
 import { caricaCatalogo } from "../lib/espansioni.ts";
 import { FAST } from "../ui.tsx";
 import { t } from "../lib/testi.ts";
+import { occupato } from "./Uccelli.tsx";
 
 /** Dove stanno le tre carte sulla terrazza (mezze nascoste dalla parete della torre) e come sono inclinate. */
 export const POSTI_HOME = [{ x: 64, y: 262, w: 86, r: -5 }, { x: 146, y: 244, w: 94, r: 2 }, { x: 228, y: 262, w: 86, r: 5 }] as const;
@@ -31,7 +32,9 @@ export default function HomeCarte() {
       setSlot([0, 1, 2].map((k) => ({ id: nuova(), k: ++seq.current, fase: FAST ? "su" : "in" })));
       if (FAST) return;
       iv = setInterval(() => {
-        const k = ORDINE[giro.current++ % 3]!;
+        // non butta giù una carta mentre un uccellino ci sta sopra: passa alla prossima, o salta il giro
+        let k = -1; for (let j = 0; j < 3 && k < 0; j++) { const c = ORDINE[(giro.current + j) % 3]!; if (!occupato(`c${c}`)) { k = c; giro.current += j + 1; } }
+        if (k < 0) return;
         setSlot((s) => s.map((x, i) => (i === k ? { ...x, fase: "cade" } : x)));
         timers.push(setTimeout(() => { if (on) setSlot((s) => s.map((x, i) => (i === k ? { id: nuova(), k: ++seq.current, fase: "in" } : x))); }, 1700));
       }, 5200);

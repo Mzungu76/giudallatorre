@@ -31,8 +31,14 @@ export function Terrace(p: TerraceProps) {
   const bankTop = Math.round(Math.max(840, (H - 150 - 300 - ty) / ts + 300)), base = useMemo(() => terraceBaseHtml(bankTop), [bankTop]);
   const sky = useMemo(() => skyLifeHtml(!FAST), []);
   const pos = useMemo(() => terracePos(n, p.spread), [n, p.spread]);
-  // punti dove si posano gli uccelli: merli di tutto il bordo e cima delle carte
-  const posatoi = [...perchMerli(), ...Object.values(pos).flatMap((c) => [{ x: c.x + c.w * 0.3, y: c.f - c.h - 2 }, { x: c.x + c.w * 0.7, y: c.f - c.h - 2 }])];
+  // punti dove si posano gli uccelli: merli del bordo e cima delle carte della fila dietro, mai sopra una carta (nemmeno ai bordi di quelle davanti) e mai su carte nascoste o che stanno per cadere
+  const posatoi = useMemo(() => {
+    const dietro = n <= 5 ? 2 : 4, giu = new Set((p.sink ?? []).map((k) => k - 1));
+    const box = Object.entries(pos).filter(([k]) => !p.show || p.show.includes(+k)).map(([k, c]) => ({ k: +k, x: c.x, w: c.w, top: c.f - c.h - 6 + (giu.has(+k) ? 14 : 0), bot: c.f + 6 + (giu.has(+k) ? 14 : 0) }));
+    const sopra = (x: number, y: number) => box.some((c) => x > c.x - 8 && x < c.x + c.w + 8 && y > c.top + 4 && y < c.bot);
+    const cime = box.filter((c) => c.k < dietro && !giu.has(c.k)).flatMap((c) => [{ x: c.x + c.w * 0.3, y: c.top }, { x: c.x + c.w * 0.7, y: c.top }]);
+    return [...perchMerli(), ...cime].filter((q) => !sopra(q.x, q.y));
+  }, [pos, n, p.show, p.sink]);
   const urls = useMemo(() => p.cardIds.map(cardFull), [p.cardIds.join("|")]); // eslint-disable-line react-hooks/exhaustive-deps
   const key = JSON.stringify([urls, p.down, p.show, p.pop, p.flip, p.votes, p.lastVote, p.marks, p.sink, p.spread]);
   const cards = useMemo(() => terraceCardsHtml(urls, n, { down: p.down, show: p.show, pop: p.pop, flip: p.flip, votes: p.votes, lastVote: p.lastVote, sink: p.sink, spread: p.spread, ...(p.marks?.length ? { luiList: p.marks } : {}) }), [key]); // eslint-disable-line react-hooks/exhaustive-deps

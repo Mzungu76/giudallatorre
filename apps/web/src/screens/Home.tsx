@@ -44,7 +44,7 @@ export default function Home() {
 /** Cielo vivo (nuvole che scorrono, uccellini) e banco di nuvole in basso, dietro e davanti alla torre della Home. */
 function HomeScena({ children }: { children: React.ReactNode }) {
   const { H } = useStage(), cielo = useMemo(() => skyLifeHtml(!FAST), []), banco = useMemo(() => cloudBankHtml(0), []);
-  const posatoi = useMemo(() => [...POSTI_HOME.flatMap((p) => [{ x: p.x + p.w * 0.3, y: p.y - 1 }, { x: p.x + p.w * 0.72, y: p.y - 1 }]), { x: 58, y: 330 }, { x: 98, y: 322 }, { x: 274, y: 322 }, { x: 316, y: 332 }], []);
+  const posatoi = useMemo(() => [...POSTI_HOME.flatMap((p, i) => [{ x: p.x + p.w * 0.3, y: p.y - 1, id: `c${i}` }, { x: p.x + p.w * 0.72, y: p.y - 1, id: `c${i}` }]), { x: 58, y: 330 }, { x: 98, y: 322 }, { x: 274, y: 322 }, { x: 316, y: 332 }], []);
   return (
     <>
       <div className="hs-cielo" style={{ height: H }} dangerouslySetInnerHTML={{ __html: cielo }} />
