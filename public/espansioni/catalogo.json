@@ -1,5 +1,5 @@
 {
- "versione": 8,
+ "versione": 9,
  "aggiornato": "2026-11-22",
  "mazzi": [
   {
@@ -693,6 +693,213 @@
        "casco",
        "maschera"
       ]
+     }
+    ],
+    "frasi": [
+     {
+      "tipi": {
+       "arrogante": 3,
+       "vanitoso": 2
+      },
+      "temi": {
+       "tecnologia": 1,
+       "gioco": 1,
+       "rabbia": 1
+      }
+     },
+     {
+      "tipi": {
+       "drammatico": 3,
+       "vanitoso": 2
+      },
+      "temi": {
+       "spettacolo": 3,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "drammatico": 3,
+       "rabbioso": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "rabbia": 2,
+       "amicizia": 1
+      }
+     },
+     {
+      "tipi": {
+       "maleducato": 3,
+       "egoista": 2,
+       "pigro": 1
+      },
+      "temi": {
+       "viaggio": 3,
+       "amicizia": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "ambizioso": 3,
+       "furbo": 2,
+       "inaffidabile": 2
+      },
+      "temi": {
+       "carriera": 2,
+       "fiducia": 2,
+       "tradimento": 1
+      }
+     },
+     {
+      "tipi": {
+       "ipocrita": 3,
+       "arrogante": 2,
+       "viziato": 1
+      },
+      "temi": {
+       "amicizia": 2,
+       "bugie": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "eccentrico": 3,
+       "saputello": 2
+      },
+      "temi": {
+       "cultura": 1,
+       "imbarazzo": 1,
+       "caos": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "codardo": 2,
+       "ipocrita": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "spettacolo": 2,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "codardo": 2,
+       "ansioso": 2
+      },
+      "temi": {
+       "notte": 3,
+       "coraggio": 2,
+       "fiducia": 2
+      }
+     },
+     {
+      "tipi": {
+       "codardo": 3,
+       "vanitoso": 2,
+       "arrogante": 1
+      },
+      "temi": {
+       "coraggio": 3,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "inaffidabile": 3,
+       "furbo": 2,
+       "egoista": 1
+      },
+      "temi": {
+       "fiducia": 3,
+       "amicizia": 2,
+       "tradimento": 1
+      }
+     },
+     {
+      "tipi": {
+       "ipocrita": 3,
+       "egoista": 2,
+       "bugiardo": 1
+      },
+      "temi": {
+       "viaggio": 2,
+       "mezzi": 3,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "testardo": 3,
+       "arrogante": 2,
+       "saputello": 1
+      },
+      "temi": {
+       "gioco": 1,
+       "rabbia": 1
+      }
+     },
+     {
+      "tipi": {
+       "ipocrita": 2,
+       "testardo": 2,
+       "ribelle": 1
+      },
+      "temi": {
+       "bugie": 2,
+       "caos": 1
+      }
+     },
+     {
+      "tipi": {
+       "vendicativo": 3,
+       "rabbioso": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "rabbia": 3,
+       "caos": 2,
+       "segreti": 1
+      }
+     },
+     {
+      "tipi": {
+       "inaffidabile": 3,
+       "ruffiano": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "seduzione": 3,
+       "fiducia": 3,
+       "tradimento": 1
+      }
+     },
+     {
+      "tipi": {
+       "arrogante": 3,
+       "rabbioso": 2
+      },
+      "temi": {
+       "lavoro": 3,
+       "carriera": 2,
+       "rabbia": 2
+      }
+     },
+     {
+      "tipi": {
+       "cinico": 3,
+       "egoista": 2
+      },
+      "temi": {
+       "amicizia": 2,
+       "fiducia": 2,
+       "tradimento": 1
+      }
      }
     ]
    }
@@ -1498,6 +1705,116 @@
        "capelli_colorati"
       ]
      }
+    ],
+    "frasi": [
+     {
+      "tipi": {
+       "goffo": 3,
+       "vanitoso": 2,
+       "pigro": 1
+      },
+      "temi": {
+       "moda": 2,
+       "imbarazzo": 3
+      }
+     },
+     {
+      "tipi": {
+       "pigro": 3,
+       "furbo": 2
+      },
+      "temi": {
+       "lavoro": 3,
+       "pigrizia": 3
+      }
+     },
+     {
+      "tipi": {
+       "distratto": 3,
+       "goffo": 2
+      },
+      "temi": {
+       "casa": 3,
+       "legge": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "arrogante": 2,
+       "ingenuo": 2,
+       "vanitoso": 2
+      },
+      "temi": {
+       "fiducia": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "pigro": 1
+      },
+      "temi": {
+       "corpo": 3,
+       "sport": 2
+      }
+     },
+     {
+      "tipi": {
+       "drammatico": 3,
+       "ansioso": 2
+      },
+      "temi": {
+       "imbarazzo": 3,
+       "giovinezza": 1
+      }
+     },
+     {
+      "tipi": {
+       "avaro": 3,
+       "furbo": 3
+      },
+      "temi": {
+       "soldi": 3,
+       "cibo": 2,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "saputello": 3,
+       "furbo": 2,
+       "bugiardo": 1
+      },
+      "temi": {
+       "lavoro": 1,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "goffo": 3,
+       "infedele": 2
+      },
+      "temi": {
+       "corpo": 3,
+       "seduzione": 2,
+       "imbarazzo": 3
+      }
+     },
+     {
+      "tipi": {
+       "goffo": 3,
+       "impulsivo": 2
+      },
+      "temi": {
+       "corpo": 3,
+       "seduzione": 2,
+       "imbarazzo": 3,
+       "salute": 2
+      }
+     }
     ]
    }
   },
@@ -2226,6 +2543,205 @@
        "berretto"
       ]
      }
+    ],
+    "frasi": [
+     {
+      "tipi": {
+       "nerd": 3,
+       "saputello": 2
+      },
+      "temi": {
+       "spettacolo": 3,
+       "cultura": 2,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "eccentrico": 2
+      },
+      "temi": {
+       "spettacolo": 2,
+       "feste": 2,
+       "vanita": 3
+      }
+     },
+     {
+      "tipi": {
+       "eccentrico": 3,
+       "festaiolo": 2
+      },
+      "temi": {
+       "feste": 3,
+       "moda": 3,
+       "imbarazzo": 2
+      }
+     },
+     {
+      "tipi": {
+       "drammatico": 3,
+       "ansioso": 2
+      },
+      "temi": {
+       "caos": 2,
+       "imbarazzo": 2
+      }
+     },
+     {
+      "tipi": {
+       "arrogante": 3,
+       "impulsivo": 3
+      },
+      "temi": {
+       "caos": 3,
+       "coraggio": 1
+      }
+     },
+     {
+      "tipi": {
+       "ingenuo": 2,
+       "ambizioso": 2,
+       "drammatico": 1
+      },
+      "temi": {
+       "viaggio": 3,
+       "giovinezza": 1
+      }
+     },
+     {
+      "tipi": {
+       "furbo": 3,
+       "coraggioso": 2
+      },
+      "temi": {
+       "coraggio": 3,
+       "caos": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "egoista": 2,
+       "arrogante": 1
+      },
+      "temi": {
+       "spettacolo": 3,
+       "vanita": 2
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "pettegolo": 3,
+       "inaffidabile": 2
+      },
+      "temi": {
+       "segreti": 3,
+       "pettegolezzo": 3,
+       "social": 1
+      }
+     },
+     {
+      "tipi": {
+       "furbo": 3,
+       "bugiardo": 2,
+       "saputello": 1
+      },
+      "temi": {
+       "bugie": 3,
+       "scuola": 1
+      }
+     },
+     {
+      "tipi": {
+       "inaffidabile": 3,
+       "festaiolo": 2
+      },
+      "temi": {
+       "casa": 3,
+       "fiducia": 3,
+       "feste": 2
+      }
+     },
+     {
+      "tipi": {
+       "furbo": 3,
+       "ruffiano": 2
+      },
+      "temi": {
+       "bugie": 2,
+       "imbarazzo": 2,
+       "spettacolo": 1
+      }
+     },
+     {
+      "tipi": {
+       "romantico": 3,
+       "coraggioso": 2
+      },
+      "temi": {
+       "amore": 3,
+       "seduzione": 1
+      }
+     },
+     {
+      "tipi": {
+       "impulsivo": 3,
+       "coraggioso": 2,
+       "ribelle": 2
+      },
+      "temi": {
+       "gioco": 3,
+       "caos": 2,
+       "giovinezza": 2
+      }
+     },
+     {
+      "tipi": {
+       "ribelle": 3,
+       "impulsivo": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "viaggio": 3,
+       "giovinezza": 2,
+       "caos": 1
+      }
+     },
+     {
+      "tipi": {
+       "drammatico": 3,
+       "vanitoso": 2
+      },
+      "temi": {
+       "spettacolo": 3,
+       "imbarazzo": 2
+      }
+     },
+     {
+      "tipi": {
+       "maleducato": 3,
+       "pigro": 2,
+       "egoista": 2
+      },
+      "temi": {
+       "casa": 3,
+       "amicizia": 1,
+       "caos": 2
+      }
+     },
+     {
+      "tipi": {
+       "ipocrita": 3,
+       "bugiardo": 2
+      },
+      "temi": {
+       "segreti": 3,
+       "fiducia": 2,
+       "notte": 1
+      }
+     }
     ]
    }
   },
@@ -2935,6 +3451,218 @@
        "cravatta",
        "occhiali"
       ]
+     }
+    ],
+    "frasi": [
+     {
+      "tipi": {
+       "bugiardo": 3,
+       "politico": 3
+      },
+      "temi": {
+       "politica": 3,
+       "bugie": 3,
+       "fiducia": 2
+      }
+     },
+     {
+      "tipi": {
+       "ipocrita": 3,
+       "furbo": 2,
+       "politico": 3
+      },
+      "temi": {
+       "politica": 3,
+       "lavoro": 1,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "noioso": 3,
+       "politico": 3,
+       "saputello": 1
+      },
+      "temi": {
+       "politica": 3,
+       "lavoro": 1
+      }
+     },
+     {
+      "tipi": {
+       "politico": 3,
+       "furbo": 2,
+       "inaffidabile": 2
+      },
+      "temi": {
+       "politica": 3,
+       "bugie": 1,
+       "fiducia": 1
+      }
+     },
+     {
+      "tipi": {
+       "ambizioso": 3,
+       "testardo": 2,
+       "politico": 3
+      },
+      "temi": {
+       "politica": 3,
+       "carriera": 3
+      }
+     },
+     {
+      "tipi": {
+       "arrogante": 3,
+       "testardo": 3,
+       "politico": 2
+      },
+      "temi": {
+       "politica": 2,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "avaro": 2,
+       "ingenuo": 2,
+       "furbo": 1
+      },
+      "temi": {
+       "soldi": 3,
+       "cibo": 2,
+       "fiducia": 1
+      }
+     },
+     {
+      "tipi": {
+       "rabbioso": 3,
+       "maleducato": 2,
+       "testardo": 1
+      },
+      "temi": {
+       "famiglia": 3,
+       "rabbia": 3,
+       "cibo": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "arrogante": 3,
+       "egoista": 1
+      },
+      "temi": {
+       "carriera": 2,
+       "lavoro": 2,
+       "vanita": 3
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "ambizioso": 2,
+       "arrogante": 2
+      },
+      "temi": {
+       "arte": 2,
+       "vanita": 3,
+       "politica": 1
+      }
+     },
+     {
+      "tipi": {
+       "furbo": 3,
+       "ipocrita": 2,
+       "ambizioso": 1
+      },
+      "temi": {
+       "lavoro": 3,
+       "carriera": 2,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "ipocrita": 3,
+       "ruffiano": 3,
+       "furbo": 2
+      },
+      "temi": {
+       "truffe": 3,
+       "fiducia": 2,
+       "bugie": 2
+      }
+     },
+     {
+      "tipi": {
+       "inaffidabile": 3,
+       "codardo": 2
+      },
+      "temi": {
+       "fiducia": 3,
+       "caos": 2,
+       "coraggio": 2
+      }
+     },
+     {
+      "tipi": {
+       "impulsivo": 3,
+       "rabbioso": 3,
+       "testardo": 1
+      },
+      "temi": {
+       "rabbia": 3,
+       "mezzi": 2,
+       "caos": 2
+      }
+     },
+     {
+      "tipi": {
+       "testardo": 3,
+       "arrogante": 2,
+       "politico": 1
+      },
+      "temi": {
+       "politica": 2,
+       "rabbia": 1
+      }
+     },
+     {
+      "tipi": {
+       "codardo": 3,
+       "egoista": 2,
+       "furbo": 2
+      },
+      "temi": {
+       "coraggio": 3,
+       "lavoro": 1,
+       "fiducia": 1
+      }
+     },
+     {
+      "tipi": {
+       "furbo": 3,
+       "codardo": 2,
+       "inaffidabile": 1
+      },
+      "temi": {
+       "segreti": 2,
+       "viaggio": 1,
+       "fiducia": 1
+      }
+     },
+     {
+      "tipi": {
+       "ipocrita": 3,
+       "bugiardo": 2,
+       "ruffiano": 2
+      },
+      "temi": {
+       "tradimento": 3,
+       "fiducia": 3,
+       "politica": 2
+      }
      }
     ]
    }
