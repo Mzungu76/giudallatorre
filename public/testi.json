@@ -1,5 +1,5 @@
 {
- "versione": 117,
+ "versione": 118,
  "aggiornato": "2026-11-22",
  "testi": {
   "intro.aria": {
@@ -5292,10 +5292,20 @@
    "s": "Crea la partita (passi)",
    "n": "Pulsante che apre età, timer ed espansioni"
   },
-  "fm.w.altre.no": {
-   "t": "Nascondi le impostazioni",
+  "fm.w.altre.s": {
+   "t": "{eta}",
    "s": "Crea la partita (passi)",
-   "n": "Pulsante che richiude le impostazioni"
+   "n": "Sotto il pulsante Altre impostazioni: riepilogo età"
+  },
+  "fm.w.esp.n": {
+   "t": "{n} attive",
+   "s": "Crea la partita (passi)",
+   "n": "Sotto il pulsante Espansioni: quante sono attive"
+  },
+  "fm.w.esp.no": {
+   "t": "nessuna",
+   "s": "Crea la partita (passi)",
+   "n": "Sotto il pulsante Espansioni: nessuna attiva"
   }
  }
 }
