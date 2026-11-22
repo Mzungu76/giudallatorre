@@ -1,5 +1,5 @@
 {
- "versione": 118,
+ "versione": 119,
  "aggiornato": "2026-11-22",
  "testi": {
   "intro.aria": {
@@ -4409,11 +4409,6 @@
    "t": "Chiudi",
    "s": "Espansioni"
   },
-  "esp.home.aria": {
-   "t": "Espansioni: mazzi di carte in più",
-   "s": "Espansioni",
-   "n": "Icona delle espansioni accanto a statistiche, condividi e installa (lettori di schermo)"
-  },
   "fm.w.esp": {
    "t": "Espansioni",
    "s": "Crea la partita (passi)",
@@ -5306,6 +5301,16 @@
    "t": "nessuna",
    "s": "Crea la partita (passi)",
    "n": "Sotto il pulsante Espansioni: nessuna attiva"
+  },
+  "home.t.esp": {
+   "t": "Espansioni",
+   "s": "Home",
+   "n": "Sotto l'icona dei mazzi in più (quarto pulsante)"
+  },
+  "home.esp.nuove": {
+   "t": "Nuove!",
+   "s": "Home",
+   "n": "Bollino rosso sull'icona Espansioni quando c'è un mazzo nuovo"
   }
  }
 }
