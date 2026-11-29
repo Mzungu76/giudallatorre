@@ -639,11 +639,12 @@ const idbDel = async (k) => { const db = await idb(); return new Promise((ok) =>
 const CAMPI = ["nome", "id", "colore", "prezzo", "stato", "anteprima", "descr"];
 function statoCorrente() {
   const o = { v: 1, quando: Date.now(), modificaId: modifica ? (modifica.id || $("id").value) : null, scatola: sceltaBox.slice(), esempio: $("esempio").value || $("esempio").dataset.v || "", novita: $("novita").checked, idManuale: !!$("id").dataset.manuale };
-  CAMPI.forEach((k) => { o[k] = $(k).value; });
+  CAMPI.forEach((k) => { o[k] = $(k).value; }); o.extra = extraVoc;   // tipi/temi nuovi creati in questa sessione
   o.carte = carte.map((c) => ({ blob: c.blob || null, url: c.blob ? null : c.url, nome: c.nome || "", et: c.et })); o.frasi = frasi.map((f) => ({ testo: f.testo, famiglia: f.famiglia, eta: f.eta, et: f.et }));
   return o;
 }
 function applicaStato(o) {
+  if (o.extra) { unisciExtra(o.extra); salvaExtra(); }
   CAMPI.forEach((k) => { if (o[k] !== undefined) $(k).value = o[k]; }); $("novita").checked = !!o.novita; if (o.idManuale) $("id").dataset.manuale = "1"; else delete $("id").dataset.manuale;
   carte = (o.carte || []).map((c) => ({ blob: c.blob || undefined, url: c.blob ? URL.createObjectURL(c.blob) : c.url, nome: c.nome || "", et: copiaEt(c.et) }));
   frasi = (o.frasi || []).map((f) => ({ testo: f.testo, famiglia: f.famiglia, eta: f.eta, et: copiaEt(f.et) })); sceltaBox = (o.scatola || []).slice();
