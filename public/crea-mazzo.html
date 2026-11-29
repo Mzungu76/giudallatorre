@@ -182,6 +182,12 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600}
     <h2>6 · Installazione</h2>
     <p class="h">«Scarica ZIP» crea: le carte <code>public/espansioni/&lt;id&gt;/cNN.webp</code> e il nuovo <code>public/espansioni/catalogo.json</code> (con tutti gli altri mazzi, versione + 1). Scompatta lo ZIP nella cartella principale del progetto (sovrascrivendo), fai commit e pubblica; oppure caricalo in chat e lo inserisco io. Non occorre altro: il gioco legge frasi e carte dal catalogo. Le etichette per i bot sono incluse nel catalogo.</p>
     <div class="msg" id="errMsg"></div>
+    <div id="inviaBox" hidden>
+      <h2 style="margin-top:14px">Invia a Claude per la pubblicazione</h2>
+      <p class="h">Con un clic il mazzo (carte, frasi, etichette, tipi nuovi) viene preparato e passato a Claude, che lo inserisce nel progetto e lo mette in anteprima. Tu controlli l'anteprima e pubblichi con il merge.</p>
+      <div class="et-tools"><button id="invia" disabled>Invia per la pubblicazione</button></div>
+      <div class="msg" id="invMsg"></div>
+    </div>
     <h2 style="margin-top:14px">Pubblica direttamente su GitHub</h2>
     <p class="h">Carica le carte e il catalogo nel repository senza scaricare nulla: viene creato un ramo con un solo commit (e, se vuoi, una Pull Request). Il catalogo viene letto da GitHub al momento di pubblicare, così non si perdono i mazzi aggiunti nel frattempo.</p>
     <div class="row"><div><label>Nuovo ramo</label><input type="text" id="ghRamo" placeholder="mazzo-nomemazzo"></div><div style="align-self:end"><label style="display:inline"><input type="checkbox" id="ghPr" checked> Apri anche la Pull Request</label></div></div>
@@ -405,11 +411,11 @@ $("etEd").onchange = (e) => { const w = e.target.dataset.w; if (w) { const [kind
 $("etEd").oninput = (e) => { if (e.target.id === "etCerca") { const pos = e.target.selectionStart; etichette(); const c = $("etCerca"); c.focus(); c.setSelectionRange(pos, pos); } };
 
 // ---------- capacità opzionali dell'artefatto di Claude (assenti: la pagina funziona lo stesso) ----------
-const CAP = { sample: null, dl: null, img: null };
+const CAP = { sample: null, dl: null, img: null, assets: null, com: null };
 (async () => {
   try {
     if (window.claude && window.claude.use) {
-      CAP.sample = await window.claude.use("sample"); CAP.dl = await window.claude.use("downloads");
+      CAP.sample = await window.claude.use("sample"); CAP.dl = await window.claude.use("downloads"); try { CAP.assets = await window.claude.use("assets"); CAP.com = await window.claude.use("comments"); } catch (e) { /* senza invio */ } mostraInvia();
       if (CAP.sample && CAP.sample.limits) { try { CAP.img = (await CAP.sample.limits()).images || null; } catch (e) { /* senza immagini */ } }
     }
   } catch (e) { /* niente */ }
@@ -487,7 +493,7 @@ function problemi() {
   if (!$("descr").value.trim()) p.push("manca la descrizione"); if (!$("esempio").value) p.push("manca la frase d'esempio");
   return p;
 }
-function controllo() { const p = problemi(); $("errMsg").className = "msg " + (p.length ? "err" : "ok"); $("errMsg").innerHTML = p.length ? "Prima di scaricare: " + p.map(esc).join(" · ") : "Tutto a posto: puoi scaricare lo ZIP."; $("scarica").disabled = p.length > 0; $("scaricaCat").disabled = p.length > 0; $("pubblica").disabled = p.length > 0; }
+function controllo() { const p = problemi(); $("errMsg").className = "msg " + (p.length ? "err" : "ok"); $("errMsg").innerHTML = p.length ? "Prima di scaricare: " + p.map(esc).join(" · ") : "Tutto a posto: puoi scaricare lo ZIP."; $("scarica").disabled = p.length > 0; $("scaricaCat").disabled = p.length > 0; $("pubblica").disabled = p.length > 0; $("invia").disabled = p.length > 0; }
 function tutto() { miniature(); righeFrasi(); anteprima(); etichette(); }
 
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; })();
@@ -544,6 +550,24 @@ $("scarica").onclick = async () => {
 $("scaricaCat").onclick = async () => {
   const p = problemi(); if (p.length) return; const m = voce();
   await consegna(new Blob([nuovoCatalogo(catalogo, m)], { type: "application/json" }), "catalogo.json", $("errMsg"));
+};
+
+// ---------- invio a Claude (solo nell'artefatto: capacità «assets» e «comments») ----------
+function mostraInvia() { $("inviaBox").hidden = !(CAP.assets && CAP.com); }
+$("invia").onclick = async () => {
+  const msg = $("invMsg"), say = (t, c) => { msg.className = "msg " + (c || ""); msg.textContent = t; };
+  const p = problemi(); if (p.length || !CAP.assets) return; const m = voce(); $("invia").disabled = true; say("Preparo il pacchetto…");
+  try {
+    const pk = { formato: "giu-dalla-torre-pacchetto", versione: 1, voce: m, extra: extraVoc, carte: [] };
+    for (let n = 0; n < carte.length; n++) if (carte[n].blob) pk.carte.push({ n: n + 1, img: await aDataUrl(carte[n].blob) });
+    say("Carico il pacchetto…");
+    const a = await CAP.assets.upload(new Blob([JSON.stringify(pk)], { type: "application/json" }));
+    const testo = `Pubblica il mazzo «${m.nome}» (${m.id}): ${carte.length} carte (${pk.carte.length} nuove o cambiate), ${frasi.length} frasi. Pacchetto: asset ${a.id}. Applicalo con tools/espansioni/applica-pacchetto.mjs, controlla i test, metti il ramo in anteprima.`;
+    let inviato = false;
+    try { if ((await CAP.com.canSendToClaude()) === "available") { await CAP.com.sendToClaude({ anchor: await CAP.com.anchorFor($("invia")), text: testo }); inviato = true; } } catch (e) { /* si passa al messaggio a mano */ }
+    msg.className = "msg ok"; msg.textContent = inviato ? `Pacchetto inviato (${Math.round(a.sizeBytes / 1024)} KB): Claude lo sta pubblicando in anteprima. Ti scrive qui quando è pronto.` : `Pacchetto pronto (${Math.round(a.sizeBytes / 1024)} KB, codice ${a.id}). Scrivi a Claude in chat: «pubblica il mazzo ${m.id}».`;
+  } catch (e) { say("Non riesco a preparare il pacchetto: " + ((e && (e.message || e.code)) || "errore"), "err"); }
+  $("invia").disabled = problemi().length > 0;
 };
 
 // ---------- pubblicazione su GitHub (API Git: blob → tree → commit → ramo → PR) ----------

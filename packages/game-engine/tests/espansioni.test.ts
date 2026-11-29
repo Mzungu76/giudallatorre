@@ -81,4 +81,19 @@ describe("etichette dei bot nel catalogo (facoltative: senza, i bot giocano le c
       }
     }
   });
+  it("applica-pacchetto: scrive le carte, inserisce il mazzo nel catalogo (versione + 1) e unisce i tipi nuovi", async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync, readFileSync: rd, existsSync } = await import("node:fs"), { tmpdir } = await import("node:os");
+    const dir = mkdtempSync(resolve(tmpdir(), "pk-")); mkdirSync(resolve(dir, "public/espansioni"), { recursive: true });
+    writeFileSync(resolve(dir, "public/espansioni/catalogo.json"), JSON.stringify({ versione: 4, aggiornato: "2026-01-01", mazzi: [{ id: "vecchio", nome: "Vecchio" }] }));
+    writeFileSync(resolve(dir, "public/espansioni/vocabolario-extra.json"), JSON.stringify({ nota: "x", tipi: [{ id: "supereroe", def: "definizione lunga abbastanza" }], temi: [] }));
+    // @ts-expect-error modulo .mjs senza tipi
+    const { applica } = await import("../../../tools/espansioni/applica-pacchetto.mjs");
+    const img = "data:image/webp;base64," + Buffer.from("RIFFxxxxWEBP").toString("base64");
+    const r = applica({ formato: "giu-dalla-torre-pacchetto", voce: { id: "nuovo1", nome: "Nuovo", carte: 2 }, extra: { tipi: [{ id: "supereroe", def: "ripetuto" }, { id: "cinefilo", def: "Vive di film e di scene a memoria" }], temi: [] }, carte: [{ n: 1, img }, { n: 2, img }] }, dir);
+    expect(r).toMatchObject({ id: "nuovo1", carte: 2, extra: 1, versione: 5 });
+    expect(existsSync(resolve(dir, "public/espansioni/nuovo1/c02.webp"))).toBe(true);
+    const cat = JSON.parse(rd(resolve(dir, "public/espansioni/catalogo.json"), "utf8")); expect(cat.mazzi.map((m: { id: string }) => m.id)).toEqual(["nuovo1", "vecchio"]);
+    const ex = JSON.parse(rd(resolve(dir, "public/espansioni/vocabolario-extra.json"), "utf8")); expect(ex.tipi.map((t: { id: string }) => t.id)).toEqual(["supereroe", "cinefilo"]);
+    expect(() => applica({ formato: "altro" }, dir)).toThrow();
+  });
 });
