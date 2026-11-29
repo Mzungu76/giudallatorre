@@ -90,6 +90,16 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600}
 </header>
 <main>
 <div>
+  <section id="collega">
+    <h2>Collegamento a GitHub</h2>
+    <p class="h">Collega lo strumento al repository: il catalogo e le carte dei mazzi già pubblicati si leggono da lì, e alla fine pubblichi tutto con un clic. Il token vale solo per questo repository (permessi «Contents» e «Pull requests» in lettura e scrittura) e non viene mai inviato altrove che a GitHub.</p>
+    <div class="row"><div><label>Repository</label><input type="text" id="ghRepo" value="Mzungu76/giudallatorre"></div><div><label>Ramo di base</label><input type="text" id="ghBase" value="main"></div></div>
+    <label>Token GitHub</label>
+    <input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_…">
+    <p class="h"><label style="display:inline"><input type="checkbox" id="ghRicorda"> Ricorda il token solo in questo browser</label></p>
+    <div class="et-tools"><button id="ghCollega">Collega e carica il catalogo</button></div>
+    <div class="msg" id="ghStato"></div>
+  </section>
   <section id="bozza">
     <h2>Bozza e progetto</h2>
     <p class="h">Il lavoro si salva da solo in questo browser. Per riprenderlo su un altro dispositivo, o conservarlo, esporta il progetto in un file e riaprilo quando vuoi.</p>
@@ -102,7 +112,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600}
   </section>
   <section>
     <h2>1 · Mazzo da modificare (facoltativo)</h2>
-    <p class="h">Per cambiare un mazzo già pubblicato scegli qui il suo nome. Il catalogo viene letto da <code>/espansioni/catalogo.json</code>; se apri la pagina da file, caricalo a mano.</p>
+    <p class="h">Per cambiare un mazzo già pubblicato scegli qui il suo nome. Collegato a GitHub, l\u0027elenco e le carte si leggono dal repository; altrimenti il catalogo viene letto dal sito (<code>/espansioni/catalogo.json</code>) o lo carichi a mano.</p>
     <div class="row"><select id="esist"><option value="">Nuovo mazzo</option></select><input type="file" id="catFile" accept=".json"></div>
     <div class="msg" id="catMsg"></div>
   </section>
@@ -174,10 +184,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600}
     <div class="msg" id="errMsg"></div>
     <h2 style="margin-top:14px">Pubblica direttamente su GitHub</h2>
     <p class="h">Carica le carte e il catalogo nel repository senza scaricare nulla: viene creato un ramo con un solo commit (e, se vuoi, una Pull Request). Il catalogo viene letto da GitHub al momento di pubblicare, così non si perdono i mazzi aggiunti nel frattempo.</p>
-    <div class="row"><div><label>Repository</label><input type="text" id="ghRepo" value="Mzungu76/giudallatorre"></div><div><label>Ramo di base</label><input type="text" id="ghBase" value="main"></div><div><label>Nuovo ramo</label><input type="text" id="ghRamo" placeholder="mazzo-nomemazzo"></div></div>
-    <label>Token GitHub (permessi «Contents» e «Pull requests» in lettura e scrittura, solo su questo repository)</label>
-    <input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_…">
-    <p class="h"><label style="display:inline"><input type="checkbox" id="ghRicorda"> Ricorda il token solo in questo browser</label> · <label style="display:inline"><input type="checkbox" id="ghPr" checked> Apri anche la Pull Request</label><br>Il token non viene mai inviato altrove che a GitHub e non finisce nello ZIP né nelle bozze.</p>
+    <div class="row"><div><label>Nuovo ramo</label><input type="text" id="ghRamo" placeholder="mazzo-nomemazzo"></div><div style="align-self:end"><label style="display:inline"><input type="checkbox" id="ghPr" checked> Apri anche la Pull Request</label></div></div>
     <div class="et-tools"><button id="pubblica" disabled>Pubblica su GitHub</button></div>
     <div class="msg" id="ghMsg"></div>
   </section>
@@ -206,19 +213,23 @@ const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().rep
 const verboDi = (t) => (/^(i più|quelli che)(?=\s)/.test(t) ? "salgono" : "sale");
 
 // ---------- catalogo esistente ----------
-function leggiCatalogo(c, daMemoria) {
+function leggiCatalogo(c, daMemoria, daGh) {
   catalogo = c; if (!daMemoria) { try { localStorage.setItem("cm.catalogo", JSON.stringify(c)); } catch (e) { /* memoria non disponibile */ } } const sel = $("esist"); sel.innerHTML = '<option value="">Nuovo mazzo</option>' + c.mazzi.map((m) => `<option value="${m.id}">${esc(m.nome)} (${m.id})</option>`).join("");
-  $("catMsg").className = "msg ok"; $("catMsg").textContent = `Catalogo versione ${c.versione}: ${c.mazzi.length} mazzi.${daMemoria ? " (ricordato dall'ultima volta: se è cambiato, caricalo di nuovo)" : ""}`;
+  $("catMsg").className = "msg ok"; $("catMsg").textContent = `Catalogo versione ${c.versione}: ${c.mazzi.length} mazzi.${daGh ? " (da GitHub)" : ""}${daMemoria ? " (ricordato dall'ultima volta: se è cambiato, caricalo di nuovo)" : ""}`;
 }
 fetch("/espansioni/catalogo.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : Promise.reject()).then(leggiCatalogo).catch(() => { let m = null; try { m = JSON.parse(localStorage.getItem("cm.catalogo") || "null"); } catch (e) { /* niente */ } if (m && m.mazzi) { leggiCatalogo(m, true); return; } $("catMsg").className = "msg err"; $("catMsg").textContent = "Catalogo non trovato: caricalo a mano (public/espansioni/catalogo.json) per non perdere gli altri mazzi."; });
 $("catFile").onchange = async (e) => { try { leggiCatalogo(JSON.parse(await e.target.files[0].text())); } catch { $("catMsg").className = "msg err"; $("catMsg").textContent = "File non valido."; } };
-$("esist").onchange = () => {
+$("esist").onchange = async () => {
   const m = catalogo && catalogo.mazzi.find((x) => x.id === $("esist").value); modifica = m || null; if (!m) return;
   $("nome").value = m.nome; $("id").value = m.id; $("id").disabled = true; $("colore").value = m.colore; $("prezzo").value = m.prezzo; $("stato").value = m.stato; $("anteprima").value = m.anteprima; $("novita").checked = !!m.novita; $("descr").value = m.descrizione;
   carte = Array.from({ length: m.carte }, (_, i) => ({ url: `${m.cartella}c${String(i + 1).padStart(2, "0")}.webp`, nome: (m.nomi || [])[i] || "", et: copiaEt(((m.etichette || {}).carte || [])[i]) }));
   sceltaBox = (m.scatola || []).slice(); frasi = (m.frasiMegafono || []).map((f, i) => ({ testo: f.testo, famiglia: f.famiglia, eta: f.eta, et: copiaEt(((m.etichette || {}).frasi || [])[i]) })); bersaglio = 0;
   $("esempio").dataset.v = m.esempio; $("foglMsg").className = "msg ok"; $("foglMsg").textContent = `Uso le ${m.carte} carte già pubblicate. Carica nuovi fogli solo per sostituirle.`;
   tutto();
+  if (ghOk) {   // collegato a GitHub: porto dentro anche le immagini, così si vedono e si possono ripubblicare
+    try { const bl = await carteDaGitHub(m); if (modifica !== m) return; carte = carte.map((c, i) => ({ ...c, blob: bl[i], url: URL.createObjectURL(bl[i]) })); $("foglMsg").className = "msg ok"; $("foglMsg").textContent = `Carte caricate da GitHub (${m.carte}). Carica nuovi fogli solo per sostituirle.`; tutto(); }
+    catch (e) { $("foglMsg").className = "msg err"; $("foglMsg").textContent = "Non riesco a leggere le carte da GitHub: " + (e.message || "errore"); }
+  }
 };
 $("nuovo").onclick = () => { modifica = null; modificaId = null; carte = []; sceltaBox = []; frasi = []; ["nome", "id", "descr"].forEach((k) => { $(k).value = ""; }); $("id").disabled = false; $("esist").value = ""; $("fogli").value = ""; $("foglMsg").textContent = ""; $("esempio").dataset.v = ""; tutto(); };
 
@@ -311,6 +322,7 @@ function anteprima() {
 $("id").oninput = () => { $("id").dataset.manuale = "1"; $("id").value = slug($("id").value); controllo(); };
 
 // ---------- etichette per i bot ----------
+let inl = null;   // messaggio mostrato accanto al campo «nuovo tipo/tema»: { kind, txt, ok }
 const vuoto = () => ({ tipi: {}, temi: {}, ruoli: [], aspetto: [] });
 function copiaEt(e) { const v = vuoto(); if (e) { Object.assign(v.tipi, e.tipi || {}); Object.assign(v.temi, e.temi || {}); v.ruoli = (e.ruoli || []).slice(); v.aspetto = (e.aspetto || []).slice(); } return v; }
 const haEt = (e) => !!e && (Object.keys(e.tipi).length || Object.keys(e.temi).length || e.ruoli.length || e.aspetto.length);
@@ -333,7 +345,7 @@ function etichette() {
     const scelte = sel.map((k) => `<span class="chip on${voc.some((x) => x.id === k) ? "" : " nuovo"}">${esc(k)} <select data-w="${kind}|${k}">${[1, 2, 3].map((w) => `<option${e[kind][k] === w ? " selected" : ""}>${w}</option>`).join("")}</select><b data-r="${kind}|${k}" title="Togli">×</b></span>`).join("") || '<span class="msg">nessuna</span>';
     const disp = voc.filter((x) => !sel.includes(x.id) && (!q || x.id.includes(q) || (x.def || "").toLowerCase().includes(q))).map((x) => `<span class="chip" data-a="${kind}|${x.id}" title="${esc(x.def || "")}">${x.id}</span>`).join("");
     return `<h4>${titolo} (${sel.length}/${max})</h4><div class="chips">${scelte}</div><div class="chips" style="margin-top:6px">${disp}</div>
-      <div class="et-tools"><input type="text" data-n="${kind}" placeholder="Nuovo ${kind === "tipi" ? "tipo" : "tema"} (es. ${kind === "tipi" ? "cinefilo" : "cinema"})"><button class="sec" data-nn="${kind}">Aggiungi nuovo</button></div>`;
+      <div class="et-tools"><input type="text" data-n="${kind}" placeholder="Nuovo ${kind === "tipi" ? "tipo" : "tema"} (es. ${kind === "tipi" ? "cinefilo" : "cinema"})"><button class="sec" data-nn="${kind}">Aggiungi nuovo</button></div>${inl && inl.kind === kind ? `<div class="msg ${inl.ok ? "ok" : "err"}">${esc(inl.txt)}</div>` : ""}${sel.length >= max ? `<div class="msg">Hai già ${max} ${kind === "tipi" ? "tipi" : "temi"}: togline uno con la × per aggiungerne un altro.</div>` : ""}`;
   };
   const lista2 = (kind, titolo, voc) => `<h4>${titolo}</h4><div class="chips">${voc.map((x) => `<span class="chip${e[kind].includes(x.id) ? " on" : ""}" data-l="${kind}|${x.id}" title="${esc(x.def || "")}">${x.id}</span>`).join("")}</div>`;
   const nome = vistaEt === "carta" ? `Carta ${bersaglio + 1}${t.nome ? " · " + esc(t.nome) : ""}` : `Frase ${bersaglio + 1}: «${esc(t.testo)}»`;
@@ -342,21 +354,30 @@ function etichette() {
     ${vistaEt === "carta" ? lista2("ruoli", "Ruolo (attiva i luoghi comuni del mestiere)", vocab.ruoli) + lista2("aspetto", "Aspetto · abbigliamento e accessori (attiva i luoghi comuni)", vocab.aspetti) : ""}
     <div class="et-tools"><button class="sec" data-azione="svuota">Svuota queste etichette</button>${vistaEt === "carta" ? '<button class="sec" data-azione="copia">Copia su tutte le carte senza etichette</button>' : ""}</div>`;
 }
-document.querySelector(".et-sel").onclick = (e) => { if (e.target.dataset.v) { vistaEt = e.target.dataset.v; bersaglio = 0; etichette(); } };
-$("etPick").onclick = (e) => { const d = e.target.closest("[data-i]"); if (d) { bersaglio = +d.dataset.i; etichette(); } };
-function aggiungiTag(kind, k) {
-  const e = lista()[bersaglio].et, max = kind === "tipi" ? 3 : 6; if (Object.keys(e[kind]).length >= max) { $("etMsg").className = "msg err"; $("etMsg").textContent = `Al massimo ${max} ${kind}: togline uno prima.`; return; }
-  e[kind][k] = e[kind][k] || 2; etichette();
+document.querySelector(".et-sel").onclick = (e) => { if (e.target.dataset.v) { inl = null; vistaEt = e.target.dataset.v; bersaglio = 0; etichette(); } };
+$("etPick").onclick = (e) => { const d = e.target.closest("[data-i]"); if (d) { inl = null; bersaglio = +d.dataset.i; etichette(); } };
+function aggiungiTag(kind, k, nuovo) {
+  const e = lista()[bersaglio].et, max = kind === "tipi" ? 3 : 6, nome = kind === "tipi" ? "tipo" : "tema";
+  if (e[kind][k]) { inl = nuovo ? { kind, txt: `«${k}» c'è già su questa ${vistaEt === "carta" ? "carta" : "frase"}.`, ok: false } : null; etichette(); return; }
+  if (Object.keys(e[kind]).length >= max) { inl = { kind, txt: `Al massimo ${max} ${kind}: togli prima un ${nome} con la ×.`, ok: false }; etichette(); return; }
+  e[kind][k] = 2; const esiste = (kind === "tipi" ? vocab.tipi : vocab.temi).some((x) => x.id === k);
+  inl = nuovo ? { kind, txt: esiste ? `«${k}» esisteva già nell'elenco: l'ho aggiunto.` : `Aggiunto il nuovo ${nome} «${k}». Funziona per i bot solo se lo usi sia su carte sia su frasi.`, ok: true } : null; etichette();
+}
+function aggiungiNuovo(kind) {
+  const inp = $("etEd").querySelector(`input[data-n="${kind}"]`), k = nomeTag(inp.value);
+  if (!/^[a-z][a-z_]{1,24}$/.test(k)) { inl = { kind, txt: "Il nome nuovo deve avere 2–25 lettere minuscole, senza numeri, spazi o simboli (es. cinefilo).", ok: false }; etichette(); return; }
+  aggiungiTag(kind, k, true);
 }
 $("etEd").onclick = (e) => {
   const t = lista()[bersaglio]; if (!t) return; const d = e.target.dataset;
-  if (d.a) { const [kind, k] = d.a.split("|"); aggiungiTag(kind, k); }
+  if (d.a) { const [kind, k] = d.a.split("|"); aggiungiTag(kind, k, false); }
   else if (d.r) { const [kind, k] = d.r.split("|"); delete t.et[kind][k]; etichette(); }
   else if (d.l) { const [kind, k] = d.l.split("|"), a = t.et[kind], i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else a.push(k); etichette(); }
-  else if (d.nn) { const inp = $("etEd").querySelector(`input[data-n="${d.nn}"]`), k = nomeTag(inp.value); if (!/^[a-z][a-z_]{1,24}$/.test(k)) { $("etMsg").className = "msg err"; $("etMsg").textContent = "Il nome nuovo deve avere 2–25 lettere minuscole (senza numeri)."; return; } aggiungiTag(d.nn, k); }
+  else if (d.nn) aggiungiNuovo(d.nn);
   else if (d.azione === "svuota") { t.et = vuoto(); etichette(); }
   else if (d.azione === "copia") { carte.forEach((c) => { if (!haEt(c.et)) c.et = copiaEt(t.et); }); etichette(); }
 };
+$("etEd").onkeydown = (e) => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.n) { e.preventDefault(); aggiungiNuovo(e.target.dataset.n); } };
 $("etEd").onchange = (e) => { const w = e.target.dataset.w; if (w) { const [kind, k] = w.split("|"); lista()[bersaglio].et[kind][k] = +e.target.value; } };
 $("etEd").oninput = (e) => { if (e.target.id === "etCerca") { const pos = e.target.selectionStart; etichette(); const c = $("etCerca"); c.focus(); c.setSelectionRange(pos, pos); } };
 
@@ -497,24 +518,49 @@ $("scaricaCat").onclick = async () => {
 };
 
 // ---------- pubblicazione su GitHub (API Git: blob → tree → commit → ramo → PR) ----------
-try { const t = localStorage.getItem("cm.ghToken"); if (t) { $("ghToken").value = t; $("ghRicorda").checked = true; } } catch (e) { /* memoria non disponibile */ }
+// ---- collegamento: un solo punto per le chiamate a GitHub ----
+let ghOk = false;
+const ghInfo = () => ({ repo: $("ghRepo").value.trim(), base: $("ghBase").value.trim() || "main", token: $("ghToken").value.trim() });
+async function ghApi(path, opt = {}) {
+  const { repo, token } = ghInfo();
+  const r = await fetch(`https://api.github.com/repos/${repo}/${path}`, { ...opt, headers: { Authorization: "Bearer " + token, Accept: opt.accept || "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined });
+  if (r.status === 401 || r.status === 403) throw new Error("GitHub rifiuta il token (controlla i permessi e il repository scelto).");
+  if (!r.ok && !(opt.ok || []).includes(r.status)) { let d = ""; try { d = (await r.json()).message; } catch (e) { /* nessun dettaglio */ } throw new Error(`GitHub: ${r.status} ${d || ""}`.trim()); }
+  return r;
+}
+function ghRicorda() { try { if ($("ghRicorda").checked) localStorage.setItem("cm.ghToken", $("ghToken").value.trim()); else localStorage.removeItem("cm.ghToken"); localStorage.setItem("cm.ghRepo", $("ghRepo").value.trim()); localStorage.setItem("cm.ghBase", $("ghBase").value.trim()); } catch (e) { /* memoria non disponibile */ } }
+async function collega(silenzioso) {
+  const st = $("ghStato"), { repo, base, token } = ghInfo(), say = (t, c) => { st.className = "msg " + (c || ""); st.textContent = t; };
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return say("Il repository va scritto come proprietario/nome.", "err");
+  if (!token) return silenzioso ? null : say("Inserisci il token GitHub.", "err");
+  ghOk = false; $("ghCollega").disabled = true; say("Mi collego…");
+  try {
+    const info = await (await ghApi("")).json();
+    const cr = await ghApi(`contents/public/espansioni/catalogo.json?ref=${encodeURIComponent(base)}`, { accept: "application/vnd.github.raw+json" });
+    leggiCatalogo(JSON.parse(await cr.text()), false, true); ghOk = true; ghRicorda();
+    say(`Collegato a ${info.full_name}${info.permissions && !info.permissions.push ? " (sola lettura: non potrai pubblicare)" : ""}. Catalogo letto dal ramo ${base}.`, info.permissions && !info.permissions.push ? "err" : "ok");
+  } catch (e) { say(e instanceof TypeError ? "Non riesco a contattare GitHub da qui (rete o restrizioni della pagina)." : (e.message || "Collegamento non riuscito."), "err"); }
+  $("ghCollega").disabled = false;
+}
+$("ghCollega").onclick = () => collega(false);
+try { const t = localStorage.getItem("cm.ghToken"); if (t) { $("ghToken").value = t; $("ghRicorda").checked = true; } const r = localStorage.getItem("cm.ghRepo"), b = localStorage.getItem("cm.ghBase"); if (r) $("ghRepo").value = r; if (b) $("ghBase").value = b; if (t) setTimeout(() => collega(true), 0); } catch (e) { /* memoria non disponibile */ }
+async function carteDaGitHub(m) {
+  const { base } = ghInfo(), out = new Array(m.carte); let fatte = 0, idx = 0;
+  const lavora = async () => { while (idx < m.carte) { const i = idx++, n = String(i + 1).padStart(2, "0"); const r = await ghApi(`contents/public/espansioni/${m.id}/c${n}.webp?ref=${encodeURIComponent(base)}`, { accept: "application/vnd.github.raw+json" }); const blob = new Blob([await r.arrayBuffer()], { type: "image/webp" }); out[i] = blob; $("foglMsg").textContent = `Carico le carte da GitHub… ${++fatte} di ${m.carte}`; } };
+  await Promise.all([lavora(), lavora(), lavora(), lavora()]); return out;
+}
 $("id").addEventListener("input", () => { if (!$("ghRamo").dataset.m) $("ghRamo").placeholder = "mazzo-" + ($("id").value.trim() || "nuovo"); });
 $("ghRamo").addEventListener("input", () => { $("ghRamo").dataset.m = $("ghRamo").value ? "1" : ""; });
 const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
 $("pubblica").onclick = async () => {
   const msg = $("ghMsg"), say = (t, cls) => { msg.className = "msg " + (cls || ""); msg.textContent = t; };
   const p = problemi(); if (p.length) return;
-  const repo = $("ghRepo").value.trim(), base = $("ghBase").value.trim() || "main", token = $("ghToken").value.trim(), m = voce();
+  const { repo, base, token } = ghInfo(), m = voce();
   const ramo = ($("ghRamo").value.trim() || "mazzo-" + m.id).replace(/[^A-Za-z0-9._\/-]/g, "-");
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return say("Il repository va scritto come proprietario/nome.", "err");
-  if (!token) return say("Inserisci il token GitHub.", "err");
-  try { if ($("ghRicorda").checked) localStorage.setItem("cm.ghToken", token); else localStorage.removeItem("cm.ghToken"); } catch (e) { /* memoria non disponibile */ }
-  const api = async (path, opt = {}) => {
-    const r = await fetch(`https://api.github.com/repos/${repo}/${path}`, { ...opt, headers: { Authorization: "Bearer " + token, Accept: opt.accept || "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined });
-    if (r.status === 401 || r.status === 403) throw new Error("GitHub rifiuta il token (controlla i permessi e il repository scelto).");
-    if (!r.ok && !(opt.ok || []).includes(r.status)) { let d = ""; try { d = (await r.json()).message; } catch (e) { /* nessun dettaglio */ } throw new Error(`GitHub: ${r.status} ${d || ""}`.trim()); }
-    return r;
-  };
+  if (!token) return say("Collega prima lo strumento a GitHub (in alto) con il token.", "err");
+  ghRicorda();
+  const api = ghApi;
   $("pubblica").disabled = true;
   try {
     say("Leggo il ramo di base…");
