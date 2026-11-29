@@ -85,6 +85,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600}
 <header>
   <h1>Crea mazzo · Giù dalla Torre</h1>
   <button class="sec" id="nuovo">Nuovo mazzo</button>
+  <button class="sec" id="scaricaCat" disabled>Scarica catalogo.json</button>
   <button id="scarica" disabled>Scarica ZIP</button>
 </header>
 <main>
@@ -171,6 +172,14 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600}
     <h2>6 · Installazione</h2>
     <p class="h">«Scarica ZIP» crea: le carte <code>public/espansioni/&lt;id&gt;/cNN.webp</code> e il nuovo <code>public/espansioni/catalogo.json</code> (con tutti gli altri mazzi, versione + 1). Scompatta lo ZIP nella cartella principale del progetto (sovrascrivendo), fai commit e pubblica; oppure caricalo in chat e lo inserisco io. Non occorre altro: il gioco legge frasi e carte dal catalogo. Le etichette per i bot sono incluse nel catalogo.</p>
     <div class="msg" id="errMsg"></div>
+    <h2 style="margin-top:14px">Pubblica direttamente su GitHub</h2>
+    <p class="h">Carica le carte e il catalogo nel repository senza scaricare nulla: viene creato un ramo con un solo commit (e, se vuoi, una Pull Request). Il catalogo viene letto da GitHub al momento di pubblicare, così non si perdono i mazzi aggiunti nel frattempo.</p>
+    <div class="row"><div><label>Repository</label><input type="text" id="ghRepo" value="Mzungu76/giudallatorre"></div><div><label>Ramo di base</label><input type="text" id="ghBase" value="main"></div><div><label>Nuovo ramo</label><input type="text" id="ghRamo" placeholder="mazzo-nomemazzo"></div></div>
+    <label>Token GitHub (permessi «Contents» e «Pull requests» in lettura e scrittura, solo su questo repository)</label>
+    <input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_…">
+    <p class="h"><label style="display:inline"><input type="checkbox" id="ghRicorda"> Ricorda il token solo in questo browser</label> · <label style="display:inline"><input type="checkbox" id="ghPr" checked> Apri anche la Pull Request</label><br>Il token non viene mai inviato altrove che a GitHub e non finisce nello ZIP né nelle bozze.</p>
+    <div class="et-tools"><button id="pubblica" disabled>Pubblica su GitHub</button></div>
+    <div class="msg" id="ghMsg"></div>
   </section>
 </div>
 <aside class="prev">
@@ -434,7 +443,7 @@ function problemi() {
   if (!$("descr").value.trim()) p.push("manca la descrizione"); if (!$("esempio").value) p.push("manca la frase d'esempio");
   return p;
 }
-function controllo() { const p = problemi(); $("errMsg").className = "msg " + (p.length ? "err" : "ok"); $("errMsg").innerHTML = p.length ? "Prima di scaricare: " + p.map(esc).join(" · ") : "Tutto a posto: puoi scaricare lo ZIP."; $("scarica").disabled = p.length > 0; }
+function controllo() { const p = problemi(); $("errMsg").className = "msg " + (p.length ? "err" : "ok"); $("errMsg").innerHTML = p.length ? "Prima di scaricare: " + p.map(esc).join(" · ") : "Tutto a posto: puoi scaricare lo ZIP."; $("scarica").disabled = p.length > 0; $("scaricaCat").disabled = p.length > 0; $("pubblica").disabled = p.length > 0; }
 function tutto() { miniature(); righeFrasi(); anteprima(); etichette(); }
 
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; })();
@@ -466,14 +475,77 @@ function voce() {
   if (ec.length || ef.length) m.etichette = { ...(ec.length ? { carte: ec } : {}), ...(ef.length ? { frasi: ef } : {}) };
   return m;
 }
+function nuovoCatalogo(base, m) {
+  const cat = JSON.parse(JSON.stringify(base)), i = cat.mazzi.findIndex((x) => x.id === m.id); if (i >= 0) cat.mazzi[i] = m; else cat.mazzi.unshift(m);
+  cat.versione += 1; cat.aggiornato = new Date().toISOString().slice(0, 10);
+  return JSON.stringify(cat, null, 1);
+}
+async function fileCarte(m) {
+  const out = []; for (let n = 0; n < carte.length; n++) if (carte[n].blob) out.push({ name: `public/espansioni/${m.id}/c${String(n + 1).padStart(2, "0")}.webp`, data: new Uint8Array(await carte[n].blob.arrayBuffer()) });
+  return out;
+}
 $("scarica").onclick = async () => {
   const p = problemi(); if (p.length) return; const m = voce(), enc = new TextEncoder(), files = [];
-  const cat = JSON.parse(JSON.stringify(catalogo)), i = cat.mazzi.findIndex((x) => x.id === m.id); if (i >= 0) cat.mazzi[i] = m; else cat.mazzi.unshift(m);
-  cat.versione += 1; cat.aggiornato = new Date().toISOString().slice(0, 10);
-  files.push({ name: "public/espansioni/catalogo.json", data: enc.encode(JSON.stringify(cat, null, 1)) });
-  for (let n = 0; n < carte.length; n++) if (carte[n].blob) files.push({ name: `public/espansioni/${m.id}/c${String(n + 1).padStart(2, "0")}.webp`, data: new Uint8Array(await carte[n].blob.arrayBuffer()) });
+  files.push({ name: "public/espansioni/catalogo.json", data: enc.encode(nuovoCatalogo(catalogo, m)) });
+  files.push(...await fileCarte(m));
   files.push({ name: "LEGGIMI.txt", data: enc.encode(`Mazzo «${m.nome}» (${m.id})\n\n1. Scompatta questo ZIP nella cartella principale del progetto, sovrascrivendo.\n2. Fai commit e pubblica.\n3. (Facoltativo) aggiungi le etichette per i bot in content/etichette e fai girare npm test.\n\n${carte.some((c) => c.blob) ? "" : "Questo ZIP non contiene le carte: restano quelle già pubblicate.\n"}`) });
   await consegna(zip(files), `mazzo-${m.id}.zip`, $("errMsg"));
+};
+$("scaricaCat").onclick = async () => {
+  const p = problemi(); if (p.length) return; const m = voce();
+  await consegna(new Blob([nuovoCatalogo(catalogo, m)], { type: "application/json" }), "catalogo.json", $("errMsg"));
+};
+
+// ---------- pubblicazione su GitHub (API Git: blob → tree → commit → ramo → PR) ----------
+try { const t = localStorage.getItem("cm.ghToken"); if (t) { $("ghToken").value = t; $("ghRicorda").checked = true; } } catch (e) { /* memoria non disponibile */ }
+$("id").addEventListener("input", () => { if (!$("ghRamo").dataset.m) $("ghRamo").placeholder = "mazzo-" + ($("id").value.trim() || "nuovo"); });
+$("ghRamo").addEventListener("input", () => { $("ghRamo").dataset.m = $("ghRamo").value ? "1" : ""; });
+const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+$("pubblica").onclick = async () => {
+  const msg = $("ghMsg"), say = (t, cls) => { msg.className = "msg " + (cls || ""); msg.textContent = t; };
+  const p = problemi(); if (p.length) return;
+  const repo = $("ghRepo").value.trim(), base = $("ghBase").value.trim() || "main", token = $("ghToken").value.trim(), m = voce();
+  const ramo = ($("ghRamo").value.trim() || "mazzo-" + m.id).replace(/[^A-Za-z0-9._\/-]/g, "-");
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return say("Il repository va scritto come proprietario/nome.", "err");
+  if (!token) return say("Inserisci il token GitHub.", "err");
+  try { if ($("ghRicorda").checked) localStorage.setItem("cm.ghToken", token); else localStorage.removeItem("cm.ghToken"); } catch (e) { /* memoria non disponibile */ }
+  const api = async (path, opt = {}) => {
+    const r = await fetch(`https://api.github.com/repos/${repo}/${path}`, { ...opt, headers: { Authorization: "Bearer " + token, Accept: opt.accept || "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined });
+    if (r.status === 401 || r.status === 403) throw new Error("GitHub rifiuta il token (controlla i permessi e il repository scelto).");
+    if (!r.ok && !(opt.ok || []).includes(r.status)) { let d = ""; try { d = (await r.json()).message; } catch (e) { /* nessun dettaglio */ } throw new Error(`GitHub: ${r.status} ${d || ""}`.trim()); }
+    return r;
+  };
+  $("pubblica").disabled = true;
+  try {
+    say("Leggo il ramo di base…");
+    const bref = await (await api(`git/ref/heads/${encodeURIComponent(base)}`)).json(); let parent = bref.object.sha;
+    const esiste = await api(`git/ref/heads/${ramo.split("/").map(encodeURIComponent).join("/")}`, { ok: [404] });
+    if (esiste.status === 200) parent = (await esiste.json()).object.sha;   // il ramo c'è già: ci aggiungo un commit
+    const pc = await (await api(`git/commits/${parent}`)).json();
+    say("Leggo il catalogo aggiornato da GitHub…");
+    const cr = await api(`contents/public/espansioni/catalogo.json?ref=${encodeURIComponent(base)}`, { accept: "application/vnd.github.raw+json" });
+    const catGh = JSON.parse(await cr.text());
+    const enc = new TextEncoder(), files = [{ name: "public/espansioni/catalogo.json", data: enc.encode(nuovoCatalogo(catGh, m)) }, ...(await fileCarte(m))], tree = [];
+    for (let i = 0; i < files.length; i++) {
+      say(`Carico i file… ${i + 1} di ${files.length}`);
+      const b = await (await api("git/blobs", { method: "POST", body: { content: b64(files[i].data), encoding: "base64" } })).json();
+      tree.push({ path: files[i].name, mode: "100644", type: "blob", sha: b.sha });
+    }
+    say("Creo il commit…");
+    const t = await (await api("git/trees", { method: "POST", body: { base_tree: pc.tree.sha, tree } })).json();
+    const c = await (await api("git/commits", { method: "POST", body: { message: `Nuovo mazzo ${m.nome} (${m.id}): ${carte.length} carte, ${frasi.length} frasi del Megafono`, tree: t.sha, parents: [parent] } })).json();
+    if (esiste.status === 200) await api(`git/refs/heads/${ramo.split("/").map(encodeURIComponent).join("/")}`, { method: "PATCH", body: { sha: c.sha } });
+    else await api("git/refs", { method: "POST", body: { ref: `refs/heads/${ramo}`, sha: c.sha } });
+    let link = `https://github.com/${repo}/tree/${ramo}`;
+    if ($("ghPr").checked) {
+      say("Apro la Pull Request…");
+      const prs = await (await api(`pulls?head=${encodeURIComponent(repo.split("/")[0] + ":" + ramo)}&state=open`)).json();
+      if (prs.length) link = prs[0].html_url;
+      else { const pr = await (await api("pulls", { method: "POST", body: { title: `Nuovo mazzo ${m.nome}`, head: ramo, base, body: `Mazzo «${m.nome}» (${m.id}): ${carte.length} carte, ${frasi.length} frasi del Megafono, catalogo aggiornato.\n\nCreata dallo strumento Crea mazzo.` } })).json(); link = pr.html_url; }
+    }
+    msg.className = "msg ok"; msg.innerHTML = `Fatto! Ramo <code>${esc(ramo)}</code> pubblicato: <a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a>`;
+  } catch (e) { say((e && e.message) || "Pubblicazione non riuscita.", "err"); if (e instanceof TypeError) say("Non riesco a contattare GitHub da qui (rete o restrizioni della pagina). Usa «Scarica ZIP» oppure apri lo strumento dal sito dell'app.", "err"); }
+  $("pubblica").disabled = problemi().length > 0;
 };
 async function consegna(blob, nome, msg) {   // dentro Claude passa dal permesso «downloads»; altrove è un normale scaricamento
   if (CAP.dl) { try { await CAP.dl.save({ filename: nome, data: blob }); } catch (e) { if (e && e.code !== "declined") { msg.className = "msg err"; msg.textContent = "Non riesco a salvare il file in questa vista (" + (e.code || "errore") + ")."; } } return; }

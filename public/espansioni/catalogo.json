@@ -1,7 +1,849 @@
 {
- "versione": 9,
- "aggiornato": "2026-11-22",
+ "versione": 11,
+ "aggiornato": "2026-11-29",
  "mazzi": [
+  {
+   "id": "italians1",
+   "nome": "Italians!",
+   "colore": "#ffc72c",
+   "prezzo": "€ 2,99",
+   "stato": "vendita",
+   "novita": true,
+   "descrizione": "Tutto il meglio dell' italianità.",
+   "personaggi": 36,
+   "frasi": 18,
+   "anteprima": 6,
+   "scatola": [
+    21,
+    36,
+    7
+   ],
+   "esempio": "Oggi sale sulla torre chi sostiene di non essere vanitoso, ma controlla ogni specchio che incontra.",
+   "cartella": "/espansioni/italians1/",
+   "carte": 36,
+   "frasiMegafono": [
+    {
+     "id": "ITALIANS1-01",
+     "testo": "chi promette di cambiare tutto e poi cambia solo la cravatta.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-02",
+     "testo": "i più convinti che la colpa sia sempre di chi c'era prima.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-03",
+     "testo": "quelli che dopo un'intervista di un'ora non hanno risposto a nessuna domanda.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-04",
+     "testo": "chi sarebbe il peggior arbitro in una lite tra amici.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-05",
+     "testo": "chi sostiene di non essere vanitoso, ma controlla ogni specchio che incontra.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-06",
+     "testo": "i più modesti solo quando hanno già vinto.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-07",
+     "testo": "quelli che si commuovono davanti alle telecamere e mai davanti a una bolletta.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-08",
+     "testo": "chi darebbe la colpa all'arbitro anche dopo aver perso a carte.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-09",
+     "testo": "i più simpatici finché non gli rubi la battuta.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-10",
+     "testo": "chi crede che un applauso valga più di un'idea.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-11",
+     "testo": "i più bravi a sparire quando bisogna pagare il conto.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-12",
+     "testo": "quelli che dicono «parlo poco» e poi parlano per tre ore.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-13",
+     "testo": "chi lasceresti da solo a gestire una crisi, sapendo che farebbe un comizio.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-14",
+     "testo": "i più generosi solo quando c'è una telecamera accesa.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-15",
+     "testo": "chi pensa che il ritornello fosse l'unica parte difficile della canzone.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-16",
+     "testo": "i più ottimisti quando il problema è degli altri.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-17",
+     "testo": "quelli che chiamano fallimento una vittoria raccontata male.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "ITALIANS1-18",
+     "testo": "chi sarebbe il più capace di farsi un autografo da solo.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    }
+   ],
+   "etichette": {
+    "carte": [
+     {
+      "temi": {
+       "politica": 3,
+       "cultura": 1,
+       "rabbia": 1
+      },
+      "ruoli": [
+       "politico",
+       "attivista"
+      ],
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "musica": 1,
+       "vanita": 1
+      },
+      "ruoli": [
+       "comico"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 2,
+       "musica": 1,
+       "feste": 2,
+       "politica": 1,
+       "vanita": 1,
+       "natura": 1
+      },
+      "ruoli": [
+       "hippie",
+       "attivista"
+      ],
+      "aspetto": [
+       "camicia_hawaiana",
+       "collana"
+      ]
+     },
+     {
+      "temi": {
+       "sport": 3,
+       "vanita": 1,
+       "corpo": 1
+      },
+      "ruoli": [
+       "atleta"
+      ],
+      "aspetto": [
+       "abbigliamento_sportivo"
+      ]
+     },
+     {
+      "temi": {
+       "cultura": 2,
+       "arte": 1,
+       "lavoro": 1,
+       "pettegolezzo": 1
+      },
+      "ruoli": [
+       "giornalista"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "vanita": 1,
+       "musica": 1
+      },
+      "ruoli": [
+       "comico"
+      ],
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "temi": {
+       "vanita": 2,
+       "politica": 1
+      },
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "temi": {
+       "moda": 3,
+       "notte": 2,
+       "spettacolo": 2,
+       "vanita": 2,
+       "musica": 1,
+       "feste": 1
+      },
+      "aspetto": [
+       "occhiali_sole",
+       "catena_oro",
+       "abito_elegante"
+      ]
+     },
+     {
+      "temi": {
+       "sport": 3,
+       "corpo": 2,
+       "vanita": 1
+      },
+      "ruoli": [
+       "atleta"
+      ],
+      "aspetto": [
+       "abbigliamento_sportivo"
+      ]
+     },
+     {
+      "temi": {
+       "politica": 2,
+       "vanita": 1,
+       "feste": 1
+      }
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "vanita": 1,
+       "feste": 1
+      },
+      "ruoli": [
+       "presentatore"
+      ],
+      "aspetto": [
+       "completo"
+      ]
+     },
+     {
+      "temi": {
+       "musica": 3,
+       "spettacolo": 3,
+       "moda": 1,
+       "corpo": 1,
+       "notte": 1,
+       "vanita": 1
+      },
+      "ruoli": [
+       "musicista",
+       "rapper"
+      ],
+      "aspetto": [
+       "catena_oro"
+      ]
+     },
+     {
+      "temi": {
+       "sport": 3,
+       "vanita": 1
+      },
+      "ruoli": [
+       "atleta"
+      ],
+      "aspetto": [
+       "abbigliamento_sportivo"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "politica": 1,
+       "cultura": 1
+      },
+      "ruoli": [
+       "presentatore",
+       "giornalista"
+      ],
+      "aspetto": [
+       "occhiali",
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "temi": {
+       "moda": 3,
+       "spettacolo": 2,
+       "feste": 2,
+       "vanita": 2,
+       "notte": 1,
+       "corpo": 1
+      },
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "temi": {
+       "politica": 2,
+       "vanita": 1
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "musica": 2,
+       "vanita": 1,
+       "feste": 1,
+       "notte": 1
+      },
+      "ruoli": [
+       "comico",
+       "musicista"
+      ],
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "temi": {
+       "sport": 3,
+       "corpo": 1,
+       "vanita": 1
+      },
+      "ruoli": [
+       "atleta"
+      ],
+      "aspetto": [
+       "abbigliamento_sportivo",
+       "cappellino"
+      ]
+     },
+     {
+      "temi": {
+       "politica": 3,
+       "vanita": 1,
+       "moda": 1
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "moda": 1
+      },
+      "ruoli": [
+       "presentatore",
+       "giornalista"
+      ],
+      "aspetto": [
+       "occhiali",
+       "completo"
+      ]
+     },
+     {
+      "temi": {
+       "musica": 3,
+       "spettacolo": 3,
+       "feste": 2,
+       "notte": 1,
+       "vanita": 1
+      },
+      "ruoli": [
+       "musicista"
+      ],
+      "aspetto": [
+       "occhiali_sole",
+       "cappellino",
+       "giacca_pelle",
+       "sciarpa"
+      ]
+     },
+     {
+      "temi": {
+       "sport": 3,
+       "vanita": 1,
+       "viaggio": 1,
+       "cultura": 1
+      },
+      "ruoli": [
+       "atleta"
+      ],
+      "aspetto": [
+       "abbigliamento_sportivo"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 2,
+       "cultura": 1,
+       "politica": 1
+      },
+      "ruoli": [
+       "giornalista",
+       "presentatore"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "arte": 1
+      }
+     },
+     {
+      "temi": {
+       "politica": 2,
+       "vanita": 1
+      },
+      "ruoli": [
+       "politico"
+      ],
+      "aspetto": [
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "temi": {
+       "musica": 3,
+       "spettacolo": 3,
+       "vanita": 1,
+       "notte": 1,
+       "feste": 1,
+       "moda": 1
+      },
+      "ruoli": [
+       "musicista"
+      ],
+      "aspetto": [
+       "completo"
+      ]
+     },
+     {
+      "temi": {
+       "sport": 3,
+       "mezzi": 2,
+       "vanita": 1,
+       "corpo": 1
+      },
+      "ruoli": [
+       "atleta"
+      ],
+      "aspetto": [
+       "cappellino",
+       "casco",
+       "abbigliamento_sportivo"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 2,
+       "cultura": 1,
+       "politica": 1
+      },
+      "ruoli": [
+       "giornalista",
+       "presentatore"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "moda": 2,
+       "seduzione": 2,
+       "vanita": 2,
+       "corpo": 1,
+       "feste": 1
+      },
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "musica": 3,
+       "feste": 1
+      },
+      "ruoli": [
+       "musicista"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "arte": 1
+      },
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "temi": {
+       "segreti": 2,
+       "legge": 1,
+       "fiducia": 1,
+       "bugie": 1
+      },
+      "ruoli": [
+       "giornalista"
+      ]
+     },
+     {
+      "temi": {
+       "spettacolo": 3,
+       "moda": 1,
+       "vanita": 1,
+       "musica": 1,
+       "feste": 1
+      },
+      "ruoli": [
+       "presentatore"
+      ],
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "temi": {
+       "fumo": 3,
+       "cultura": 2,
+       "vecchiaia": 2,
+       "lavoro": 1,
+       "moda": 1
+      },
+      "aspetto": [
+       "occhiali",
+       "completo",
+       "cravatta"
+      ]
+     },
+     {
+      "temi": {
+       "vanita": 2,
+       "moda": 2,
+       "viaggio": 1,
+       "feste": 1
+      },
+      "aspetto": [
+       "occhiali_sole"
+      ]
+     },
+     {
+      "temi": {
+       "tecnologia": 2,
+       "gioco": 2,
+       "musica": 1,
+       "casa": 1,
+       "amicizia": 1
+      },
+      "ruoli": [
+       "nerd"
+      ]
+     }
+    ],
+    "frasi": [
+     {
+      "tipi": {
+       "bugiardo": 3,
+       "politico": 3,
+       "ipocrita": 1
+      },
+      "temi": {
+       "politica": 3,
+       "bugie": 2,
+       "fiducia": 1
+      }
+     },
+     {
+      "tipi": {
+       "politico": 3,
+       "furbo": 2,
+       "ipocrita": 2
+      },
+      "temi": {
+       "politica": 3,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "politico": 3,
+       "furbo": 3,
+       "noioso": 1
+      },
+      "temi": {
+       "politica": 3,
+       "cultura": 1,
+       "spettacolo": 2
+      }
+     },
+     {
+      "tipi": {
+       "maleducato": 2,
+       "egoista": 2,
+       "testardo": 2
+      },
+      "temi": {
+       "amicizia": 3,
+       "rabbia": 2,
+       "legge": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "ipocrita": 2
+      },
+      "temi": {
+       "vanita": 3,
+       "moda": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "ipocrita": 2,
+       "furbo": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "gioco": 1,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "drammatico": 3,
+       "ipocrita": 2,
+       "avaro": 1
+      },
+      "temi": {
+       "spettacolo": 3,
+       "soldi": 3,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "furbo": 2,
+       "maleducato": 2,
+       "testardo": 2
+      },
+      "temi": {
+       "sport": 3,
+       "gioco": 3,
+       "rabbia": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "egoista": 2,
+       "dispettoso": 2
+      },
+      "temi": {
+       "spettacolo": 3,
+       "amicizia": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "egoista": 2
+      },
+      "temi": {
+       "spettacolo": 3,
+       "vanita": 3,
+       "cultura": 1
+      }
+     },
+     {
+      "tipi": {
+       "avaro": 3,
+       "furbo": 3,
+       "inaffidabile": 2
+      },
+      "temi": {
+       "soldi": 3,
+       "cibo": 2,
+       "fiducia": 2
+      }
+     },
+     {
+      "tipi": {
+       "chiacchierone": 3,
+       "ipocrita": 2,
+       "noioso": 2
+      },
+      "temi": {
+       "politica": 3,
+       "bugie": 1,
+       "spettacolo": 1
+      }
+     },
+     {
+      "tipi": {
+       "politico": 3,
+       "chiacchierone": 3,
+       "inaffidabile": 1
+      },
+      "temi": {
+       "politica": 3,
+       "caos": 2,
+       "lavoro": 1
+      }
+     },
+     {
+      "tipi": {
+       "ipocrita": 3,
+       "vanitoso": 2,
+       "furbo": 2
+      },
+      "temi": {
+       "spettacolo": 3,
+       "soldi": 2,
+       "bugie": 2
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "artista": 3,
+       "saputello": 1
+      },
+      "temi": {
+       "musica": 3,
+       "arte": 2,
+       "spettacolo": 2
+      }
+     },
+     {
+      "tipi": {
+       "ingenuo": 2,
+       "egoista": 2,
+       "ipocrita": 1
+      },
+      "temi": {
+       "carriera": 2,
+       "lavoro": 2,
+       "bugie": 1
+      }
+     },
+     {
+      "tipi": {
+       "politico": 2,
+       "bugiardo": 2,
+       "furbo": 2
+      },
+      "temi": {
+       "politica": 3,
+       "bugie": 3,
+       "lavoro": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "egoista": 3,
+       "arrogante": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "spettacolo": 3,
+       "arte": 1
+      }
+     }
+    ]
+   }
+  },
   {
    "id": "cosbottesp1",
    "nome": "Botte spaziali",
