@@ -34,3 +34,7 @@ Nomi, descrizione e prezzo stanno nel catalogo (dati). I testi fissi della pagin
 - **Consegna protetta delle carte**: le immagini in `public/` sono scaricabili da chiunque. Prima di vendere, le carte oltre l'anteprima vanno servite dal Worker solo con un codice valido (es. da R2).
 - Modifica delle espansioni dalla lobby dopo la creazione (oggi si scelgono solo alla creazione).
 - Pagina riservata per caricare i mazzi; proposta a fine partita; riordino delle icone della Home in un menu; frasi/etichette dei bot per i nuovi personaggi.
+
+## Tipi e temi nuovi (`public/espansioni/vocabolario-extra.json`)
+Lo strumento `/crea-mazzo.html` permette di creare un **tipo** o un **tema** nuovo mentre si etichettano carte e frasi (serve anche la definizione, almeno una frase). I nuovi vengono salvati nel file `public/espansioni/vocabolario-extra.json` (con lo ZIP o con «Pubblica su GitHub») e compaiono da quel momento tra le etichette proposte in tutti i mazzi. Non toccano `content/etichette/catalogo.json`.
+Il gioco li legge come testo semplice: per i bot contano quando lo stesso tipo/tema compare sia su carte sia su frasi; non hanno «luoghi comuni» collegati (quelli sono una tabella chiusa: ruoli e aspetto). Un test controlla nomi, definizioni e doppioni.

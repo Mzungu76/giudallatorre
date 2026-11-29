@@ -1,0 +1,10 @@
+{
+ "nota": "Tipi e temi aggiunti con lo strumento /crea-mazzo.html (oltre a quelli di content/etichette/catalogo.json). Il gioco li legge come testo: contano per i bot quando compaiono sia su carte sia su frasi.",
+ "tipi": [
+  {
+   "id": "supereroe",
+   "def": "Vive da eroe in costume: poteri, missioni, salvare il mondo (e farlo sapere a tutti)."
+  }
+ ],
+ "temi": []
+}

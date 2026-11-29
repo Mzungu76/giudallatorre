@@ -71,4 +71,14 @@ describe("etichette dei bot nel catalogo (facoltative: senza, i bot giocano le c
     const html = readFileSync(resolve(root, "public/crea-mazzo.html"), "utf8"), m = /\/\*VOC\*\/([\s\S]*?)\/\*FINE\*\//.exec(html);   // copia nella pagina (per l'uso da file)
     expect(m && JSON.parse(m[1]!), "copia del vocabolario in crea-mazzo.html").toEqual(voc);
   });
+  it("tipi e temi aggiunti con lo strumento (vocabolario-extra.json): nomi validi, con definizione, mai doppioni dell'elenco ufficiale", () => {
+    const ex = json("public/espansioni/vocabolario-extra.json") as { tipi: { id: string; def: string }[]; temi: { id: string; def: string }[] };
+    for (const kind of ["tipi", "temi"] as const) {
+      const ufficiali = new Set(voc[kind].map((x) => x.id)), visti = new Set<string>();
+      for (const v of ex[kind]) {
+        expect(v.id, `nome ${v.id}`).toMatch(/^[a-z][a-z_]{1,24}$/); expect(v.def.length, `definizione di ${v.id}`).toBeGreaterThan(8);
+        expect(ufficiali.has(v.id), `${v.id} è già nell'elenco ufficiale`).toBe(false); expect(visti.has(v.id), `${v.id} ripetuto`).toBe(false); visti.add(v.id);
+      }
+    }
+  });
 });
