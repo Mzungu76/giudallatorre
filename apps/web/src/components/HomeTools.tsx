@@ -20,7 +20,6 @@ export default function HomeTools({ onHow }: { onHow?: () => void }) {
       {menu && (
         <div className="home-pop" role="menu" data-testid="home-menu">
           <button role="menuitem" onClick={vai(() => navigate("/statistiche"))} data-testid="go-stats">📊 {t("ht.stat")}</button>
-          <button role="menuitem" onClick={vai(() => navigate("/espansioni"))} data-testid="go-espansioni">📦 {t("esp.home.aria")}</button>
           <button role="menuitem" onClick={vai(() => { void share(); })} data-testid="share-app">🔗 {t("ht.condividi")}</button>
           {!isStandalone() && <button role="menuitem" onClick={vai(() => { void install(); })} data-testid="install-app">⬇ {t("ht.installa")}</button>}
           <button role="menuitem" onClick={vai(() => onHow?.())} data-testid="go-how">❓ {t("home.come")}</button>

@@ -13,6 +13,7 @@ import type { TestoKey } from "../lib/testi.ts";
 const CODE_CHARS = /[^ABCDEFGHJKMNPQRSTUVWXYZ23456789]/g;
 
 const AGES = [6, 10, 14, 18] as const, TIMERS = [0, 30, 60, 90, 120] as const;
+const ageLabel = (v: number) => ts(`room.age.${v}` as TestoKey);
 type Age = (typeof AGES)[number]; type Timer = (typeof TIMERS)[number];
 
 /** Il personaggio: carte con il segnalino, da far scorrere col dito come la mano di carte. Quella al centro è la scelta. */
@@ -44,15 +45,15 @@ function CharCarousel({ value, onChange, taken = [] }: { value: number; onChange
 export function CreateScreen() {
   const solo = /[?&]solo=1/.test(location.search), flash = /[?&]flash=1/.test(location.search), [mega, setMega] = useState<"host" | "random">("random");
   const [step, setStep] = useState(0), [nick, setNick] = useState(lastNickname()), [char, setChar] = useState(() => Math.floor(Math.random() * 8));
-  const [bots, setBots] = useState(solo ? 3 : 0), [level, setLevel] = useState<BotLevel>("medium");
-  const [age, setAge] = useState<Age>(14), [timer, setTimer] = useState<Timer>(/[?&]flash=1/.test(location.search) ? 30 : 0);
+  const [bots, setBots] = useState(solo || flash ? 3 : 0), [pannello, setPannello] = useState<"imp" | "esp" | null>(null), [level, setLevel] = useState<BotLevel>("medium");
+  const [age, setAge] = useState<Age>(10), [timer, setTimer] = useState<Timer>(/[?&]flash=1/.test(location.search) ? 30 : 0);
   const cat = useCatalogo(), col = useCollezione(), mieiMazzi = (cat?.mazzi ?? []).filter((m) => col.haMazzo(m.id));
   const [espOff, setEspOff] = useState<string[]>(() => mieiMazzi.map((m) => m.id).filter((id) => !col.usa(id)));   // di default valgono le scelte «Usa in partita» della pagina Espansioni
   const espOn = mieiMazzi.map((m) => m.id).filter((id) => !espOff.includes(id)), toggleEsp = (id: string) => setEspOff((x) => (x.includes(id) ? x.filter((k) => k !== id) : [...x, id]));
   const [soloEsp, setSoloEsp] = useState(false), [espLiv, setEspLiv] = useState<Record<string, EspLivello>>({});
   const livDi = (id: string): EspLivello => espLiv[id] ?? col.livello(id);   // di default l'intensità preferita nella pagina Espansioni
   const [busy, setBusy] = useState(false), [err, setErr] = useState<string | null>(null);
-  const LAST = 1, titles = ["fm.w.chi", "fm.w.ultimi"] as const;
+  const LAST = 2, titles = ["fm.w.nome", "fm.w.pers.t", "fm.w.con"] as const, conBot = bots > 0;
   async function submit(e: FormEvent) {
     e.preventDefault(); if (busy) return;
     if (step < LAST) { if (step === 0 && !nick.trim()) return; setStep(step + 1); return; }
@@ -69,31 +70,41 @@ export function CreateScreen() {
           <button type="button" className="bib big" onClick={back} aria-label={ts("fm.indietro")} data-testid="wiz-back">‹</button>
           <div className="h r"><small>{flash ? t("fm.flash.sopra") : t("fm.crea.sopra")}</small>{t(titles[step]!)}</div>
         </div>
-        <div className="wdots" role="img" aria-label={ts("fm.w.passo", { n: step + 1, tot: LAST + 1 })}>{[0, 1].map((k) => <i key={k} className={k <= step ? "on" : ""} />)}</div>
+        <div className="wdots" role="img" aria-label={ts("fm.w.passo", { n: step + 1, tot: LAST + 1 })}>{[0, 1, 2].map((k) => <i key={k} className={k <= step ? "on" : ""} />)}</div>
         <div className="fbody">
-          {step === 0 && <>
-            <div className="fld">
-              <label className="lb" htmlFor="nick">{t("fm.nick")}</label>
-              <input id="nick" className="in" data-testid="nick" value={nick} maxLength={16} autoComplete="nickname" onChange={(e) => setNick(e.target.value)} placeholder={ts("fm.nick.ph.crea")} />
+          {step === 0 && <div className="fld">
+            <label className="lb" htmlFor="nick">{t("fm.nick")}</label>
+            <input id="nick" className="in" data-testid="nick" value={nick} maxLength={16} autoComplete="nickname" onChange={(e) => setNick(e.target.value)} placeholder={ts("fm.nick.ph.crea")} />
+          </div>}
+          {step === 1 && <div className="fld grow"><CharCarousel value={char} onChange={setChar} /></div>}
+          {step === 2 && <>
+            <div className="wcho" role="radiogroup" aria-label={ts("fm.w.con")}>
+              <button type="button" role="radio" aria-checked={!conBot} className={`wchoice${!conBot ? " on" : ""}`} onClick={() => setBots(0)} data-testid="con-amici"><b>{t("fm.con.amici")}</b><small>{t("fm.con.amici.s")}</small></button>
+              <button type="button" role="radio" aria-checked={conBot} className={`wchoice${conBot ? " on" : ""}`} onClick={() => setBots(bots || 3)} data-testid="con-bot"><b>{t("fm.con.bot")}</b><small>{t("fm.con.bot.s")}</small></button>
             </div>
-            <div className="fld grow"><span className="lb">{t("fm.w.pers")}</span><CharCarousel value={char} onChange={setChar} /></div>
-          </>}
-          {step === 1 && <>
-            <div className="fld sec sA" data-testid="bots-box">
+            {conBot && <div className="fld sec sA" data-testid="bots-box">
               <span className="lb">{t("fm.w.bot")}</span>
               <div className="wstep">
-                <button type="button" className="wpm" onClick={() => setBots(Math.max(0, bots - 1))} aria-label={ts("fm.bot.meno")} data-testid="bots-minus">−</button>
-                <div className="wmid"><b data-testid="bots-count">{bots === 0 ? t("fm.bot.nessuno") : ts("fm.bot.n", { n: bots })}</b>
+                <button type="button" className="wpm" onClick={() => setBots(Math.max(1, bots - 1))} aria-label={ts("fm.bot.meno")} data-testid="bots-minus">−</button>
+                <div className="wmid"><b data-testid="bots-count">{ts("fm.bot.n", { n: bots })}</b>
                   <div className="wfaces">{faces.map((f, k) => <img key={f} src={tokenUrl(CHAR_COLORS[f]!)} alt="" className={k < bots ? "" : "off"} />)}</div></div>
                 <button type="button" className="wpm" onClick={() => setBots(Math.min(5, bots + 1))} aria-label={ts("fm.bot.piu")} data-testid="bots-plus">+</button>
               </div>
-              {bots > 0 && <div className="wchips c g3">{(["easy", "medium", "hard"] as const).map((k) => <button key={k} type="button" className={`wchip${level === k ? " on" : ""}`} onClick={() => setLevel(k)} data-testid={`bot-${k}`}>{t(`fm.lv.${k}` as TestoKey)}</button>)}</div>}
+              <div className="wchips c g3">{(["easy", "medium", "hard"] as const).map((k) => <button key={k} type="button" className={`wchip${level === k ? " on" : ""}`} onClick={() => setLevel(k)} data-testid={`bot-${k}`}>{t(`fm.lv.${k}` as TestoKey)}</button>)}</div>
+            </div>}
+            {flash && <div className="fld sec sD" data-testid="mega-box"><span className="lb">{t("fm.w.mega")}</span>
+              <div className="wchips g2">{(["host", "random"] as const).map((k) => <button key={k} type="button" className={`wchip${mega === k ? " on" : ""}`} onClick={() => setMega(k)} data-testid={`mega-${k}`}>{t(k === "host" ? "fm.mega.io" : "fm.mega.caso")}</button>)}</div></div>}
+            <div className="wtools">
+              <button type="button" className={`wtool${pannello === "imp" ? " on" : ""}`} aria-expanded={pannello === "imp"} onClick={() => setPannello(pannello === "imp" ? null : "imp")} data-testid="altre"><b>{t("fm.w.altre")}</b><small>{ts("fm.w.altre.s", { eta: ageLabel(age) })}</small></button>
+              <button type="button" className={`wtool${pannello === "esp" ? " on" : ""}`} aria-expanded={pannello === "esp"} onClick={() => (mieiMazzi.length ? setPannello(pannello === "esp" ? null : "esp") : navigate("/espansioni"))} data-testid="altre-esp"><b>{t("fm.w.esp")}</b><small>{espOn.length ? ts("fm.w.esp.n", { n: espOn.length }) : ts("fm.w.esp.no")}</small></button>
             </div>
-            <div className="fld sec sB"><span className="lb">{t("fm.w.pubblico")}</span>
-              <div className="wchips g2">{AGES.map((a) => <button key={a} type="button" className={`wchip${age === a ? " on" : ""}`} onClick={() => setAge(a)} data-testid={`age-${a}`}>{t(`room.age.${a}` as TestoKey)}</button>)}</div></div>
-            <div className="fld sec sC"><span className="lb">{t("fm.w.timer")}</span>
-              <div className="wchips g5">{TIMERS.map((x) => <button key={x} type="button" className={`wchip${timer === x ? " on" : ""}`} onClick={() => setTimer(x)} data-testid={`timer-${x}`}>{x === 0 ? t("fm.w.libero") : ts("fm.w.sec", { n: x })}</button>)}</div></div>
-            {mieiMazzi.length > 0 && <div className="fld sec sE" data-testid="esp-box"><span className="lb">{t("fm.w.esp")}</span>
+            {pannello === "imp" && <>
+              <div className="fld sec sB"><span className="lb">{t("fm.w.pubblico")}</span>
+                <div className="wchips g2">{AGES.map((a) => <button key={a} type="button" className={`wchip${age === a ? " on" : ""}`} onClick={() => setAge(a)} data-testid={`age-${a}`}>{t(`room.age.${a}` as TestoKey)}</button>)}</div></div>
+              <div className="fld sec sC"><span className="lb">{t("fm.w.timer")}</span>
+                <div className="wchips g5">{TIMERS.map((x) => <button key={x} type="button" className={`wchip${timer === x ? " on" : ""}`} onClick={() => setTimer(x)} data-testid={`timer-${x}`}>{x === 0 ? t("fm.w.libero") : ts("fm.w.sec", { n: x })}</button>)}</div></div>
+            </>}
+            {pannello === "esp" && mieiMazzi.length > 0 && <div className="fld sec sE" data-testid="esp-box"><span className="lb">{t("fm.w.esp")}</span>
               <div className="wchips g2">{mieiMazzi.map((m) => <button key={m.id} type="button" className={`wchip${espOn.includes(m.id) ? " on" : ""}`} aria-pressed={espOn.includes(m.id)} onClick={() => toggleEsp(m.id)} data-testid={`esp-${m.id}`}>{m.nome}</button>)}</div>
               {!soloEsp && mieiMazzi.filter((m) => espOn.includes(m.id)).map((m) => (
                 <div key={m.id} className="esp-liv" role="radiogroup" aria-label={ts("esp.liv.aria", { nome: m.nome })} data-testid={`esp-liv-${m.id}`}>
@@ -102,8 +113,6 @@ export function CreateScreen() {
                 </div>
               ))}
               {espOn.length > 0 && <button type="button" className={`wchip esp-solo${soloEsp ? " on" : ""}`} aria-pressed={soloEsp} onClick={() => setSoloEsp(!soloEsp)} data-testid="esp-solo">{t("fm.w.esp.solo")}</button>}</div>}
-            {flash && <div className="fld sec sD" data-testid="mega-box"><span className="lb">{t("fm.w.mega")}</span>
-              <div className="wchips g2">{(["host", "random"] as const).map((k) => <button key={k} type="button" className={`wchip${mega === k ? " on" : ""}`} onClick={() => setMega(k)} data-testid={`mega-${k}`}>{t(k === "host" ? "fm.mega.io" : "fm.mega.caso")}</button>)}</div></div>}
           </>}
         </div>
         <div className="fbot">

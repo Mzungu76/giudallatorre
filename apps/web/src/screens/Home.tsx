@@ -3,6 +3,7 @@ import { Stage, Btn, FAST, navigate, useStage } from "../ui.tsx";
 import { IntroSlides } from "../components/Intro.tsx";
 import HomeTools from "../components/HomeTools.tsx";
 import { t } from "../lib/testi.ts";
+import { useCatalogo } from "../lib/espansioni.ts";
 import { dayId, loadTorre, nuovaTorre } from "../lib/torre.ts";
 import GameIcon from "../components/GameIcon.tsx";
 import HomeCarte, { POSTI_HOME } from "../components/HomeCarte.tsx";
@@ -10,7 +11,7 @@ import { Uccelli } from "../components/Uccelli.tsx";
 import { skyLifeHtml, cloudBankHtml } from "../scene/clouds.ts";
 
 export default function Home() {
-  const [how, setHow] = useState(false), [nuova, setNuova] = useState(() => nuovaTorre(loadTorre(), dayId()));
+  const cat = useCatalogo(), novita = !!cat?.mazzi.some((m) => m.stato === "vendita" && m.novita), [how, setHow] = useState(false), [nuova, setNuova] = useState(() => nuovaTorre(loadTorre(), dayId()));
   useEffect(() => {   // la nuova Torre compare a mezzanotte e un minuto, anche con l'app aperta
     const f = () => setNuova(nuovaTorre(loadTorre(), dayId())), i = setInterval(f, 20_000);
     document.addEventListener("visibilitychange", f); window.addEventListener("focus", f);
@@ -29,6 +30,7 @@ export default function Home() {
         <button type="button" className="hd" onClick={() => navigate("/crea?flash=1")} data-testid="go-flash"><i><GameIcon name="fulmine" size={38} /></i><b>{t("home.flash")}</b></button>
         <button type="button" className={`hd y${nuova ? " tn" : ""}`} onClick={() => navigate("/torre")} data-testid="go-torre"><i><GameIcon name="torre" size={38} /></i><b>{t("home.t.giorno")}</b>{nuova && <em data-testid="torre-nuova">{t("home.torre.nuova")}</em>}</button>
         <button type="button" className="hd" onClick={() => navigate("/torri/nuova")} data-testid="go-torri-utente"><i><GameIcon name="costruisci" size={38} /></i><b>{t("home.t.torre")}</b></button>
+        <button type="button" className="hd y" onClick={() => navigate("/espansioni")} data-testid="go-espansioni"><i><GameIcon name="mazzo" size={38} /></i><b>{t("home.t.esp")}</b>{novita && <em data-testid="esp-nuove">{t("home.esp.nuove")}</em>}</button>
       </div>
       <div className="home-btns">
         <Btn onClick={() => navigate("/crea")} testId="go-create">{t("home.crea")}</Btn>
@@ -44,7 +46,7 @@ export default function Home() {
 /** Cielo vivo (nuvole che scorrono, uccellini) e banco di nuvole in basso, dietro e davanti alla torre della Home. */
 function HomeScena({ children }: { children: React.ReactNode }) {
   const { H } = useStage(), cielo = useMemo(() => skyLifeHtml(!FAST), []), banco = useMemo(() => cloudBankHtml(0), []);
-  const posatoi = useMemo(() => [...POSTI_HOME.flatMap((p) => [{ x: p.x + p.w * 0.3, y: p.y - 1 }, { x: p.x + p.w * 0.72, y: p.y - 1 }]), { x: 58, y: 330 }, { x: 98, y: 322 }, { x: 274, y: 322 }, { x: 316, y: 332 }], []);
+  const posatoi = useMemo(() => [...POSTI_HOME.flatMap((p, i) => [{ x: p.x + p.w * 0.3, y: p.y - 1, id: `c${i}` }, { x: p.x + p.w * 0.72, y: p.y - 1, id: `c${i}` }]), { x: 58, y: 330 }, { x: 98, y: 322 }, { x: 274, y: 322 }, { x: 316, y: 332 }], []);
   return (
     <>
       <div className="hs-cielo" style={{ height: H }} dangerouslySetInnerHTML={{ __html: cielo }} />

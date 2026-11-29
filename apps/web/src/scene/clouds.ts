@@ -7,13 +7,13 @@
 const NV = "#13224a";
 type C = [number, number, number];
 
-/** Una nuvola: cerchi sovrapposti, contorno inchiostro (cerchi più grandi sotto), riempimento bianco e ombra azzurra in basso. */
+/** Una nuvola: cerchi sovrapposti, contorno inchiostro (cerchi più grandi sotto), riempimento bianco. */
 function nuvola(id: string, w: number, circles: C[], baseY: number): string {
   const grow = circles.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 4}"/>`).join(""), fill = circles.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("");
   const h = Math.max(...circles.map(([, y, r]) => y + r)) + 6;
   return `<svg width="${w}" height="${w * h / 210}" viewBox="0 0 210 ${h}" style="display:block;overflow:visible"><defs><clipPath id="${id}">${fill}</clipPath></defs>
   <g fill="${NV}">${grow}<rect x="${Math.min(...circles.map(([x, , r]) => x - r)) - 4}" y="${baseY - 4}" width="${Math.max(...circles.map(([x, , r]) => x + r)) - Math.min(...circles.map(([x, , r]) => x - r)) + 8}" height="14" rx="7"/></g>
-  <g fill="#fff">${fill}</g><g clip-path="url(#${id})"><ellipse cx="105" cy="${baseY + 8}" rx="120" ry="26" fill="#cfe8f5"/><ellipse cx="62" cy="${baseY + 14}" rx="60" ry="12" fill="#b7dcee" opacity=".7"/></g></svg>`;
+  <g fill="#fff">${fill}</g></svg>`;
 }
 const FORME: { c: C[]; baseY: number }[] = [
   { c: [[44, 62, 26], [82, 46, 34], [122, 54, 30], [158, 64, 24], [102, 68, 26]], baseY: 80 },

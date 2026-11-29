@@ -35,7 +35,7 @@ export const PHRASE_DECK: PhraseCard[] = buildPhraseDeck(PHRASE_POOL, CONFESSION
 type T2 = { tipi: Record<string, number>; temi: Record<string, number> };
 type EtCat = { tipi?: Record<string, number>; temi?: Record<string, number>; ruoli?: string[]; aspetto?: string[] } | null;
 type MazzoCat = { id: string; carte: number; stato: string; frasiMegafono?: { id: string; testo: string; verbo: string; famiglia: string; eta: string }[]; etichette?: { carte?: EtCat[]; frasi?: (EtCat)[] } };
-const MAZZI = (catalogo.mazzi as MazzoCat[]).filter((m) => m.stato === "vendita");
+const MAZZI = (catalogo.mazzi as unknown as MazzoCat[]).filter((m) => m.stato === "vendita");
 export const EXPANSIONS: Record<string, { cards: string[]; phrases: PoolPhrase[] }> = Object.fromEntries(MAZZI.map((m) => [m.id, {
   cards: Array.from({ length: m.carte }, (_, i) => `${m.id}-c${String(i + 1).padStart(2, "0")}`),
   phrases: (m.frasiMegafono ?? []).map((f) => ({ id: f.id, text: f.testo, verb: f.verbo as "sale" | "salgono", family: f.famiglia as PhraseFamily, age: parseAge(f.eta) })),

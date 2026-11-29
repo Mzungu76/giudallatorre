@@ -13,7 +13,7 @@ await p.addInitScript(() => { try { localStorage.setItem("gdt.intro", "1"); loca
 const vis = (id) => p.locator(`[data-testid="${id}"]`).first().isVisible().catch(() => false);
 const got = new Set();
 const shot = async (name, wait = 600) => { if (got.has(name) || !NEED.includes(name)) return; got.add(name); await sleep(wait); await p.locator(".stage-outer").first().screenshot({ path: `${OUT}/${name}.png` }); console.log("ok", name); };
-await p.goto(BASE + "/"); await p.goto(BASE + "/crea?solo=1"); await p.fill("#nick", "Anna"); await p.click('[data-testid="wiz-next"]'); await p.click('[data-testid="bot-hard"]');
+await p.goto(BASE + "/"); await p.goto(BASE + "/crea?solo=1"); await p.fill("#nick", "Anna"); await p.click('[data-testid="wiz-next"]'); await p.click('[data-testid="wiz-next"]'); await p.click('[data-testid="con-bot"]'); await p.click('[data-testid="bot-hard"]');
 await p.click('[data-testid="create-submit"]'); await p.waitForURL(/\/stanza\//); await p.waitForSelector('[data-testid="lobby"]'); await sleep(500); await p.click('[data-testid="start"]'); await p.waitForSelector('[data-testid="game"]');
 const t0 = Date.now(); const NEED = (process.env.ONLY ?? "frase,mano,segnalino,voto,spoglio,punti").split(",");   // ONLY=frase,segnalino per rifare solo alcune videate
 async function step() {
