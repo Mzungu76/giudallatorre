@@ -322,6 +322,7 @@ function anteprima() {
 $("id").oninput = () => { $("id").dataset.manuale = "1"; $("id").value = slug($("id").value); controllo(); };
 
 // ---------- etichette per i bot ----------
+let inl = null;   // messaggio mostrato accanto al campo «nuovo tipo/tema»: { kind, txt, ok }
 const vuoto = () => ({ tipi: {}, temi: {}, ruoli: [], aspetto: [] });
 function copiaEt(e) { const v = vuoto(); if (e) { Object.assign(v.tipi, e.tipi || {}); Object.assign(v.temi, e.temi || {}); v.ruoli = (e.ruoli || []).slice(); v.aspetto = (e.aspetto || []).slice(); } return v; }
 const haEt = (e) => !!e && (Object.keys(e.tipi).length || Object.keys(e.temi).length || e.ruoli.length || e.aspetto.length);
@@ -344,7 +345,7 @@ function etichette() {
     const scelte = sel.map((k) => `<span class="chip on${voc.some((x) => x.id === k) ? "" : " nuovo"}">${esc(k)} <select data-w="${kind}|${k}">${[1, 2, 3].map((w) => `<option${e[kind][k] === w ? " selected" : ""}>${w}</option>`).join("")}</select><b data-r="${kind}|${k}" title="Togli">×</b></span>`).join("") || '<span class="msg">nessuna</span>';
     const disp = voc.filter((x) => !sel.includes(x.id) && (!q || x.id.includes(q) || (x.def || "").toLowerCase().includes(q))).map((x) => `<span class="chip" data-a="${kind}|${x.id}" title="${esc(x.def || "")}">${x.id}</span>`).join("");
     return `<h4>${titolo} (${sel.length}/${max})</h4><div class="chips">${scelte}</div><div class="chips" style="margin-top:6px">${disp}</div>
-      <div class="et-tools"><input type="text" data-n="${kind}" placeholder="Nuovo ${kind === "tipi" ? "tipo" : "tema"} (es. ${kind === "tipi" ? "cinefilo" : "cinema"})"><button class="sec" data-nn="${kind}">Aggiungi nuovo</button></div>`;
+      <div class="et-tools"><input type="text" data-n="${kind}" placeholder="Nuovo ${kind === "tipi" ? "tipo" : "tema"} (es. ${kind === "tipi" ? "cinefilo" : "cinema"})"><button class="sec" data-nn="${kind}">Aggiungi nuovo</button></div>${inl && inl.kind === kind ? `<div class="msg ${inl.ok ? "ok" : "err"}">${esc(inl.txt)}</div>` : ""}${sel.length >= max ? `<div class="msg">Hai già ${max} ${kind === "tipi" ? "tipi" : "temi"}: togline uno con la × per aggiungerne un altro.</div>` : ""}`;
   };
   const lista2 = (kind, titolo, voc) => `<h4>${titolo}</h4><div class="chips">${voc.map((x) => `<span class="chip${e[kind].includes(x.id) ? " on" : ""}" data-l="${kind}|${x.id}" title="${esc(x.def || "")}">${x.id}</span>`).join("")}</div>`;
   const nome = vistaEt === "carta" ? `Carta ${bersaglio + 1}${t.nome ? " · " + esc(t.nome) : ""}` : `Frase ${bersaglio + 1}: «${esc(t.testo)}»`;
@@ -353,21 +354,30 @@ function etichette() {
     ${vistaEt === "carta" ? lista2("ruoli", "Ruolo (attiva i luoghi comuni del mestiere)", vocab.ruoli) + lista2("aspetto", "Aspetto · abbigliamento e accessori (attiva i luoghi comuni)", vocab.aspetti) : ""}
     <div class="et-tools"><button class="sec" data-azione="svuota">Svuota queste etichette</button>${vistaEt === "carta" ? '<button class="sec" data-azione="copia">Copia su tutte le carte senza etichette</button>' : ""}</div>`;
 }
-document.querySelector(".et-sel").onclick = (e) => { if (e.target.dataset.v) { vistaEt = e.target.dataset.v; bersaglio = 0; etichette(); } };
-$("etPick").onclick = (e) => { const d = e.target.closest("[data-i]"); if (d) { bersaglio = +d.dataset.i; etichette(); } };
-function aggiungiTag(kind, k) {
-  const e = lista()[bersaglio].et, max = kind === "tipi" ? 3 : 6; if (Object.keys(e[kind]).length >= max) { $("etMsg").className = "msg err"; $("etMsg").textContent = `Al massimo ${max} ${kind}: togline uno prima.`; return; }
-  e[kind][k] = e[kind][k] || 2; etichette();
+document.querySelector(".et-sel").onclick = (e) => { if (e.target.dataset.v) { inl = null; vistaEt = e.target.dataset.v; bersaglio = 0; etichette(); } };
+$("etPick").onclick = (e) => { const d = e.target.closest("[data-i]"); if (d) { inl = null; bersaglio = +d.dataset.i; etichette(); } };
+function aggiungiTag(kind, k, nuovo) {
+  const e = lista()[bersaglio].et, max = kind === "tipi" ? 3 : 6, nome = kind === "tipi" ? "tipo" : "tema";
+  if (e[kind][k]) { inl = nuovo ? { kind, txt: `«${k}» c'è già su questa ${vistaEt === "carta" ? "carta" : "frase"}.`, ok: false } : null; etichette(); return; }
+  if (Object.keys(e[kind]).length >= max) { inl = { kind, txt: `Al massimo ${max} ${kind}: togli prima un ${nome} con la ×.`, ok: false }; etichette(); return; }
+  e[kind][k] = 2; const esiste = (kind === "tipi" ? vocab.tipi : vocab.temi).some((x) => x.id === k);
+  inl = nuovo ? { kind, txt: esiste ? `«${k}» esisteva già nell'elenco: l'ho aggiunto.` : `Aggiunto il nuovo ${nome} «${k}». Funziona per i bot solo se lo usi sia su carte sia su frasi.`, ok: true } : null; etichette();
+}
+function aggiungiNuovo(kind) {
+  const inp = $("etEd").querySelector(`input[data-n="${kind}"]`), k = nomeTag(inp.value);
+  if (!/^[a-z][a-z_]{1,24}$/.test(k)) { inl = { kind, txt: "Il nome nuovo deve avere 2–25 lettere minuscole, senza numeri, spazi o simboli (es. cinefilo).", ok: false }; etichette(); return; }
+  aggiungiTag(kind, k, true);
 }
 $("etEd").onclick = (e) => {
   const t = lista()[bersaglio]; if (!t) return; const d = e.target.dataset;
-  if (d.a) { const [kind, k] = d.a.split("|"); aggiungiTag(kind, k); }
+  if (d.a) { const [kind, k] = d.a.split("|"); aggiungiTag(kind, k, false); }
   else if (d.r) { const [kind, k] = d.r.split("|"); delete t.et[kind][k]; etichette(); }
   else if (d.l) { const [kind, k] = d.l.split("|"), a = t.et[kind], i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else a.push(k); etichette(); }
-  else if (d.nn) { const inp = $("etEd").querySelector(`input[data-n="${d.nn}"]`), k = nomeTag(inp.value); if (!/^[a-z][a-z_]{1,24}$/.test(k)) { $("etMsg").className = "msg err"; $("etMsg").textContent = "Il nome nuovo deve avere 2–25 lettere minuscole (senza numeri)."; return; } aggiungiTag(d.nn, k); }
+  else if (d.nn) aggiungiNuovo(d.nn);
   else if (d.azione === "svuota") { t.et = vuoto(); etichette(); }
   else if (d.azione === "copia") { carte.forEach((c) => { if (!haEt(c.et)) c.et = copiaEt(t.et); }); etichette(); }
 };
+$("etEd").onkeydown = (e) => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.n) { e.preventDefault(); aggiungiNuovo(e.target.dataset.n); } };
 $("etEd").onchange = (e) => { const w = e.target.dataset.w; if (w) { const [kind, k] = w.split("|"); lista()[bersaglio].et[kind][k] = +e.target.value; } };
 $("etEd").oninput = (e) => { if (e.target.id === "etCerca") { const pos = e.target.selectionStart; etichette(); const c = $("etCerca"); c.focus(); c.setSelectionRange(pos, pos); } };
 
