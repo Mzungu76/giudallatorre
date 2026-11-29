@@ -1,5 +1,5 @@
 {
- "versione": 11,
+ "versione": 12,
  "aggiornato": "2026-11-29",
  "mazzi": [
   {
@@ -1843,7 +1843,7 @@
       "tipi": {
        "vanitoso": 3,
        "nerd": 2,
-       "pigro": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -1866,7 +1866,7 @@
       "tipi": {
        "vanitoso": 3,
        "nerd": 2,
-       "eccentrico": 2
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -1888,7 +1888,7 @@
       "tipi": {
        "vanitoso": 3,
        "coraggioso": 2,
-       "eccentrico": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -1909,7 +1909,7 @@
       "tipi": {
        "vanitoso": 3,
        "coraggioso": 2,
-       "festaiolo": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -1927,7 +1927,7 @@
       "tipi": {
        "rabbioso": 3,
        "impulsivo": 2,
-       "goffo": 1
+       "supereroe": 3
       },
       "temi": {
        "rabbia": 3,
@@ -1942,7 +1942,7 @@
       "tipi": {
        "vanitoso": 3,
        "coraggioso": 2,
-       "arrogante": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -1963,7 +1963,7 @@
       "tipi": {
        "vanitoso": 3,
        "coraggioso": 2,
-       "sportivo": 2
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -1984,7 +1984,7 @@
       "tipi": {
        "vanitoso": 3,
        "coraggioso": 2,
-       "eccentrico": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2003,7 +2003,7 @@
       "tipi": {
        "vanitoso": 3,
        "eccentrico": 2,
-       "guru": 2
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2025,7 +2025,7 @@
       "tipi": {
        "goffo": 3,
        "nerd": 2,
-       "eccentrico": 1
+       "supereroe": 3
       },
       "temi": {
        "caos": 3,
@@ -2045,7 +2045,7 @@
       "tipi": {
        "vanitoso": 3,
        "arrogante": 2,
-       "eccentrico": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2065,7 +2065,7 @@
       "tipi": {
        "vanitoso": 3,
        "coraggioso": 2,
-       "eccentrico": 2
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2086,7 +2086,7 @@
       "tipi": {
        "vanitoso": 2,
        "eccentrico": 3,
-       "festaiolo": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 2,
@@ -2104,7 +2104,7 @@
       "tipi": {
        "vanitoso": 3,
        "coraggioso": 2,
-       "eccentrico": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2119,7 +2119,7 @@
       "tipi": {
        "goffo": 3,
        "vanitoso": 2,
-       "coraggioso": 1
+       "supereroe": 3
       },
       "temi": {
        "imbarazzo": 3,
@@ -2136,7 +2136,7 @@
       "tipi": {
        "coraggioso": 3,
        "rabbioso": 2,
-       "vanitoso": 1
+       "supereroe": 3
       },
       "temi": {
        "coraggio": 3,
@@ -2157,7 +2157,7 @@
       "tipi": {
        "rabbioso": 3,
        "eccentrico": 2,
-       "coraggioso": 1
+       "supereroe": 3
       },
       "temi": {
        "rabbia": 3,
@@ -2175,7 +2175,7 @@
       "tipi": {
        "romantico": 3,
        "eccentrico": 2,
-       "vanitoso": 1
+       "supereroe": 3
       },
       "temi": {
        "amore": 3,
@@ -2196,7 +2196,7 @@
       "tipi": {
        "nerd": 3,
        "vanitoso": 2,
-       "eccentrico": 1
+       "supereroe": 3
       },
       "temi": {
        "spettacolo": 2,
@@ -2217,7 +2217,7 @@
       "tipi": {
        "vanitoso": 3,
        "eccentrico": 2,
-       "festaiolo": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2235,7 +2235,7 @@
       "tipi": {
        "eccentrico": 3,
        "nerd": 2,
-       "vanitoso": 1
+       "supereroe": 3
       },
       "temi": {
        "spettacolo": 2,
@@ -2257,7 +2257,7 @@
       "tipi": {
        "vanitoso": 3,
        "arrogante": 2,
-       "eccentrico": 2
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2275,7 +2275,7 @@
       "tipi": {
        "rabbioso": 3,
        "testardo": 1,
-       "eccentrico": 1
+       "supereroe": 3
       },
       "temi": {
        "animali": 3,
@@ -2298,7 +2298,7 @@
       "tipi": {
        "vanitoso": 3,
        "influencer": 2,
-       "nerd": 2
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2317,7 +2317,7 @@
       "tipi": {
        "mangione": 3,
        "nerd": 2,
-       "vanitoso": 1
+       "supereroe": 3
       },
       "temi": {
        "cibo": 3,
@@ -2338,7 +2338,7 @@
       "tipi": {
        "vanitoso": 2,
        "eccentrico": 2,
-       "nerd": 2
+       "supereroe": 3
       },
       "temi": {
        "musica": 3,
@@ -2362,7 +2362,7 @@
       "tipi": {
        "eccentrico": 3,
        "coraggioso": 2,
-       "impulsivo": 2
+       "supereroe": 3
       },
       "temi": {
        "caos": 3,
@@ -2381,8 +2381,8 @@
      {
       "tipi": {
        "vanitoso": 3,
-       "sportivo": 1,
-       "eccentrico": 2
+       "eccentrico": 2,
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2400,7 +2400,7 @@
       "tipi": {
        "vanitoso": 3,
        "ribelle": 2,
-       "eccentrico": 2
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2423,7 +2423,7 @@
       "tipi": {
        "coraggioso": 3,
        "vanitoso": 2,
-       "eccentrico": 1
+       "supereroe": 3
       },
       "temi": {
        "coraggio": 3,
@@ -2441,7 +2441,7 @@
       "tipi": {
        "vanitoso": 3,
        "coraggioso": 2,
-       "arrogante": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2463,7 +2463,7 @@
       "tipi": {
        "mangione": 3,
        "pigro": 1,
-       "eccentrico": 1
+       "supereroe": 3
       },
       "temi": {
        "cibo": 3,
@@ -2479,8 +2479,8 @@
      {
       "tipi": {
        "vanitoso": 3,
-       "festaiolo": 1,
-       "eccentrico": 2
+       "eccentrico": 2,
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2495,7 +2495,7 @@
       "tipi": {
        "vanitoso": 3,
        "eccentrico": 2,
-       "coraggioso": 1
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2509,7 +2509,7 @@
       "tipi": {
        "vanitoso": 3,
        "eccentrico": 2,
-       "arrogante": 2
+       "supereroe": 3
       },
       "temi": {
        "vanita": 3,
@@ -2528,7 +2528,7 @@
       "tipi": {
        "vanitoso": 2,
        "sportivo": 2,
-       "coraggioso": 1
+       "supereroe": 3
       },
       "temi": {
        "corpo": 3,
@@ -2553,7 +2553,7 @@
       "tipi": {
        "goffo": 3,
        "vanitoso": 2,
-       "pigro": 1
+       "supereroe": 3
       },
       "temi": {
        "moda": 2,
@@ -2563,7 +2563,8 @@
      {
       "tipi": {
        "pigro": 3,
-       "furbo": 2
+       "furbo": 2,
+       "supereroe": 3
       },
       "temi": {
        "lavoro": 3,
@@ -2573,7 +2574,8 @@
      {
       "tipi": {
        "distratto": 3,
-       "goffo": 2
+       "goffo": 2,
+       "supereroe": 3
       },
       "temi": {
        "casa": 3,
@@ -2585,7 +2587,7 @@
       "tipi": {
        "arrogante": 2,
        "ingenuo": 2,
-       "vanitoso": 2
+       "supereroe": 3
       },
       "temi": {
        "fiducia": 1,
@@ -2595,7 +2597,8 @@
      {
       "tipi": {
        "vanitoso": 3,
-       "pigro": 1
+       "pigro": 1,
+       "supereroe": 1
       },
       "temi": {
        "corpo": 3,
@@ -2605,7 +2608,8 @@
      {
       "tipi": {
        "drammatico": 3,
-       "ansioso": 2
+       "ansioso": 2,
+       "supereroe": 2
       },
       "temi": {
        "imbarazzo": 3,
@@ -2615,7 +2619,8 @@
      {
       "tipi": {
        "avaro": 3,
-       "furbo": 3
+       "furbo": 3,
+       "supereroe": 3
       },
       "temi": {
        "soldi": 3,
