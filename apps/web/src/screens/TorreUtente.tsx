@@ -1,32 +1,52 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Stage, Btn, Toast, FAST, navigate, useNow, useStage } from "../ui.tsx";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Stage, Btn, Toast, FAST, navigate, useNow, useStage, PLAYER_COLORS } from "../ui.tsx";
 import { useAudio } from "../lib/audio.ts";
 import { sfx } from "../lib/sfx.ts";
 import { Terrace } from "../components/Terrace.tsx";
+import SceneHost from "../components/SceneHost.tsx";
+import { ResultMarks } from "../components/ResultsView.tsx";
+import { sunk, visibleRect } from "../lib/results.ts";
+import type { SceneApi } from "../scene/fallScene.ts";
 import { BSheet, PhrasePill, Row } from "../components/BUi.tsx";
 import { luiTok, terracePos } from "../scene/draw.ts";
 import { useCards } from "../lib/cards.ts";
 import { isIOS, isStandalone } from "../lib/install.ts";
-import { adminDi, annullaTorre, attivaPush, chiavePush, pushAttivo, pushSupportato, chiudiTorre, confermaEta, erroreTorre, etaConfermata, linkTorre, nickTorre, resta, segnalaTorre, vediTorre, votaTorre } from "../lib/torriUtente.ts";
+import { adminDi, annullaTorre, esitoMio, attivaPush, chiavePush, pushAttivo, pushSupportato, chiudiTorre, confermaEta, erroreTorre, etaConfermata, linkTorre, nickTorre, resta, segnalaTorre, vediTorre, votaTorre } from "../lib/torriUtente.ts";
 import type { VistaTorre } from "../lib/torriUtente.ts";
 import { disegnaTorre } from "../lib/torriOg.ts";
 import { t, ts } from "../lib/testi.ts";
 import type { TestoKey } from "../lib/testi.ts";
 
 const specDi = (e: string) => ({ slot: "s", k: 1, pts: e === "cade" ? 4 : e === "noncade" ? 2 : 0, effect: e });
-/** Percentuali di voto sulle carte (a torre chiusa), nella stessa posizione delle carte della terrazza. */
+/** Percentuali di voto sulle carte (a torre chiusa), mai sopra le facce: sul fondo della parte visibile di ogni carta; sulle carte che cadono, a cavallo del bordo esterno (sotto c'è la freccia, sopra la faccia). */
 function Percentuali({ n, pct, cadono }: { n: number; pct: number[]; cadono: number[] }) {
-  const { ts: sc, ty } = useStage(), pos = useMemo(() => terracePos(n, n > 4), [n]);
-  return <>{Object.entries(pos).map(([i, c]) => { const x = (c.x + c.w - 30 - 186) * sc + 186, y = (c.f - c.h + 26 - 300) * sc + 300 + ty, num = Number(i) + 1;
-    return <div key={i} className={`tu-pct${cadono.includes(num) ? " fall" : ""}`} style={{ left: x - 26, top: y - 14 }} data-testid={`tu-pct-${num}`}>{pct[Number(i)] ?? 0}%</div>; })}</>;
+  const { ts: sc, ty } = useStage(), pos = useMemo(() => sunk(terracePos(n, n > 4), cadono), [n, cadono]);
+  return <>{Object.keys(pos).map((i) => { const k = Number(i), num = k + 1, rect = visibleRect(pos, k), cade = cadono.includes(num), sinistra = rect.x + rect.w / 2 < 186;
+    const cx = cade ? (sinistra ? rect.x + 2 : rect.x + rect.w - 2) : rect.x + rect.w / 2, cy = cade ? rect.y + rect.h * 0.62 : rect.y + rect.h - 5;
+    const x = (cx - 186) * sc + 186, y = (cy - 300) * sc + 300 + ty - (cade ? 11 : 22);
+    return <div key={i} className={`tu-pct${cade ? " fall" : ""}`} style={{ left: x, top: y }} data-testid={`tu-pct-${num}`}>{pct[k] ?? 0}%</div>; })}</>;
 }
 const tempo = (ms: number) => { const r = resta(ms); return r.g ? ts("tu.t.gh", { g: r.g, h: r.h }) : r.h ? ts("tu.t.hm", { h: r.h, m: r.m }) : ts("tu.t.m", { m: Math.max(1, r.m) }); };
+/** «Hai vinto / Hai perso» e dove si è votato: torre semplice (vince chi vota una carta caduta) e Con Lui! (punti e posto in classifica). */
+function Verdetto({ es }: { es: NonNullable<ReturnType<typeof esitoMio>> }) {
+  const classe = es.vinto === null ? "neutro" : es.vinto ? "vinto" : "perso", titolo = es.vinto === null ? t("tu.v.tuo") : es.vinto ? t("tu.v.vinto") : t("tu.v.perso");
+  const dove = t(es.annullato ? "tu.v.annullato" : es.caduta ? "tu.v.cade" : "tu.v.nocade", { c: es.pos });
+  return (
+    <div className={`tu-verd ${classe}`} data-testid="tu-verdetto" data-esito={classe}>
+      <b>{titolo}</b>
+      <span>{dove}</span>
+      {es.punti !== null && <span data-testid="tu-verd-punti">{t("tu.v.punti", { p: es.punti, n: es.posto ?? 0, m: es.di ?? 0 })}{es.ptCarta ? ` · ${ts("tu.v.p.carta", { p: es.ptCarta })}` : ""}{es.ptSeg ? ` · ${ts("tu.v.p.seg", { p: es.ptSeg })}` : ""}</span>}
+      {es.pariPrima && <small>{t("tu.v.pari")}</small>}
+    </div>
+  );
+}
 const frasePill = (v: VistaTorre) => ({ mode: "card", text: `Oggi ${v.verbo ?? "sale"} sulla torre ${v.frase ?? ""}` }) as never;
 
 /** La pagina di una torre condivisa (`/t/<id>`): conferma dell'età, voto, nickname, risultati; per l'autore anche condivisione e gestione. */
 export default function TorreUtente({ id }: { id: string }) {
   const ready = useCards(), now = useNow(1000), admin = useMemo(() => adminDi(id), [id]);
   const [v, setV] = useState<VistaTorre | null>(null), [errore, setErrore] = useState<string | null>(null), [nf, setNf] = useState(false), [sel, setSel] = useState(0), [busy, setBusy] = useState(false);
+  const [caduta, setCaduta] = useState(() => { try { return FAST || localStorage.getItem(`gdt.tuCad.${id}`) === "1"; } catch { return FAST; } }), [rivedi, setRivedi] = useState(false), apiRef = useRef<SceneApi | null>(null);
   const [chiave, setChiave] = useState<string | null>(null), [push, setPush] = useState<"idle" | "busy" | "ok" | "negato" | "errore">(() => (pushAttivo(id) ? "ok" : "idle")), { sound } = useAudio(), [festa, setFesta] = useState(false), [avviso, setAvviso] = useState(false), [nickSt, setNickSt] = useState<null | { ok: boolean; testo: string }>(null), [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
   const carica = useCallback(() => vediTorre(id, admin).then((x) => { setV(x); setNf(false); }).catch((e: { code?: string }) => { if (e?.code === "NON_TROVATA") setNf(true); else setErrore(erroreTorre(e)); }), [id, admin]);
   useEffect(() => { void carica(); }, [carica]);
@@ -70,12 +90,20 @@ export default function TorreUtente({ id }: { id: string }) {
   );
 
   const chiusa = v.stato === "chiusa" && !!v.risultati, n = v.carte.length, r = v.risultati, mioVoto = v.mioVoto ?? null, restoMs = v.chiude - now;
+  const inScena = chiusa && !!r && r.cadono.length > 0 && (!caduta || rivedi), es = chiusa ? esitoMio(v) : null;
+  const fineScena = () => { setCaduta(true); setRivedi(false); try { localStorage.setItem(`gdt.tuCad.${id}`, "1"); } catch { /* niente */ } };
+  let seed = 7; for (const c of id) seed = (seed * 31 + c.charCodeAt(0)) | 0; seed = Math.abs(seed);
   const marks = chiusa && r?.effetto && r.posSegnalino ? [{ pos: r.posSegnalino, spec: specDi(r.effetto) as never }] : !chiusa && v.posSegnalino ? [{ pos: v.posSegnalino, spec: null }] : null;
   const vota = !chiusa && !v.autore && mioVoto === null, titolo = chiusa ? t("tu.ris.t") : v.autore ? t("tu.aut.t") : vota ? t("tu.vota.t") : t("tu.dopo.t");
   const chiusuraAnticipo = async () => { if (!admin) return; setBusy(true); try { await chiudiTorre(id, admin, motivo, conf); setChiudi(null); setConf(""); await carica(); } catch (e) { fallita(e); } setBusy(false); };
+  if (inScena && r && ready) return (
+    <Stage bg="sky" testId="tu-scena"><SceneHost cardIds={v.carte} cue={{ fallPositions: r.cadono, seed }} sound={sound} onDone={fineScena} apiRef={apiRef} />
+      <button className="skip" onClick={() => apiRef.current?.skip()} data-testid="tu-salta">{ts("g.salta")}</button></Stage>
+  );
   return (
     <Stage bg="sky" testId="tu">
-      {ready && <Terrace cardIds={v.carte} spread={n > 4} selected={chiusa ? null : vota ? sel || null : mioVoto} marks={marks} sink={chiusa && r ? r.cadono : undefined} onPick={vota ? (p) => setSel(p) : undefined} />}
+      {ready && <Terrace cardIds={v.carte} spread={n > 4} selected={chiusa ? null : vota ? sel || null : mioVoto} marks={marks} votes={es ? [{ p: es.pos, c: PLAYER_COLORS[0]!, mega: !!v.autore }] : undefined} sink={chiusa && r ? r.cadono : undefined} onPick={vota ? (p) => setSel(p) : undefined} />}
+      {chiusa && r && r.cadono.length > 0 && <ResultMarks still spread={n > 4} sink={r.cadono} n={n} fallen={r.cadono} />}
       {chiusa && r && <Percentuali n={n} pct={r.percento} cadono={r.cadono} />}
       <div className="bl">
         <div className="tu-top" style={{ pointerEvents: "auto" }}><span className="chip" data-testid="tu-stato">{chiusa ? t("tu.chiusa") : t("tu.chiude", { t: tempo(restoMs) })}</span><span className="tu-dx">{v.eta >= 10 && <span className="tu-age sm">{v.eta}+</span>}<button type="button" className="tu-ib" onClick={() => setInfo(true)} aria-label={ts("tu.info.aria")} data-testid="tu-info">i</button></span></div>
@@ -91,6 +119,7 @@ export default function TorreUtente({ id }: { id: string }) {
             <Row><Btn kind="pap" onClick={ics} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-ics">{t("tu.ricorda")}</Btn><Btn kind="pap" onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
           </>}
           {chiusa && r && <>
+            {es && <Verdetto es={es} />}
             <div className="tu-ris" data-testid="tu-ris"><b>{r.cadono.length ? t("tu.ris.cade", { c: r.cadono.join(", "), p: Math.max(...r.percento) }) : t("tu.ris.nessuna")}</b>
               {r.semplice ? <span>{t("tu.ris.indovinato", { p: r.indovinato })}{r.totale !== null ? ` · ${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>
                 : <span>{t("tu.ris.seg", { s: ts(`lui.e.${r.effetto ?? "nulli"}` as TestoKey), p: r.posSegnalino ?? 0, ok: ts(r.segnalinoCaduta === (r.effetto === "cade") ? "tu.ris.si" : "tu.ris.no") })}{r.totale !== null ? ` · ${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>}</div>
@@ -98,6 +127,7 @@ export default function TorreUtente({ id }: { id: string }) {
               ? <ul className="tu-bars" data-testid="tu-bars">{r.percento.map((p, i) => <li key={i} className={r.cadono.includes(i + 1) ? "fall" : ""}><i>{i + 1}</i><u><s style={{ width: `${p}%` }} /></u><b>{p}%</b></li>)}</ul>
               : <ol className="tu-class" data-testid="tu-class">{r.classifica.slice(0, 8).map((x) => <li key={x.ordine} className={x.tu ? "tu" : ""}><i>{x.ordine}</i><span>{x.nick}{x.tu ? ` ${ts("tu.tu")}` : ""}</span><b>{x.punti}</b></li>)}{!r.classifica.length && <li className="vuota">{t("tu.ris.nessuno")}</li>}</ol>}
             <Row><Btn kind="pap" onClick={() => void condividi(typeof navigator.share === "function" ? "sys" : "copia")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.condividi")}</Btn><Btn onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
+            {r.cadono.length > 0 && !FAST && <button type="button" className="linkbtn" onClick={() => setRivedi(true)} data-testid="tu-rivedi">{t("tu.rivedi")}</button>}
           </>}
           {v.autore && !chiusa && !chiudi && <>
             <Row><Btn onClick={() => void condividi("wa")} style={{ fontSize: 15, padding: "8px 4px" }} testId="tu-wa">{t("tu.wa")}</Btn><Btn kind="pap" onClick={() => void condividi("tg")} style={{ fontSize: 15, padding: "8px 4px" }}>{t("tu.tg")}</Btn></Row>

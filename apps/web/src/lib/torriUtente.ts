@@ -60,3 +60,20 @@ export const linkTorre = (id: string) => `${location.origin}/t/${id}`;
 
 /** «2 g 21 h», «5 h 12 min», «8 min»: tempo mancante. */
 export function resta(ms: number): { g: number; h: number; m: number } { const m = Math.max(0, Math.floor(ms / 60_000)); return { g: Math.floor(m / 1440), h: Math.floor((m % 1440) / 60), m: m % 60 }; }
+
+/** Come è andata a chi guarda i risultati: dove ha votato, se la carta è caduta e se ha vinto. */
+export interface Esito {
+  /** La carta votata (da 1). */ pos: number; /** La carta votata è caduta (un voto annullato da VOTI NULLI! non conta). */ caduta: boolean; annullato: boolean;
+  /** Torre semplice: vince chi ha votato una carta caduta. Con Lui!: vince il primo in classifica con almeno 1 punto (a pari punti, chi ha votato prima). Null per l'autore con Lui! (non è in classifica). */ vinto: boolean | null;
+  /** Solo con Lui!, per chi ha votato: punti, posto in classifica, quanti hanno votato e da dove vengono i punti. */ punti: number | null; posto: number | null; di: number | null; ptCarta: number; ptSeg: number; pariPrima: boolean;
+}
+export function esitoMio(v: VistaTorre): Esito | null {
+  const r = v.risultati; if (!r) return null;
+  const pos = v.autore ? r.votoAutore : v.mioVoto ?? 0; if (!pos) return null;
+  const annullato = r.effetto === "nulli" && r.posSegnalino === pos, caduta = !annullato && r.cadono.includes(pos);
+  if (r.semplice) return { pos, caduta, annullato, vinto: caduta, punti: null, posto: null, di: null, ptCarta: 0, ptSeg: 0, pariPrima: false };
+  const riga = r.classifica.find((x) => x.tu);
+  if (!riga) return { pos, caduta, annullato, vinto: null, punti: null, posto: null, di: null, ptCarta: 0, ptSeg: 0, pariPrima: false };
+  const ptCarta = caduta ? 2 : 0, ptSeg = r.posSegnalino === pos ? (r.effetto === "cade" && r.segnalinoCaduta ? 4 : r.effetto === "noncade" && !r.segnalinoCaduta ? 2 : 0) : 0;
+  return { pos, caduta, annullato, vinto: riga.ordine === 1 && riga.punti > 0, punti: riga.punti, posto: riga.ordine, di: r.classifica.length, ptCarta, ptSeg, pariPrima: riga.ordine > 1 && riga.punti === (r.classifica[0]?.punti ?? -1) };
+}

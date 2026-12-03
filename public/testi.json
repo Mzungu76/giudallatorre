@@ -1,6 +1,6 @@
 {
- "versione": 119,
- "aggiornato": "2026-11-22",
+ "versione": 120,
+ "aggiornato": "2026-12-03",
  "testi": {
   "intro.aria": {
    "t": "Come si gioca",
@@ -5311,6 +5311,50 @@
    "t": "Nuove!",
    "s": "Home",
    "n": "Bollino rosso sull'icona Espansioni quando c'è un mazzo nuovo"
+  },
+  "tu.rivedi": {
+   "t": "Rivedi la caduta",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.tuo": {
+   "t": "Il tuo voto",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.vinto": {
+   "t": "Hai vinto!",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.perso": {
+   "t": "Hai perso",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.cade": {
+   "t": "Hai votato la carta {c}: è caduta",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.nocade": {
+   "t": "Hai votato la carta {c}: non è caduta",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.annullato": {
+   "t": "Hai votato la carta {c}: il tuo voto è stato annullato da VOTI NULLI!",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.punti": {
+   "t": "{p} punti · {n}° su {m}",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.p.carta": {
+   "t": "carta caduta +{p}",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.p.seg": {
+   "t": "segnalino +{p}",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.pari": {
+   "t": "A pari punti vince chi ha votato prima.",
+   "s": "Torri degli utenti"
   }
  }
 }
