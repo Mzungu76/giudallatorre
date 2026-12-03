@@ -46,3 +46,10 @@ Regole nostre, nessun servizio esterno: `content/moderazione.json` (elenchi per 
 ## Torre semplice e soglia dei numeri
 - **Torre «Semplice»** (predefinita) o **«Con Lui!»**, scelta nel passo «Segnalino e voto». La semplice non ha segnalino: cade la carta più votata (o tutte a pari merito); il **voto dell'autore c'è sempre** e conta come un voto. Niente classifica né nickname: si vedono la percentuale su ogni carta (anche come barre) e «Il N% ha votato la carta caduta». Con Lui! resta tutto come prima (punti, classifica, nickname). `segnalino: null` nel server.
 - **Soglia dei numeri** (`LIMITI.sogliaNumeri` = 10): sotto 10 voti non si mostra quanti hanno votato (né all'autore né nei risultati): restano le percentuali. All'autore: «Ancora nessun voto» / «Alcune persone hanno già votato» / «N voti». Il server non invia mai i conteggi assoluti.
+
+## Pagina dei risultati (caduta ed esito)
+- **Caduta animata**: la prima volta che un dispositivo apre una torre chiusa parte la stessa scena della caduta del gioco (`SceneHost`) con le carte che cadono (più carte a pari merito), con «Salta»; dopo, o con «Rivedi la caduta», si vede la terrazza con le carte cadute abbassate e la freccia rossa (`ResultMarks`). Si ricorda in `gdt.tuCad.<id>`; senza animazioni (`FAST`) si salta.
+- **Percentuali** non più sulle facce: in fondo alla parte visibile di ogni carta; sulle carte cadute, a cavallo del bordo esterno.
+- **Dove ho votato**: il proprio gettone sulla carta votata (con il simbolo del Megafono per l'autore) e il riquadro «Hai vinto! / Hai perso» (`esitoMio` in `lib/torriUtente.ts`, provato in `tests/torriEsito.test.ts`).
+  - **Semplice**: vince chi ha votato una carta caduta.
+  - **Con Lui!**: vince il primo in classifica **con almeno 1 punto** (a pari punti chi ha votato prima, e lo dice); il riquadro mostra punti, posto e da dove vengono (carta caduta +2, segnalino +4/+2); un voto sulla carta con VOTI NULLI! risulta annullato. L'autore non è in classifica: vede solo dove ha votato.
