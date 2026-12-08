@@ -1,5 +1,5 @@
 {
- "versione": 126,
+ "versione": 127,
  "aggiornato": "2026-12-08",
  "testi": {
   "intro.aria": {
@@ -5442,6 +5442,22 @@
   },
   "tu.v.punto": {
    "t": "{p} punto · {n}° su {m}",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.vince": {
+   "t": "Vince {n}!",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.nessuno": {
+   "t": "Nessun vincitore",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.vince.p": {
+   "t": "Con {p} punti",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.vince.p1": {
+   "t": "Con 1 punto",
    "s": "Torri degli utenti"
   }
  }

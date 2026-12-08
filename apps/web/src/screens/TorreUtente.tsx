@@ -58,15 +58,17 @@ function Scontrino({ es, r }: { es: NonNullable<ReturnType<typeof esitoMio>>; r:
 }
 /** «Hai vinto / Hai perso» e dove si è votato: torre semplice (vince chi vota una carta caduta) e Con Lui! (punti e posto in classifica). */
 function Verdetto({ es, r, senzaScontrino }: { es: NonNullable<ReturnType<typeof esitoMio>>; r: NonNullable<VistaTorre["risultati"]>; senzaScontrino?: boolean }) {
-  const classe = es.vinto === null ? "neutro" : es.vinto ? "vinto" : "perso", titolo = es.vinto === null ? t("tu.v.tuo") : es.vinto ? t("tu.v.vinto") : t("tu.v.perso");
+  const c0 = r.classifica[0], c1 = r.classifica[1], vincitore = c0 && c0.punti > 0 ? c0 : null, parita = !!vincitore && !!c1 && c1.punti === c0!.punti;
+  const classe = es.vinto === null ? "neutro" : es.vinto ? "vinto" : "perso", titolo = es.vinto === null ? (r.semplice ? t("tu.v.tuo") : vincitore ? t("tu.v.vince", { n: vincitore.nick }) : t("tu.v.nessuno")) : es.vinto ? t("tu.v.vinto") : t("tu.v.perso");
   const dove = t(es.annullato ? "tu.v.annullato" : es.caduta ? "tu.v.cade" : "tu.v.nocade", { c: es.pos });
   return (
     <>
       <div className={`tu-verd ${classe}`} data-testid="tu-verdetto" data-esito={classe}>
         <b>{titolo}</b>
         <span>{dove}</span>
+        {es.vinto === null && vincitore && <span>{t(vincitore.punti === 1 ? "tu.v.vince.p1" : "tu.v.vince.p", { p: vincitore.punti })}</span>}
         {es.punti !== null && <span data-testid="tu-verd-punti">{t(es.punti === 1 ? "tu.v.punto" : "tu.v.punti", { p: es.punti, n: es.posto ?? 0, m: es.di ?? 0 })}</span>}
-        {es.pariPrima && <small>{t("tu.v.pari")}</small>}
+        {(es.pariPrima || parita) && <small>{t("tu.v.pari")}</small>}
       </div>
       {es.punti !== null && !senzaScontrino && <Scontrino es={es} r={r} />}
     </>
@@ -158,7 +160,7 @@ export default function TorreUtente({ id }: { id: string }) {
                 : <span>{es ? "" : t("tu.ris.seg", { s: ts(`lui.e.${r.effetto ?? "nulli"}` as TestoKey), p: r.posSegnalino ?? 0, ok: ts(r.segnalinoCaduta === (r.effetto === "cade") ? "tu.ris.si" : "tu.ris.no") })}{r.totale !== null ? `${es ? "" : " · "}${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>}</div>}
             {r.semplice
               ? <ul className="tu-bars" data-testid="tu-bars">{r.percento.map((p, i) => <li key={i} className={r.cadono.includes(i + 1) ? "fall" : ""}><i>{i + 1}</i><u><s style={{ width: `${p}%` }} /></u><b>{p}%</b></li>)}</ul>
-              : <>{(!es || classOn) && <ol className={`tu-class${es ? " compatta" : ""}`} data-testid="tu-class">{(es ? righeClassifica(r.classifica) : r.classifica.slice(0, 8).map((riga) => ({ riga, salto: false }))).map(({ riga: x, salto }) => <li key={x.ordine} className={`${x.tu ? "tu" : ""}${salto ? " salto" : ""}`}><i>{x.ordine}</i><span>{x.nick}{x.tu ? ` ${ts("tu.tu")}` : ""}</span><b>{x.punti}</b></li>)}{!r.classifica.length && <li className="vuota">{t("tu.ris.nessuno")}</li>}</ol>}
+              : <>{(!es || classOn) && <ol className={`tu-class${es ? " compatta" : ""}`} data-testid="tu-class">{(es ? righeClassifica(r.classifica) : r.classifica.slice(0, 8).map((riga) => ({ riga, salto: false }))).map(({ riga: x, salto }) => <li key={x.ordine} className={`${x.tu ? "tu" : ""}${salto ? " salto" : ""}${x.ordine === 1 && x.punti > 0 && !r.semplice ? " vince" : ""}`}><i>{x.ordine}</i><span>{x.ordine === 1 && x.punti > 0 ? "🏆 " : ""}{x.nick}{x.tu ? ` ${ts("tu.tu")}` : ""}</span><b>{x.punti}</b></li>)}{!r.classifica.length && <li className="vuota">{t("tu.ris.nessuno")}</li>}</ol>}
                 {es && <button type="button" className="linkbtn" onClick={() => setClassOn((x) => !x)} data-testid="tu-class-toggle">{t(classOn ? "tu.class.nascondi" : "tu.class.mostra")}</button>}</>}
             <Row><Btn kind="pap" onClick={() => void condividi(typeof navigator.share === "function" ? "sys" : "copia")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.condividi")}</Btn><Btn onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
             {r.cadono.length > 0 && !FAST && <button type="button" className="linkbtn" onClick={() => setRivedi(true)} data-testid="tu-rivedi">{t("tu.rivedi")}</button>}
