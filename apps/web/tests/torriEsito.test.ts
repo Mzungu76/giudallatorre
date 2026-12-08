@@ -28,3 +28,15 @@ describe("esito di chi guarda i risultati", () => {
     expect(esitoMio(vista({ autore: true }, ris({ semplice: false, effetto: "cade", posSegnalino: 1, votoAutore: 1, classifica: [] })))).toMatchObject({ vinto: null, pos: 1 });
   });
 });
+
+import { righeClassifica } from "../src/lib/torriUtente.ts";
+describe("classifica compatta", () => {
+  const riga = (i: number, tu = false) => ({ nick: `n${i}`, punti: 10 - i, ordine: i, tu });
+  const tutti = (tu: number) => Array.from({ length: 8 }, (_, k) => riga(k + 1, k + 1 === tu));
+  it("mostra i primi 3 e, se non sei tra loro, la tua riga", () => {
+    expect(righeClassifica(tutti(2)).map((x) => x.riga.ordine)).toEqual([1, 2, 3]);
+    expect(righeClassifica(tutti(4)).map((x) => [x.riga.ordine, x.salto])).toEqual([[1, false], [2, false], [3, false], [4, false]]);
+    expect(righeClassifica(tutti(7)).map((x) => [x.riga.ordine, x.salto])).toEqual([[1, false], [2, false], [3, false], [7, true]]);
+  });
+  it("senza la tua riga mostra solo i primi", () => { expect(righeClassifica(tutti(0)).length).toBe(3); });
+});

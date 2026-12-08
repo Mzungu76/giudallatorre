@@ -1,6 +1,6 @@
 {
- "versione": 120,
- "aggiornato": "2026-12-03",
+ "versione": 126,
+ "aggiornato": "2026-12-08",
  "testi": {
   "intro.aria": {
    "t": "Come si gioca",
@@ -4741,15 +4741,7 @@
    "s": "Torri degli utenti"
   },
   "tu.vota.x": {
-   "t": "Il segnalino è già sulla torre: lo scoprirai alla chiusura. Tocca la carta che butteresti giù.",
-   "s": "Torri degli utenti"
-  },
-  "tu.vota.ok": {
-   "t": "Conferma il voto",
-   "s": "Torri degli utenti"
-  },
-  "tu.vota.nota": {
-   "t": "Non potrai cambiarlo",
+   "t": "Tocca la carta che butteresti giù.",
    "s": "Torri degli utenti"
   },
   "tu.dopo.t": {
@@ -5074,7 +5066,7 @@
    "s": "Torri degli utenti"
   },
   "tu.info.seg.x": {
-   "t": "Chi ha creato la torre l'ha posato coperto su una carta. Sotto c'è uno di questi tre; lo scopri a torre chiusa.",
+   "t": "È la scommessa di chi ha creato la torre: ha puntato su una carta e può anche bluffare. Sotto ce n'è uno di questi tre; lo scopri a torre chiusa.",
    "s": "Torri degli utenti"
   },
   "tu.info.coperto": {
@@ -5344,16 +5336,112 @@
    "t": "{p} punti · {n}° su {m}",
    "s": "Torri degli utenti"
   },
-  "tu.v.p.carta": {
-   "t": "carta caduta +{p}",
-   "s": "Torri degli utenti"
-  },
-  "tu.v.p.seg": {
-   "t": "segnalino +{p}",
-   "s": "Torri degli utenti"
-  },
   "tu.v.pari": {
    "t": "A pari punti vince chi ha votato prima.",
+   "s": "Torri degli utenti"
+  },
+  "tu.reg.t": {
+   "t": "LUI! = la scommessa del creatore",
+   "s": "Torri degli utenti"
+  },
+  "tu.reg.x": {
+   "t": "Sul retro del segnalino ci possono essere una di queste scommesse",
+   "s": "Torri degli utenti"
+  },
+  "tu.reg.cade.x": {
+   "t": "Fai 4 punti se cade questo personaggio",
+   "s": "Torri degli utenti"
+  },
+  "tu.reg.noncade.x": {
+   "t": "Fai 2 punti se NON cade questo personaggio",
+   "s": "Torri degli utenti"
+  },
+  "tu.reg.nulli.x": {
+   "t": "Il tuo voto viene eliminato e fai 0 punti",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.carta.si": {
+   "t": "La tua carta è caduta",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.carta.no": {
+   "t": "La tua carta non è caduta",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.carta.ann": {
+   "t": "Il tuo voto è stato annullato",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.lui.t": {
+   "t": "LUI! · scommessa del creatore",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.punta.cade": {
+   "t": "Puntava: CADE sulla carta {p}",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.punta.noncade": {
+   "t": "Puntava: NON CADE sulla carta {p}",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.punta.nulli": {
+   "t": "Puntava: VOTI NULLI sulla carta {p}",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.esito.ok": {
+   "t": "Ci ha preso!",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.esito.bluff": {
+   "t": "Bluff!",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.esito.annulla": {
+   "t": "Voti annullati",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.tuo.si": {
+   "t": "Hai votato la carta di Lui!",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.tuo.no0": {
+   "t": "Hai votato la carta di Lui!",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.tuo.no": {
+   "t": "Non hai votato la carta di Lui!",
+   "s": "Torri degli utenti"
+  },
+  "tu.sc.tuo.ann": {
+   "t": "Hai votato la carta di Lui!",
+   "s": "Torri degli utenti"
+  },
+  "tu.class.mostra": {
+   "t": "Vedi la classifica",
+   "s": "Torri degli utenti"
+  },
+  "tu.class.nascondi": {
+   "t": "Nascondi la classifica",
+   "s": "Torri degli utenti"
+  },
+  "tu.zoom.t": {
+   "t": "Il voto è segreto e non si cambia",
+   "s": "Torri degli utenti"
+  },
+  "tu.zoom.vota": {
+   "t": "Vota la carta {n}",
+   "s": "Torri degli utenti"
+  },
+  "tu.reg.base1": {
+   "t": "Viene buttato giù il personaggio con più voti.",
+   "s": "Torri degli utenti"
+  },
+  "tu.reg.base2": {
+   "t": "Fai 2 punti se indovini il personaggio che viene buttato giù dalla torre.",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.punto": {
+   "t": "{p} punto · {n}° su {m}",
    "s": "Torri degli utenti"
   }
  }

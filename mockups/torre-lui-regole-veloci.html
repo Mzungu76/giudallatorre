@@ -1,0 +1,71 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torre Con Lui! — regole in 3 secondi</title>
+<style>
+:root{--navy:#13224a;--cream:#fff6dd;--red:#e8362b;--teal:#14a3a1;--gold:#ffc72c;--blue:#3f8fd0;--dark:#3b3f4a}
+*{box-sizing:border-box}body{margin:0;background:#dfe7f2;font:700 14px Nunito,system-ui,sans-serif;color:var(--navy);padding:24px}
+h1{font:400 26px Anton,Impact,sans-serif;margin:0 0 4px}p.s{margin:0 0 20px;opacity:.75}
+.row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.col{width:330px}.col h2{font:400 17px Anton,Impact,sans-serif;margin:0 0 2px;text-transform:uppercase}.col small{display:block;margin-bottom:8px;opacity:.75;font-weight:700}
+.ph{width:330px;height:640px;border:6px solid var(--navy);border-radius:30px;overflow:hidden;position:relative;background:linear-gradient(#8ecbf0,#cfe9f7);box-shadow:0 8px 0 #13224a33}
+.tower{position:absolute;left:14px;right:14px;top:96px;height:230px;border:4px solid var(--navy);border-radius:26px;background:#f3e3b3;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.card{border:3px solid var(--navy);border-radius:8px;background:linear-gradient(#f6b46a,#e9825a);position:relative}.card:nth-child(2){background:linear-gradient(#9fc7e8,#6c8fc0)}.card:nth-child(3){background:linear-gradient(#a9d98f,#5fa27a)}.card:nth-child(4){background:linear-gradient(#d9a7e0,#9a6fb5)}
+.card i{position:absolute;left:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--navy);font:400 12px/16px Anton;text-align:center;font-style:normal}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;background:var(--cream);border:3px solid var(--navy);border-radius:16px;padding:10px;display:grid;gap:8px;box-shadow:0 4px 0 var(--navy)}
+.sheet h3{margin:0;font:400 22px Anton,Impact,sans-serif;color:var(--red);text-transform:uppercase}
+.btn{border:3px solid var(--navy);border-radius:12px;padding:9px;text-align:center;font:400 17px Anton,Impact,sans-serif;text-transform:uppercase;background:linear-gradient(#ffd75e,#ffb800);box-shadow:0 3px 0 var(--navy)}
+.tok{flex:none;width:34px;height:34px;border-radius:50%;border:3px solid var(--navy);display:inline-grid;place-items:center;color:#fff;font-size:15px;box-shadow:1px 2px 0 var(--navy);flex:none}
+.tok.c{background:var(--red)}.tok.n{background:var(--blue)}.tok.z{background:var(--dark)}.tok.q{background:var(--teal);font:400 16px Anton}
+/* A: striscia 3 simboli */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.strip div{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:6px 4px;text-align:center;font:800 11px/1.15 Nunito;display:grid;gap:3px;justify-items:center}
+.strip b{font:400 16px Anton,Impact,sans-serif}
+.up{color:#1b8a48}.dn{color:var(--red)}
+/* B: scontrino */
+.verd{background:#c9f2d6;border:3px solid var(--navy);border-radius:10px;padding:7px 10px;box-shadow:2px 3px 0 var(--navy)}
+.verd b{font:400 24px Anton,Impact,sans-serif;color:#1b8a48;text-transform:uppercase}
+.scont{background:#fff;border:2px dashed var(--navy);border-radius:10px;padding:6px 10px;display:grid;gap:3px;font:800 13px Nunito}
+.scont div{display:flex;align-items:center;gap:8px}.scont div span:not(.tok){flex:1}.scont .tot{border-top:2px solid var(--navy);padding-top:4px;font:400 18px Anton,Impact,sans-serif}
+.scont em{font-style:normal;font:400 16px Anton;}
+.mut{opacity:.55}
+.note{font:700 11px Nunito;opacity:.8;text-align:center}
+/* C: overlay 3 secondi */
+.ov{position:absolute;inset:0;background:#13224acc;display:grid;place-items:center;padding:16px}
+.ov .box{background:var(--cream);border:4px solid var(--navy);border-radius:18px;padding:14px;width:100%;display:grid;gap:9px;text-align:center}
+.ov h3{margin:0;font:400 24px Anton,Impact,sans-serif;text-transform:uppercase}
+.three{display:grid;gap:6px;text-align:left}.three div{display:flex;gap:9px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:10px;padding:5px 8px;font:800 13px Nunito}
+.three div b{font:400 18px Anton;min-width:34px}
+.timer{height:8px;border-radius:5px;background:#fff;border:2px solid var(--navy);overflow:hidden}.timer i{display:block;height:100%;width:62%;background:var(--teal)}
+.hd{position:absolute;left:12px;right:12px;top:12px;background:#fff;border:3px solid var(--navy);border-radius:12px;padding:8px 10px;font:800 12px Nunito}.hd b{display:block;font:400 17px Anton,Impact,sans-serif;text-transform:uppercase}
+</style></head><body>
+<h1>Con Lui! — regole in 3 secondi</h1>
+<p class="s">Niente testi da leggere: simboli e numeri. Tre momenti: prima del voto, mentre si vota, nei risultati.</p>
+<div class="row">
+
+<div class="col"><h2>A · Mentre si vota</h2><small>Una striscia fissa sopra il pulsante: 3 simboli, 1 secondo di lettura.</small>
+<div class="ph"><div class="hd"><b>Oggi sale sulla torre…</b>chi scoreggia in ascensore</div>
+<div class="tower" style="top:84px"><div class="card"><i>1</i></div><div class="card"><i>2</i></div><div class="card"><i>3</i></div><div class="card"><i>4</i></div></div>
+<div class="sheet"><h3>Chi butteresti giù?</h3>
+<div class="strip"><div><span class="tok q">1</span><b class="up">+2</b>se la carta<br>cade</div><div><span class="tok q">?</span><b class="up">+4 / +2</b>indovina il<br>segnalino</div><div><span class="tok z">🚫</span><b class="dn">0</b>voti<br>nulli</div></div>
+<div class="btn">Conferma il voto</div><div class="note">Voto segreto · non si cambia</div></div></div></div>
+
+<div class="col"><h2>B · Prima volta: 3 secondi</h2><small>Una carta automatica che si chiude da sola (barra) o con un tocco. Solo la prima volta.</small>
+<div class="ph"><div class="tower" style="top:84px"><div class="card"><i>1</i></div><div class="card"><i>2</i></div><div class="card"><i>3</i></div><div class="card"><i>4</i></div></div>
+<div class="ov"><div class="box"><h3>Come si vince</h3>
+<div class="three"><div><span class="tok c">1</span><span><b class="up">+2</b> cade la carta che hai votato</span></div>
+<div><span class="tok c">⬇</span><span><b class="up">+4</b> segnalino CADE azzeccato</span></div>
+<div><span class="tok n">⬆</span><span><b class="up">+2</b> segnalino NON CADE azzeccato</span></div>
+<div><span class="tok z">🚫</span><span><b class="dn">0</b> VOTI NULLI: voto annullato</span></div></div>
+<div class="timer"><i></i></div><div class="note">Tocca per iniziare · pari punti: vince chi ha votato prima</div></div></div></div></div>
+
+<div class="col"><h2>C · Risultati: lo scontrino</h2><small>Non si spiega: si mostra da dove vengono i punti. Le voci a 0 restano grigie.</small>
+<div class="ph"><div class="tower" style="top:70px;height:200px"><div class="card"><i>1</i></div><div class="card"><i>2</i></div><div class="card"><i>3</i></div><div class="card"><i>4</i></div></div>
+<div class="sheet" style="gap:6px"><h3 style="font-size:18px">Risultati</h3>
+<div class="verd"><b>Hai vinto!</b><br>1° su 12 · 6 punti</div>
+<div class="scont">
+<div><span class="tok c" style="width:26px;height:26px;font-size:12px">1</span><span>Carta caduta</span><em class="up">+2</em></div>
+<div><span class="tok c" style="width:26px;height:26px;font-size:12px">⬇</span><span>Segnalino CADE azzeccato</span><em class="up">+4</em></div>
+<div class="mut"><span class="tok z" style="width:26px;height:26px;font-size:12px">🚫</span><span>Voto annullato</span><em>—</em></div>
+<div class="tot"><span>Totale</span><span style="flex:none">6</span></div></div>
+<div class="note">Pari punti? Vince chi ha votato prima</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><div class="btn" style="font-size:13px;background:#fff">Condividi</div><div class="btn" style="font-size:13px">Crea la tua torre</div></div></div></div></div>
+
+</div></body></html>

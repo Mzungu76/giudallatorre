@@ -53,3 +53,8 @@ Regole nostre, nessun servizio esterno: `content/moderazione.json` (elenchi per 
 - **Dove ho votato**: il proprio gettone sulla carta votata (con il simbolo del Megafono per l'autore) e il riquadro «Hai vinto! / Hai perso» (`esitoMio` in `lib/torriUtente.ts`, provato in `tests/torriEsito.test.ts`).
   - **Semplice**: vince chi ha votato una carta caduta.
   - **Con Lui!**: vince il primo in classifica **con almeno 1 punto** (a pari punti chi ha votato prima, e lo dice); il riquadro mostra punti, posto e da dove vengono (carta caduta +2, segnalino +4/+2); un voto sulla carta con VOTI NULLI! risulta annullato. L'autore non è in classifica: vede solo dove ha votato.
+
+## Regole di Con Lui! in pochi secondi
+- **Prima di votare** (solo Con Lui!): sopra «Conferma» un riquadro: «+2 qualunque carta se cade» e, tratteggiato in rosso, «LUI! = la scommessa del creatore» (ha puntato su una carta e può bluffare) con tre tessere: CADE +4, NON CADE +2, NULLI voti annullati, e «Voti la carta col segnalino? Rischi: punti o niente.» (`Regole` in `TorreUtente.tsx`).
+- **Nei risultati**: «scontrino» dei punti con la scommessa scoperta: «Puntava: CADE sulla carta N» e il timbro **Ci ha preso! / Bluff! / Voti annullati**, poi se l'hai votata. La classifica sta dietro «Vedi la classifica» per non coprire le carte. Mockup: `mockups/torre-lui-regole-veloci.html`.
+- La scheda «Come funziona» si apre da sola solo per la torre **semplice**; con Lui! non si apre (basta il riquadro delle regole sopra il voto) e resta dietro il tasto «i».

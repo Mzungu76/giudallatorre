@@ -77,3 +77,9 @@ export function esitoMio(v: VistaTorre): Esito | null {
   const ptCarta = caduta ? 2 : 0, ptSeg = r.posSegnalino === pos ? (r.effetto === "cade" && r.segnalinoCaduta ? 4 : r.effetto === "noncade" && !r.segnalinoCaduta ? 2 : 0) : 0;
   return { pos, caduta, annullato, vinto: riga.ordine === 1 && riga.punti > 0, punti: riga.punti, posto: riga.ordine, di: r.classifica.length, ptCarta, ptSeg, pariPrima: riga.ordine > 1 && riga.punti === (r.classifica[0]?.punti ?? -1) };
 }
+
+/** Classifica compatta: i primi `n` e, se non è tra loro, la riga di chi guarda (con un «salto» in mezzo se mancano posti). */
+export function righeClassifica(c: Riga[], n = 3): { riga: Riga; salto: boolean }[] {
+  const top = c.slice(0, n).map((riga) => ({ riga, salto: false })), io = c.find((x) => x.tu);
+  return io && io.ordine > n ? [...top, { riga: io, salto: io.ordine > n + 1 }] : top;
+}
