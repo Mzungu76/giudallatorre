@@ -2,10 +2,9 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crea mazzo · Giù dalla Torre</title>
+<meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));--bg:#f6f1e7;--card:#fff;--ink:#2a2118;--mut:#7a6b5a;--line:#e3d8c4;--acc:#b5471f;--ok:#2f7d4f;--err:#b3261e;--paper:#f4e3bd;--red:#e8362b;--mus:#ffc72c;--navy:#13224a}
@@ -99,6 +98,12 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600}
     <p class="h"><label style="display:inline"><input type="checkbox" id="ghRicorda"> Ricorda il token solo in questo browser</label></p>
     <div class="et-tools"><button id="ghCollega">Collega e carica il catalogo</button></div>
     <div class="msg" id="ghStato"></div>
+  </section>
+  <section id="pacchettoBox">
+    <h2>Pubblica un pacchetto</h2>
+    <p class="h">Lavora sul mazzo dove preferisci, anche nell'artefatto di Claude. Poi: <b>1.</b> premi «Prepara il pacchetto» (salva un file); <b>2.</b> apri questo strumento dal sito dell'app, tocca «Scegli il pacchetto e pubblica» e seleziona il file. Il mazzo viene pubblicato su GitHub (ramo e Pull Request) senza altro.</p>
+    <div class="et-tools"><button id="pacchetto" disabled>Prepara il pacchetto</button><label class="btn" style="margin:0;font-weight:400;display:inline-block">Scegli il pacchetto e pubblica<input type="file" id="pkFile" accept=".json,application/json" hidden></label></div>
+    <div class="msg" id="pkMsg"></div>
   </section>
   <section id="bozza">
     <h2>Bozza e progetto</h2>
@@ -205,9 +210,25 @@ let carte = [];              // [{ url, blob? }] in ordine
 let sceltaBox = [];          // numeri carta (1..N) del fronte della scatola
 let frasi = [];              // [{ testo, famiglia, eta }]
 let catalogo = null, modifica = null, vocab = null, vistaEt = "carta", bersaglio = 0;
-fetch("/espansioni/vocabolario.json").then((r) => r.json()).then((v) => { vocab = v; etichette(); })
-.catch(() => { vocab = VOCAB_INCLUSO; etichette(); });   // aperta da file: elenco incluso nella pagina
 const VOCAB_INCLUSO = /*VOC*/{"nota":"Generato da tools/espansioni/vocabolario.mjs: non modificare a mano.","limiti":{"pesi":[1,2,3],"max_tipi":3,"max_temi":6},"tipi":[{"id":"vanitoso","def":"Si crede il migliore, cura l'immagine, ama farsi guardare e applaudire."},{"id":"arrogante","def":"Prepotente e presuntuoso, vuole avere ragione e comandare."},{"id":"bugiardo","def":"Mente, inganna, racconta cose non vere."},{"id":"ipocrita","def":"Dice una cosa e ne fa un'altra; sorride in faccia e pugnala alle spalle."},{"id":"furbo","def":"Approfittatore, paraculo, trova la scorciatoia a spese altrui."},{"id":"avaro","def":"Tirchio, scrocca, non paga mai, non restituisce."},{"id":"spendaccione","def":"Spende senza freni, sperpera, vive sopra le possibilità."},{"id":"pigro","def":"Scansafatiche, divano, evita fatica e responsabilità."},{"id":"goffo","def":"Maldestro, combina disastri, rompe cose, inciampa."},{"id":"distratto","def":"Smemorato, svampito, perde chiavi e filo del discorso."},{"id":"rabbioso","def":"Nervoso, litigioso, perde la pazienza, brontola."},{"id":"vendicativo","def":"Rancoroso, non perdona, si vendica."},{"id":"drammatico","def":"Teatrale, si lamenta, fa la vittima, esagera le emozioni."},{"id":"saputello","def":"Sa tutto lui, corregge gli altri, pedante."},{"id":"moralista","def":"Predica bene e fa la morale agli altri."},{"id":"pettegolo","def":"Sparla, spettegola, racconta i fatti altrui."},{"id":"impiccione","def":"Curioso dei fatti altrui, si intromette, spia."},{"id":"influencer","def":"Vive per i social, foto, follower, visibilità."},{"id":"ambizioso","def":"Lavoratore o arrivista, carriera, capo, ufficio."},{"id":"genitore","def":"Mamma o papà, accudisce, apprensivo con i figli."},{"id":"sportivo","def":"Atletico, vive di sport, palestra, gare."},{"id":"religioso","def":"Devoto o bigotto, chiesa, preghiera, santarello."},{"id":"complottista","def":"Vede complotti, teorie strane, superstizioso."},{"id":"politico","def":"Politico o che ragiona da politico: promesse, voti, potere."},{"id":"ribelle","def":"Anticonformista, infrange le regole, trasgressivo."},{"id":"eccentrico","def":"Strano, bizzarro, fuori dagli schemi."},{"id":"nerd","def":"Appassionato di tecnologia, scienza, fumetti, giochi."},{"id":"artista","def":"Creativo, musicista, pittore, attore, bohémien."},{"id":"guru","def":"Esperto o maestro autoproclamato, santone, motivatore."},{"id":"festaiolo","def":"Animatore di feste, sempre in giro, vita notturna."},{"id":"romantico","def":"Sentimentale, corteggiatore, sognatore d'amore."},{"id":"infedele","def":"Tradisce, seduttore seriale, non fedele."},{"id":"geloso","def":"Possessivo, controllante, geloso del partner."},{"id":"coraggioso","def":"Audace, affronta il pericolo (anche per vantarsi)."},{"id":"codardo","def":"Vigliacco, scappa, si nasconde, evita i rischi."},{"id":"ingenuo","def":"Credulone, si fa fregare, candido."},{"id":"noioso","def":"Pedante, monotono, antipatico, spegne l'atmosfera."},{"id":"impulsivo","def":"Agisce senza pensare, precipitoso."},{"id":"mangione","def":"Vive per il cibo, ingordo, a sbafo."},{"id":"egoista","def":"Pensa solo a sé, non condivide, non aiuta."},{"id":"invidioso","def":"Invidia gli altri, rosica, non sopporta i successi altrui."},{"id":"maleducato","def":"Scortese, sfacciato, non saluta, non rispetta le regole di buona educazione."},{"id":"testardo","def":"Cocciuto, non cede, non ammette di aver torto o perso."},{"id":"ansioso","def":"Preoccupato, in apprensione, vive di paure e allarmi."},{"id":"viziato","def":"Capriccioso, abituato ad avere tutto, pretenzioso."},{"id":"ruffiano","def":"Lecchino, adulatore, ruffiano con chi comanda."},{"id":"inaffidabile","def":"Non mantiene le promesse, arriva tardi, non ci si può contare."},{"id":"cinico","def":"Disilluso, sarcastico, diffida di tutti."},{"id":"chiacchierone","def":"Parla troppo, rumoroso, non sta zitto."},{"id":"dispettoso","def":"Fa dispetti, punzecchia, piccole cattiverie."},{"id":"pignolo","def":"Perfezionista, maniaco dei dettagli e del controllo."}],"temi":[{"id":"amore","def":"Relazioni sentimentali, innamoramento, coppia."},{"id":"tradimento","def":"Infedeltà, corna, amanti, tradire un amico."},{"id":"seduzione","def":"Rimorchiare, flirt, sesso, conquista."},{"id":"famiglia","def":"Parenti, genitori, suoceri, casa di famiglia."},{"id":"amicizia","def":"Amici, compagnia, lealtà tra amici."},{"id":"bambini","def":"Figli piccoli, infanzia, baby-sitter."},{"id":"giovinezza","def":"Giovani, adolescenti, ragazzi."},{"id":"vecchiaia","def":"Anziani, pensione, nonni."},{"id":"scuola","def":"Scuola, università, studio, insegnanti."},{"id":"lavoro","def":"Ufficio, capo, colleghi, lavoro di gruppo."},{"id":"carriera","def":"Promozioni, ambizione, aumenti, curriculum."},{"id":"soldi","def":"Denaro, conti, prestiti, mance, spese."},{"id":"truffe","def":"Inganni economici, raggiri, corruzione."},{"id":"legge","def":"Tribunale, polizia, multe, regole, carcere."},{"id":"politica","def":"Elezioni, governo, partiti, potere."},{"id":"religione","def":"Chiesa, preghiera, funerali, fede."},{"id":"superstizione","def":"Sfortuna, scaramanzia, oroscopi, complotti."},{"id":"social","def":"Social network, foto, follower, messaggi."},{"id":"tecnologia","def":"Telefoni, computer, internet, gadget."},{"id":"spettacolo","def":"Cinema, TV, teatro, palco, celebrità."},{"id":"musica","def":"Musica, concerti, strumenti, cantare."},{"id":"arte","def":"Pittura, creatività, mostre, scrivere."},{"id":"cultura","def":"Libri, sapere, musei, discussioni colte."},{"id":"moda","def":"Vestiti, trucco, look, stile."},{"id":"corpo","def":"Aspetto fisico, palestra, bellezza, igiene."},{"id":"salute","def":"Malattie, medici, dieta, benessere."},{"id":"sport","def":"Sport, partite, squadra, arbitro."},{"id":"natura","def":"Montagna, campeggio, escursioni, aria aperta."},{"id":"animali","def":"Cani, gatti, animali domestici."},{"id":"ambiente","def":"Ecologia, rifiuti, riciclo."},{"id":"viaggio","def":"Vacanze, gite, aeroporti, valigie."},{"id":"mezzi","def":"Auto, treno, traffico, parcheggio."},{"id":"casa","def":"Abitazione, vicini, condominio, pulizie, bricolage."},{"id":"cibo","def":"Cucina, ristoranti, mangiare, cene."},{"id":"alcol","def":"Bere, ubriacarsi, bar."},{"id":"fumo","def":"Sigarette, fumare."},{"id":"feste","def":"Feste, compleanni, serate, ricorrenze."},{"id":"notte","def":"Vita notturna, locali, discoteca, tardi."},{"id":"imbarazzo","def":"Figuracce, vergogna, situazioni imbarazzanti."},{"id":"bugie","def":"Menzogne, scuse, segreti nascosti."},{"id":"pettegolezzo","def":"Voci, chiacchiere, sparlare."},{"id":"segreti","def":"Confessioni, cose nascoste, privacy."},{"id":"fiducia","def":"Lealtà, promesse, affidabilità, scarica barile."},{"id":"rabbia","def":"Litigi, rancore, vendetta, nervosismo."},{"id":"coraggio","def":"Paura, rischio, audacia, codardia."},{"id":"pigrizia","def":"Fare niente, rimandare, divano."},{"id":"caos","def":"Disordine, disastri, rovinare, distrazione."},{"id":"gioco","def":"Giochi, scommesse, fortuna, carte."},{"id":"morte","def":"Funerali, lutto, eredità, defunti."},{"id":"vanita","def":"Vantarsi, presunzione, volersi mettere in mostra."}],"ruoli":[{"id":"politico","def":"Fa politica o amministra: comizi, cartelli, mazzette, municipio"},{"id":"religioso","def":"Uomo di chiesa o monaco"},{"id":"insegnante","def":"Insegna o spiega davanti a una classe"},{"id":"studente","def":"Va a scuola o all'università: zaino, quaderni, libri"},{"id":"sanitario","def":"Lavora in ospedale: divisa, stetoscopio"},{"id":"giudice","def":"Giudice: toga, martelletto"},{"id":"cuoco","def":"Cucina di mestiere: cappello, pentole"},{"id":"tassista","def":"Guida un taxi"},{"id":"ciclista","def":"In bici su strada"},{"id":"meccanico","def":"Ripara auto"},{"id":"corriere","def":"Consegna pacchi o posta"},{"id":"venditore","def":"Vende porta a porta o al banco"},{"id":"guardia","def":"Guardia giurata, sicurezza"},{"id":"hacker","def":"Computer, cappuccio, maschera anonima"},{"id":"giornalista","def":"Microfono, telecamera, giornale"},{"id":"comico","def":"Fa ridere su un palco"},{"id":"artista","def":"Dipinge, fotografa, crea"},{"id":"musicista","def":"Suona o canta"},{"id":"rapper","def":"Rap, catene, microfono"},{"id":"punk","def":"Sottocultura punk: creste, borchie"},{"id":"hippie","def":"Sottocultura hippie: pace e amore"},{"id":"turista","def":"In vacanza: cappello, macchina fotografica, valigia"},{"id":"istruttore","def":"Personal trainer, istruttore di palestra o yoga"},{"id":"influencer","def":"Vive di social: telefono, treppiede, prodotti"},{"id":"guru","def":"Maestro spirituale o motivatore"},{"id":"manager","def":"Affari e carriera: giacca, valigetta"},{"id":"impiegato","def":"Lavoro d'ufficio"},{"id":"trader","def":"Finanza, criptovalute, monitor di borsa"},{"id":"nerd","def":"Computer, giochi da tavolo, fumetti, invenzioni"},{"id":"attivista","def":"Protesta o fa campagne: cartelli, striscioni"},{"id":"genitore","def":"Padre o madre con i figli"},{"id":"presentatore","def":"Conduce o partecipa a un programma tv"},{"id":"scienziato","def":"Professore o ricercatore: lavagne, formule"},{"id":"atleta","def":"Corre, si allena, combatte"},{"id":"mago","def":"Cartomante, indovino, mago"},{"id":"reginetta","def":"Concorso di bellezza: fascia e corona"},{"id":"architetto","def":"Progetta: planimetrie, cantieri"},{"id":"bibliotecario","def":"Biblioteca: scaffali, libri"}],"aspetti":[{"id":"occhiali","def":"Occhiali da vista"},{"id":"occhiali_sole","def":"Occhiali da sole"},{"id":"completo","def":"Giacca e cravatta, tailleur"},{"id":"catena_oro","def":"Catene e collane vistose, d'oro"},{"id":"cappellino","def":"Cappellino da baseball"},{"id":"berretto","def":"Berretto di lana"},{"id":"divisa","def":"Divisa o abiti da lavoro (cuoco, sanitario, toga, tonaca, sicurezza)"},{"id":"abito_elegante","def":"Abito da sera o da cerimonia"},{"id":"abbigliamento_sportivo","def":"Tuta, canotta, pantaloncini, costume da gara"},{"id":"cuffie","def":"Cuffie o auricolari"},{"id":"sandali","def":"Sandali, anche con i calzini"},{"id":"camicia_hawaiana","def":"Camicia a fiori da vacanza"},{"id":"giacca_pelle","def":"Giubbotto di pelle"},{"id":"borchie","def":"Borchie e stivali da punk"},{"id":"fascia_corona","def":"Fascia di concorso e corona"},{"id":"pantofole","def":"Pantofole"},{"id":"collana","def":"Collane etniche o spirituali"},{"id":"cappello_stagnola","def":"Cappello di stagnola"},{"id":"casco","def":"Casco da moto o da bici"},{"id":"maschera","def":"Maschera sul volto"},{"id":"capelli_colorati","def":"Capelli colorati o cresta"},{"id":"sciarpa","def":"Sciarpa o foulard"},{"id":"cravatta","def":"Cravatta"}]}/*FINE*/;
+const VOCAB_EXTRA_INCLUSO = /*EXTRA*/{"tipi": [{"id": "supereroe", "def": "Vive da eroe in costume: poteri, missioni, salvare il mondo (e farlo sapere a tutti)."}], "temi": []}/*FINE*/;
+// tipi e temi aggiunti con questo strumento (file a parte: public/espansioni/vocabolario-extra.json), uniti all'elenco ufficiale
+let extraVoc = { tipi: [], temi: [] };
+function unisciExtra(x) {
+  for (const kind of ["tipi", "temi"]) for (const v of (x && x[kind]) || []) {
+    if (!v || !v.id) continue; if (!extraVoc[kind].some((y) => y.id === v.id)) extraVoc[kind].push({ id: v.id, def: v.def || "" });
+    if (vocab && !vocab[kind].some((y) => y.id === v.id)) vocab[kind].push({ id: v.id, def: v.def || "" });
+  }
+}
+const salvaExtra = () => { try { localStorage.setItem("cm.vocExtra", JSON.stringify(extraVoc)); } catch (e) { /* memoria non disponibile */ } };
+(async () => {
+  try { vocab = await (await fetch("/espansioni/vocabolario.json")).json(); } catch (e) { vocab = JSON.parse(JSON.stringify(VOCAB_INCLUSO)); }   // aperta da file o dentro Claude: elenco incluso nella pagina
+  let ex = null; try { const r = await fetch("/espansioni/vocabolario-extra.json", { cache: "no-cache" }); ex = r.ok ? await r.json() : null; } catch (e) { /* niente */ }
+  unisciExtra(ex || VOCAB_EXTRA_INCLUSO);
+  try { unisciExtra(JSON.parse(localStorage.getItem("cm.vocExtra") || "null")); } catch (e) { /* niente */ }
+  etichette();
+})();
+
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12);
 const verboDi = (t) => (/^(i più|quelli che)(?=\s)/.test(t) ? "salgono" : "sale");
@@ -345,7 +366,7 @@ function etichette() {
     const scelte = sel.map((k) => `<span class="chip on${voc.some((x) => x.id === k) ? "" : " nuovo"}">${esc(k)} <select data-w="${kind}|${k}">${[1, 2, 3].map((w) => `<option${e[kind][k] === w ? " selected" : ""}>${w}</option>`).join("")}</select><b data-r="${kind}|${k}" title="Togli">×</b></span>`).join("") || '<span class="msg">nessuna</span>';
     const disp = voc.filter((x) => !sel.includes(x.id) && (!q || x.id.includes(q) || (x.def || "").toLowerCase().includes(q))).map((x) => `<span class="chip" data-a="${kind}|${x.id}" title="${esc(x.def || "")}">${x.id}</span>`).join("");
     return `<h4>${titolo} (${sel.length}/${max})</h4><div class="chips">${scelte}</div><div class="chips" style="margin-top:6px">${disp}</div>
-      <div class="et-tools"><input type="text" data-n="${kind}" placeholder="Nuovo ${kind === "tipi" ? "tipo" : "tema"} (es. ${kind === "tipi" ? "cinefilo" : "cinema"})"><button class="sec" data-nn="${kind}">Aggiungi nuovo</button></div>${inl && inl.kind === kind ? `<div class="msg ${inl.ok ? "ok" : "err"}">${esc(inl.txt)}</div>` : ""}${sel.length >= max ? `<div class="msg">Hai già ${max} ${kind === "tipi" ? "tipi" : "temi"}: togline uno con la × per aggiungerne un altro.</div>` : ""}`;
+      <div class="et-tools"><input type="text" data-n="${kind}" placeholder="Nuovo ${kind === "tipi" ? "tipo" : "tema"} (es. ${kind === "tipi" ? "supereroe" : "cinema"})"></div><div class="et-tools"><input type="text" data-d="${kind}" placeholder="Che cosa significa (una frase): entra nell\u0027elenco ufficiale" maxlength="120"><button class="sec" data-nn="${kind}">Aggiungi nuovo</button></div>${inl && inl.kind === kind ? `<div class="msg ${inl.ok ? "ok" : "err"}">${esc(inl.txt)}</div>` : ""}${sel.length >= max ? `<div class="msg">Hai già ${max} ${kind === "tipi" ? "tipi" : "temi"}: togline uno con la × per aggiungerne un altro.</div>` : ""}`;
   };
   const lista2 = (kind, titolo, voc) => `<h4>${titolo}</h4><div class="chips">${voc.map((x) => `<span class="chip${e[kind].includes(x.id) ? " on" : ""}" data-l="${kind}|${x.id}" title="${esc(x.def || "")}">${x.id}</span>`).join("")}</div>`;
   const nome = vistaEt === "carta" ? `Carta ${bersaglio + 1}${t.nome ? " · " + esc(t.nome) : ""}` : `Frase ${bersaglio + 1}: «${esc(t.testo)}»`;
@@ -364,8 +385,15 @@ function aggiungiTag(kind, k, nuovo) {
   inl = nuovo ? { kind, txt: esiste ? `«${k}» esisteva già nell'elenco: l'ho aggiunto.` : `Aggiunto il nuovo ${nome} «${k}». Funziona per i bot solo se lo usi sia su carte sia su frasi.`, ok: true } : null; etichette();
 }
 function aggiungiNuovo(kind) {
-  const inp = $("etEd").querySelector(`input[data-n="${kind}"]`), k = nomeTag(inp.value);
-  if (!/^[a-z][a-z_]{1,24}$/.test(k)) { inl = { kind, txt: "Il nome nuovo deve avere 2–25 lettere minuscole, senza numeri, spazi o simboli (es. cinefilo).", ok: false }; etichette(); return; }
+  const inp = $("etEd").querySelector(`input[data-n="${kind}"]`), dd = $("etEd").querySelector(`input[data-d="${kind}"]`), k = nomeTag(inp.value), def = (dd.value || "").trim(), nome = kind === "tipi" ? "tipo" : "tema";
+  if (!/^[a-z][a-z_]{1,24}$/.test(k)) { inl = { kind, txt: "Il nome nuovo deve avere 2–25 lettere minuscole, senza numeri, spazi o simboli (es. supereroe).", ok: false }; etichette(); return; }
+  if (!vocab[kind].some((x) => x.id === k)) {
+    if (def.length < 8) { inl = { kind, txt: `Scrivi anche cosa significa il ${nome} «${k}» (almeno una breve frase): così entra nell'elenco ufficiale e lo ritrovi su tutti i mazzi.`, ok: false }; etichette(); return; }
+    vocab[kind].push({ id: k, def }); extraVoc[kind].push({ id: k, def }); salvaExtra();
+    inl = { kind, txt: `Nuovo ${nome} «${k}» aggiunto all'elenco: sarà salvato con il mazzo (ZIP o pubblicazione su GitHub). Per i bot conta quando lo usi sia su carte sia su frasi.`, ok: true };
+    const e = lista()[bersaglio].et, max = kind === "tipi" ? 3 : 6; if (Object.keys(e[kind]).length < max) e[kind][k] = 2; else inl = { kind, txt: `«${k}» è nell'elenco ma questa ${vistaEt === "carta" ? "carta" : "frase"} ha già ${max} ${kind}: togline uno e toccalo.`, ok: true };
+    etichette(); return;
+  }
   aggiungiTag(kind, k, true);
 }
 $("etEd").onclick = (e) => {
@@ -377,7 +405,7 @@ $("etEd").onclick = (e) => {
   else if (d.azione === "svuota") { t.et = vuoto(); etichette(); }
   else if (d.azione === "copia") { carte.forEach((c) => { if (!haEt(c.et)) c.et = copiaEt(t.et); }); etichette(); }
 };
-$("etEd").onkeydown = (e) => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.n) { e.preventDefault(); aggiungiNuovo(e.target.dataset.n); } };
+$("etEd").onkeydown = (e) => { if (e.key === "Enter" && e.target.dataset && (e.target.dataset.n || e.target.dataset.d)) { e.preventDefault(); aggiungiNuovo(e.target.dataset.n || e.target.dataset.d); } };
 $("etEd").onchange = (e) => { const w = e.target.dataset.w; if (w) { const [kind, k] = w.split("|"); lista()[bersaglio].et[kind][k] = +e.target.value; } };
 $("etEd").oninput = (e) => { if (e.target.id === "etCerca") { const pos = e.target.selectionStart; etichette(); const c = $("etCerca"); c.focus(); c.setSelectionRange(pos, pos); } };
 
@@ -464,7 +492,7 @@ function problemi() {
   if (!$("descr").value.trim()) p.push("manca la descrizione"); if (!$("esempio").value) p.push("manca la frase d'esempio");
   return p;
 }
-function controllo() { const p = problemi(); $("errMsg").className = "msg " + (p.length ? "err" : "ok"); $("errMsg").innerHTML = p.length ? "Prima di scaricare: " + p.map(esc).join(" · ") : "Tutto a posto: puoi scaricare lo ZIP."; $("scarica").disabled = p.length > 0; $("scaricaCat").disabled = p.length > 0; $("pubblica").disabled = p.length > 0; }
+function controllo() { const p = problemi(); $("errMsg").className = "msg " + (p.length ? "err" : "ok"); $("errMsg").innerHTML = p.length ? "Prima di scaricare: " + p.map(esc).join(" · ") : "Tutto a posto: puoi scaricare lo ZIP."; $("scarica").disabled = p.length > 0; $("scaricaCat").disabled = p.length > 0; $("pacchetto").disabled = p.length > 0; $("pubblica").disabled = p.length > 0; }
 function tutto() { miniature(); righeFrasi(); anteprima(); etichette(); }
 
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; })();
@@ -496,6 +524,11 @@ function voce() {
   if (ec.length || ef.length) m.etichette = { ...(ec.length ? { carte: ec } : {}), ...(ef.length ? { frasi: ef } : {}) };
   return m;
 }
+function extraJson(remoto, locale = extraVoc) {   // file dei tipi/temi aggiunti: unione tra quelli già pubblicati e quelli di questa sessione
+  const u = { tipi: [], temi: [] }; for (const src of [remoto, locale]) for (const kind of ["tipi", "temi"]) for (const v of (src && src[kind]) || []) if (v.id && !u[kind].some((y) => y.id === v.id)) u[kind].push({ id: v.id, def: v.def || "" });
+  if (!u.tipi.length && !u.temi.length) return null;
+  return JSON.stringify({ nota: "Tipi e temi aggiunti con lo strumento /crea-mazzo.html (oltre a quelli di content/etichette/catalogo.json). Il gioco li legge come testo: contano per i bot quando compaiono sia su carte sia su frasi.", ...u }, null, 1) + "\n";
+}
 function nuovoCatalogo(base, m) {
   const cat = JSON.parse(JSON.stringify(base)), i = cat.mazzi.findIndex((x) => x.id === m.id); if (i >= 0) cat.mazzi[i] = m; else cat.mazzi.unshift(m);
   cat.versione += 1; cat.aggiornato = new Date().toISOString().slice(0, 10);
@@ -509,6 +542,7 @@ $("scarica").onclick = async () => {
   const p = problemi(); if (p.length) return; const m = voce(), enc = new TextEncoder(), files = [];
   files.push({ name: "public/espansioni/catalogo.json", data: enc.encode(nuovoCatalogo(catalogo, m)) });
   files.push(...await fileCarte(m));
+  const ex = extraJson(null); if (ex) files.push({ name: "public/espansioni/vocabolario-extra.json", data: enc.encode(ex) });
   files.push({ name: "LEGGIMI.txt", data: enc.encode(`Mazzo «${m.nome}» (${m.id})\n\n1. Scompatta questo ZIP nella cartella principale del progetto, sovrascrivendo.\n2. Fai commit e pubblica.\n3. (Facoltativo) aggiungi le etichette per i bot in content/etichette e fai girare npm test.\n\n${carte.some((c) => c.blob) ? "" : "Questo ZIP non contiene le carte: restano quelle già pubblicate.\n"}`) });
   await consegna(zip(files), `mazzo-${m.id}.zip`, $("errMsg"));
 };
@@ -538,6 +572,7 @@ async function collega(silenzioso) {
     const info = await (await ghApi("")).json();
     const cr = await ghApi(`contents/public/espansioni/catalogo.json?ref=${encodeURIComponent(base)}`, { accept: "application/vnd.github.raw+json" });
     leggiCatalogo(JSON.parse(await cr.text()), false, true); ghOk = true; ghRicorda();
+    try { const er = await ghApi(`contents/public/espansioni/vocabolario-extra.json?ref=${encodeURIComponent(base)}`, { accept: "application/vnd.github.raw+json", ok: [404] }); if (er.status === 200) { unisciExtra(JSON.parse(await er.text())); salvaExtra(); etichette(); } } catch (e) { /* senza elenco extra */ }
     say(`Collegato a ${info.full_name}${info.permissions && !info.permissions.push ? " (sola lettura: non potrai pubblicare)" : ""}. Catalogo letto dal ramo ${base}.`, info.permissions && !info.permissions.push ? "err" : "ok");
   } catch (e) { say(e instanceof TypeError ? "Non riesco a contattare GitHub da qui (rete o restrizioni della pagina)." : (e.message || "Collegamento non riuscito."), "err"); }
   $("ghCollega").disabled = false;
@@ -552,16 +587,14 @@ async function carteDaGitHub(m) {
 $("id").addEventListener("input", () => { if (!$("ghRamo").dataset.m) $("ghRamo").placeholder = "mazzo-" + ($("id").value.trim() || "nuovo"); });
 $("ghRamo").addEventListener("input", () => { $("ghRamo").dataset.m = $("ghRamo").value ? "1" : ""; });
 const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
-$("pubblica").onclick = async () => {
-  const msg = $("ghMsg"), say = (t, cls) => { msg.className = "msg " + (cls || ""); msg.textContent = t; };
-  const p = problemi(); if (p.length) return;
-  const { repo, base, token } = ghInfo(), m = voce();
+async function pubblicaSuGitHub({ m, carteFile, nCarte, nFrasi, extraLocale, msg }) {
+  const say = (t, cls) => { msg.className = "msg " + (cls || ""); msg.textContent = t; };
+  const { repo, base, token } = ghInfo();
   const ramo = ($("ghRamo").value.trim() || "mazzo-" + m.id).replace(/[^A-Za-z0-9._\/-]/g, "-");
-  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return say("Il repository va scritto come proprietario/nome.", "err");
-  if (!token) return say("Collega prima lo strumento a GitHub (in alto) con il token.", "err");
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return say("Il repository va scritto come proprietario/nome (in alto, «Collegamento a GitHub»).", "err");
+  if (!token) return say("Inserisci il token GitHub (in alto, «Collegamento a GitHub»): serve una volta sola se spunti «Ricorda».", "err");
   ghRicorda();
   const api = ghApi;
-  $("pubblica").disabled = true;
   try {
     say("Leggo il ramo di base…");
     const bref = await (await api(`git/ref/heads/${encodeURIComponent(base)}`)).json(); let parent = bref.object.sha;
@@ -571,7 +604,9 @@ $("pubblica").onclick = async () => {
     say("Leggo il catalogo aggiornato da GitHub…");
     const cr = await api(`contents/public/espansioni/catalogo.json?ref=${encodeURIComponent(base)}`, { accept: "application/vnd.github.raw+json" });
     const catGh = JSON.parse(await cr.text());
-    const enc = new TextEncoder(), files = [{ name: "public/espansioni/catalogo.json", data: enc.encode(nuovoCatalogo(catGh, m)) }, ...(await fileCarte(m))], tree = [];
+    let exGh = null; { const er = await api(`contents/public/espansioni/vocabolario-extra.json?ref=${encodeURIComponent(base)}`, { accept: "application/vnd.github.raw+json", ok: [404] }); if (er.status === 200) exGh = JSON.parse(await er.text()); }
+    const enc = new TextEncoder(), files = [{ name: "public/espansioni/catalogo.json", data: enc.encode(nuovoCatalogo(catGh, m)) }, ...carteFile], tree = [], exTxt = extraJson(exGh, extraLocale);
+    if (exTxt) files.push({ name: "public/espansioni/vocabolario-extra.json", data: enc.encode(exTxt) });
     for (let i = 0; i < files.length; i++) {
       say(`Carico i file… ${i + 1} di ${files.length}`);
       const b = await (await api("git/blobs", { method: "POST", body: { content: b64(files[i].data), encoding: "base64" } })).json();
@@ -579,7 +614,7 @@ $("pubblica").onclick = async () => {
     }
     say("Creo il commit…");
     const t = await (await api("git/trees", { method: "POST", body: { base_tree: pc.tree.sha, tree } })).json();
-    const c = await (await api("git/commits", { method: "POST", body: { message: `Nuovo mazzo ${m.nome} (${m.id}): ${carte.length} carte, ${frasi.length} frasi del Megafono`, tree: t.sha, parents: [parent] } })).json();
+    const c = await (await api("git/commits", { method: "POST", body: { message: `Mazzo ${m.nome} (${m.id}): ${nCarte} carte, ${nFrasi} frasi del Megafono`, tree: t.sha, parents: [parent] } })).json();
     if (esiste.status === 200) await api(`git/refs/heads/${ramo.split("/").map(encodeURIComponent).join("/")}`, { method: "PATCH", body: { sha: c.sha } });
     else await api("git/refs", { method: "POST", body: { ref: `refs/heads/${ramo}`, sha: c.sha } });
     let link = `https://github.com/${repo}/tree/${ramo}`;
@@ -587,11 +622,33 @@ $("pubblica").onclick = async () => {
       say("Apro la Pull Request…");
       const prs = await (await api(`pulls?head=${encodeURIComponent(repo.split("/")[0] + ":" + ramo)}&state=open`)).json();
       if (prs.length) link = prs[0].html_url;
-      else { const pr = await (await api("pulls", { method: "POST", body: { title: `Nuovo mazzo ${m.nome}`, head: ramo, base, body: `Mazzo «${m.nome}» (${m.id}): ${carte.length} carte, ${frasi.length} frasi del Megafono, catalogo aggiornato.\n\nCreata dallo strumento Crea mazzo.` } })).json(); link = pr.html_url; }
+      else { const pr = await (await api("pulls", { method: "POST", body: { title: `Mazzo ${m.nome}`, head: ramo, base, body: `Mazzo «${m.nome}» (${m.id}): ${nCarte} carte, ${nFrasi} frasi del Megafono, catalogo aggiornato.\n\nCreata dallo strumento Crea mazzo.` } })).json(); link = pr.html_url; }
     }
     msg.className = "msg ok"; msg.innerHTML = `Fatto! Ramo <code>${esc(ramo)}</code> pubblicato: <a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a>`;
-  } catch (e) { say((e && e.message) || "Pubblicazione non riuscita.", "err"); if (e instanceof TypeError) say("Non riesco a contattare GitHub da qui (rete o restrizioni della pagina). Usa «Scarica ZIP» oppure apri lo strumento dal sito dell'app.", "err"); }
+  } catch (e) { say(e instanceof TypeError ? "Non riesco a contattare GitHub da qui (rete o restrizioni della pagina): apri questo strumento dal sito dell'app." : ((e && e.message) || "Pubblicazione non riuscita."), "err"); }
+}
+$("pubblica").onclick = async () => {
+  const p = problemi(); if (p.length) return; const m = voce(); $("pubblica").disabled = true;
+  await pubblicaSuGitHub({ m, carteFile: await fileCarte(m), nCarte: carte.length, nFrasi: frasi.length, extraLocale: extraVoc, msg: $("ghMsg") });
   $("pubblica").disabled = problemi().length > 0;
+};
+
+// ---------- pacchetto: dall'artefatto di Claude (o da qui) al sito, in due clic ----------
+$("pacchetto").onclick = async () => {
+  const p = problemi(); if (p.length) return; const m = voce(), pk = { formato: "giu-dalla-torre-pacchetto", versione: 1, voce: m, extra: extraVoc, nFrasi: frasi.length, carte: [] };
+  $("pkMsg").className = "msg"; $("pkMsg").textContent = "Preparo il pacchetto…";
+  for (let n = 0; n < carte.length; n++) if (carte[n].blob) pk.carte.push({ n: n + 1, img: await aDataUrl(carte[n].blob) });
+  await consegna(new Blob([JSON.stringify(pk)], { type: "application/json" }), `pacchetto-${m.id}.json`, $("pkMsg"));
+  if ($("pkMsg").className !== "msg err") { $("pkMsg").className = "msg ok"; $("pkMsg").textContent = `Pacchetto «${m.nome}» salvato. Ora apri lo strumento dal sito dell'app e premi «Scegli il pacchetto e pubblica».`; }
+};
+$("pkFile").onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return; const msg = $("pkMsg");
+  try {
+    const pk = JSON.parse(await f.text()); if (!pk || pk.formato !== "giu-dalla-torre-pacchetto" || !pk.voce || !/^[a-z0-9]{2,12}$/.test(pk.voce.id)) throw new Error("Questo file non è un pacchetto di Crea mazzo.");
+    const carteFile = (pk.carte || []).map((c) => { const mm = /^data:image\/webp;base64,(.+)$/.exec(c.img || ""); if (!mm) throw new Error(`Carta ${c.n}: immagine non valida.`); return { name: `public/espansioni/${pk.voce.id}/c${String(c.n).padStart(2, "0")}.webp`, data: Uint8Array.from(atob(mm[1]), (ch) => ch.charCodeAt(0)) }; });
+    msg.className = "msg"; msg.textContent = `Pacchetto «${pk.voce.nome}» letto (${carteFile.length} carte nuove o cambiate). Pubblico…`;
+    await pubblicaSuGitHub({ m: pk.voce, carteFile, nCarte: pk.voce.carte || carteFile.length, nFrasi: pk.nFrasi || (pk.voce.frasiMegafono || []).length, extraLocale: pk.extra, msg });
+  } catch (err) { msg.className = "msg err"; msg.textContent = (err && err.message) || "Pacchetto non valido."; }
 };
 async function consegna(blob, nome, msg) {   // dentro Claude passa dal permesso «downloads»; altrove è un normale scaricamento
   if (CAP.dl) { try { await CAP.dl.save({ filename: nome, data: blob }); } catch (e) { if (e && e.code !== "declined") { msg.className = "msg err"; msg.textContent = "Non riesco a salvare il file in questa vista (" + (e.code || "errore") + ")."; } } return; }
@@ -607,11 +664,12 @@ const idbDel = async (k) => { const db = await idb(); return new Promise((ok) =>
 const CAMPI = ["nome", "id", "colore", "prezzo", "stato", "anteprima", "descr"];
 function statoCorrente() {
   const o = { v: 1, quando: Date.now(), modificaId: modifica ? (modifica.id || $("id").value) : null, scatola: sceltaBox.slice(), esempio: $("esempio").value || $("esempio").dataset.v || "", novita: $("novita").checked, idManuale: !!$("id").dataset.manuale };
-  CAMPI.forEach((k) => { o[k] = $(k).value; });
+  CAMPI.forEach((k) => { o[k] = $(k).value; }); o.extra = extraVoc;   // tipi/temi nuovi creati in questa sessione
   o.carte = carte.map((c) => ({ blob: c.blob || null, url: c.blob ? null : c.url, nome: c.nome || "", et: c.et })); o.frasi = frasi.map((f) => ({ testo: f.testo, famiglia: f.famiglia, eta: f.eta, et: f.et }));
   return o;
 }
 function applicaStato(o) {
+  if (o.extra) { unisciExtra(o.extra); salvaExtra(); }
   CAMPI.forEach((k) => { if (o[k] !== undefined) $(k).value = o[k]; }); $("novita").checked = !!o.novita; if (o.idManuale) $("id").dataset.manuale = "1"; else delete $("id").dataset.manuale;
   carte = (o.carte || []).map((c) => ({ blob: c.blob || undefined, url: c.blob ? URL.createObjectURL(c.blob) : c.url, nome: c.nome || "", et: copiaEt(c.et) }));
   frasi = (o.frasi || []).map((f) => ({ testo: f.testo, famiglia: f.famiglia, eta: f.eta, et: copiaEt(f.et) })); sceltaBox = (o.scatola || []).slice();
@@ -695,5 +753,5 @@ $("genStop").onclick = () => { genFermo = true; };
 
 tutto();
 </script>
-</body>
-</html>
+
+</body></html>
