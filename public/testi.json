@@ -1,5 +1,5 @@
 {
- "versione": 122,
+ "versione": 123,
  "aggiornato": "2026-12-08",
  "testi": {
   "intro.aria": {
@@ -4744,14 +4744,6 @@
    "t": "Tocca la carta che butteresti giù.",
    "s": "Torri degli utenti"
   },
-  "tu.vota.ok": {
-   "t": "Conferma il voto",
-   "s": "Torri degli utenti"
-  },
-  "tu.vota.nota": {
-   "t": "Non potrai cambiarlo",
-   "s": "Torri degli utenti"
-  },
   "tu.dopo.t": {
    "t": "Voto registrato!",
    "s": "Torri degli utenti"
@@ -5450,6 +5442,14 @@
   },
   "tu.class.nascondi": {
    "t": "Nascondi la classifica",
+   "s": "Torri degli utenti"
+  },
+  "tu.zoom.t": {
+   "t": "Il voto è segreto e non si cambia",
+   "s": "Torri degli utenti"
+  },
+  "tu.zoom.vota": {
+   "t": "Vota la carta {n}",
    "s": "Torri degli utenti"
   }
  }
