@@ -33,7 +33,7 @@ const tok = (e: string | null, sz = 30) => <span className="tu-tk" style={{ widt
 function Regole() {
   return (
     <div className="tu-reg" data-testid="tu-reg">
-      <div className="tu-reg-base"><b>+2</b><span>{t("tu.reg.base")}</span></div>
+      <div className="tu-reg-base"><span>{t("tu.reg.base1")}</span><span>{t("tu.reg.base2")}</span></div>
       <div className="tu-reg-lui">
         <div className="tu-reg-h">{tok(null, 34)}<span><b>{t("tu.reg.t")}</b><small>{t("tu.reg.x")}</small></span></div>
         <div className="tu-reg-3">

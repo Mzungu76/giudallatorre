@@ -1,5 +1,5 @@
 {
- "versione": 124,
+ "versione": 125,
  "aggiornato": "2026-12-08",
  "testi": {
   "intro.aria": {
@@ -5340,10 +5340,6 @@
    "t": "A pari punti vince chi ha votato prima.",
    "s": "Torri degli utenti"
   },
-  "tu.reg.base": {
-   "t": "Qualunque carta: +2 se cade",
-   "s": "Torri degli utenti"
-  },
   "tu.reg.t": {
    "t": "LUI! = la scommessa del creatore",
    "s": "Torri degli utenti"
@@ -5434,6 +5430,14 @@
   },
   "tu.zoom.vota": {
    "t": "Vota la carta {n}",
+   "s": "Torri degli utenti"
+  },
+  "tu.reg.base1": {
+   "t": "Viene buttato giù il personaggio con più voti.",
+   "s": "Torri degli utenti"
+  },
+  "tu.reg.base2": {
+   "t": "Fai 2 punti se indovini il personaggio che viene buttato giù dalla torre.",
    "s": "Torri degli utenti"
   }
  }
