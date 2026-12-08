@@ -27,17 +27,49 @@ function Percentuali({ n, pct, cadono }: { n: number; pct: number[]; cadono: num
     return <div key={i} className={`tu-pct${cade ? " fall" : ""}`} style={{ left: x, top: y }} data-testid={`tu-pct-${num}`}>{pct[k] ?? 0}%</div>; })}</>;
 }
 const tempo = (ms: number) => { const r = resta(ms); return r.g ? ts("tu.t.gh", { g: r.g, h: r.h }) : r.h ? ts("tu.t.hm", { h: r.h, m: r.m }) : ts("tu.t.m", { m: Math.max(1, r.m) }); };
+const tok = (e: string | null, sz = 30) => <span className="tu-tk" style={{ width: sz, height: sz }} dangerouslySetInnerHTML={{ __html: luiTok(e ? specDi(e) as never : null, sz, !e) }} />;
+/** Prima di votare (Con Lui!): in tre secondi, cos'è il segnalino e quanto si rischia. */
+function Regole() {
+  return (
+    <div className="tu-reg" data-testid="tu-reg">
+      <div className="tu-reg-base"><b>+2</b><span>{t("tu.reg.base")}</span></div>
+      <div className="tu-reg-lui">
+        <div className="tu-reg-h">{tok(null, 34)}<span><b>{t("tu.reg.t")}</b><small>{t("tu.reg.x")}</small></span></div>
+        <div className="tu-reg-3">
+          {(["cade", "noncade", "nulli"] as const).map((e) => <div key={e} className={`tu-reg-${e}`}>{tok(e, 30)}<b>{ts(`tu.reg.${e}.p` as TestoKey)}</b><span>{ts(`tu.reg.${e}.x` as TestoKey)}</span></div>)}
+        </div>
+        <small className="tu-reg-rischio">{t("tu.reg.rischio")}</small>
+      </div>
+    </div>
+  );
+}
+/** Risultati Con Lui!: da dove vengono i punti, con la scommessa del creatore scoperta (ci ha preso o era un bluff). */
+function Scontrino({ es, r }: { es: NonNullable<ReturnType<typeof esitoMio>>; r: NonNullable<VistaTorre["risultati"]> }) {
+  const e = r.effetto ?? "nulli", mia = es.pos === r.posSegnalino, esito = e === "nulli" ? "annulla" : r.segnalinoCaduta === (e === "cade") ? "ok" : "bluff";
+  return (
+    <div className="tu-sc" data-testid="tu-scontrino">
+      <div className={`tu-sc-r${es.caduta ? "" : " zero"}`}><span>{ts(es.annullato ? "tu.sc.carta.ann" : es.caduta ? "tu.sc.carta.si" : "tu.sc.carta.no")}</span><em>{es.ptCarta ? `+${es.ptCarta}` : "0"}</em></div>
+      <div className={`tu-sc-lui ${esito}`}>
+        <div className="tu-sc-h">{tok(e, 32)}<span><b>{ts("tu.sc.lui.t")}</b><small>{ts(`tu.sc.punta.${e}` as TestoKey, { p: r.posSegnalino ?? 0 })}</small></span><i>{ts(`tu.sc.esito.${esito}` as TestoKey)}</i></div>
+        <div className={`tu-sc-r${es.ptSeg ? "" : " zero"}`}><span>{ts(es.annullato ? "tu.sc.tuo.ann" : mia ? (es.ptSeg ? "tu.sc.tuo.si" : "tu.sc.tuo.no0") : "tu.sc.tuo.no")}</span><em>{es.ptSeg ? `+${es.ptSeg}` : "0"}</em></div>
+      </div>
+    </div>
+  );
+}
 /** «Hai vinto / Hai perso» e dove si è votato: torre semplice (vince chi vota una carta caduta) e Con Lui! (punti e posto in classifica). */
-function Verdetto({ es }: { es: NonNullable<ReturnType<typeof esitoMio>> }) {
+function Verdetto({ es, r }: { es: NonNullable<ReturnType<typeof esitoMio>>; r: NonNullable<VistaTorre["risultati"]> }) {
   const classe = es.vinto === null ? "neutro" : es.vinto ? "vinto" : "perso", titolo = es.vinto === null ? t("tu.v.tuo") : es.vinto ? t("tu.v.vinto") : t("tu.v.perso");
   const dove = t(es.annullato ? "tu.v.annullato" : es.caduta ? "tu.v.cade" : "tu.v.nocade", { c: es.pos });
   return (
-    <div className={`tu-verd ${classe}`} data-testid="tu-verdetto" data-esito={classe}>
-      <b>{titolo}</b>
-      <span>{dove}</span>
-      {es.punti !== null && <span data-testid="tu-verd-punti">{t("tu.v.punti", { p: es.punti, n: es.posto ?? 0, m: es.di ?? 0 })}{es.ptCarta ? ` · ${ts("tu.v.p.carta", { p: es.ptCarta })}` : ""}{es.ptSeg ? ` · ${ts("tu.v.p.seg", { p: es.ptSeg })}` : ""}</span>}
-      {es.pariPrima && <small>{t("tu.v.pari")}</small>}
-    </div>
+    <>
+      <div className={`tu-verd ${classe}`} data-testid="tu-verdetto" data-esito={classe}>
+        <b>{titolo}</b>
+        <span>{dove}</span>
+        {es.punti !== null && <span data-testid="tu-verd-punti">{t("tu.v.punti", { p: es.punti, n: es.posto ?? 0, m: es.di ?? 0 })}</span>}
+        {es.pariPrima && <small>{t("tu.v.pari")}</small>}
+      </div>
+      {es.punti !== null && <Scontrino es={es} r={r} />}
+    </>
   );
 }
 const frasePill = (v: VistaTorre) => ({ mode: "card", text: `Oggi ${v.verbo ?? "sale"} sulla torre ${v.frase ?? ""}` }) as never;
@@ -46,7 +78,7 @@ const frasePill = (v: VistaTorre) => ({ mode: "card", text: `Oggi ${v.verbo ?? "
 export default function TorreUtente({ id }: { id: string }) {
   const ready = useCards(), now = useNow(1000), admin = useMemo(() => adminDi(id), [id]);
   const [v, setV] = useState<VistaTorre | null>(null), [errore, setErrore] = useState<string | null>(null), [nf, setNf] = useState(false), [sel, setSel] = useState(0), [busy, setBusy] = useState(false);
-  const [caduta, setCaduta] = useState(() => { try { return FAST || localStorage.getItem(`gdt.tuCad.${id}`) === "1"; } catch { return FAST; } }), [rivedi, setRivedi] = useState(false), apiRef = useRef<SceneApi | null>(null);
+  const [caduta, setCaduta] = useState(() => { try { return FAST || localStorage.getItem(`gdt.tuCad.${id}`) === "1"; } catch { return FAST; } }), [rivedi, setRivedi] = useState(false), [classOn, setClassOn] = useState(false), apiRef = useRef<SceneApi | null>(null);
   const [chiave, setChiave] = useState<string | null>(null), [push, setPush] = useState<"idle" | "busy" | "ok" | "negato" | "errore">(() => (pushAttivo(id) ? "ok" : "idle")), { sound } = useAudio(), [festa, setFesta] = useState(false), [avviso, setAvviso] = useState(false), [nickSt, setNickSt] = useState<null | { ok: boolean; testo: string }>(null), [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
   const carica = useCallback(() => vediTorre(id, admin).then((x) => { setV(x); setNf(false); }).catch((e: { code?: string }) => { if (e?.code === "NON_TROVATA") setNf(true); else setErrore(erroreTorre(e)); }), [id, admin]);
   useEffect(() => { void carica(); }, [carica]);
@@ -110,6 +142,7 @@ export default function TorreUtente({ id }: { id: string }) {
         <PhrasePill phrase={frasePill(v)} megaName="" />
         <div className="bsp" />
         <BSheet title={titolo} sub={chiusa && v.scadeDati ? t("tu.ris.scade", { t: tempo(v.scadeDati - now) }) : vota ? t(v.semplice ? "tu.vota.x.s" : "tu.vota.x") : v.autore ? (v.numVoti !== null ? t("tu.aut.x", { n: v.numVoti }) : t(v.votato ? "tu.aut.xp" : "tu.aut.x0")) : t("tu.dopo.x", { t: tempo(restoMs) })}>
+          {vota && !v.semplice && <Regole />}
           {vota && <Btn kind="red" disabled={!sel || busy} onClick={() => void ok(async () => { await votaTorre(id, sel); sfx.stamp(sound); try { navigator.vibrate?.(40); } catch { /* niente */ } if (FAST) setAvviso(true); else { setFesta(true); setTimeout(() => { setFesta(false); setAvviso(true); }, 1500); } })} testId="tu-conferma">{t("tu.vota.ok")}<small>{t("tu.vota.nota")}</small></Btn>}
           {!vota && !chiusa && !v.autore && <>
             {!v.semplice && <div className="tu-nick"><input value={nick || v.mioNick || ""} maxLength={20} onChange={(e) => { setNick(e.target.value); setNickSt(null); }} className={nickSt ? (nickSt.ok ? "ok" : "no") : ""} placeholder={ts("tu.nick.ph")} aria-label={ts("tu.nick.ph")} data-testid="tu-nick" />
@@ -119,13 +152,14 @@ export default function TorreUtente({ id }: { id: string }) {
             <Row><Btn kind="pap" onClick={ics} style={{ fontSize: 14, padding: "8px 4px" }} testId="tu-ics">{t("tu.ricorda")}</Btn><Btn kind="pap" onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
           </>}
           {chiusa && r && <>
-            {es && <Verdetto es={es} />}
+            {es && <Verdetto es={es} r={r} />}
             <div className="tu-ris" data-testid="tu-ris"><b>{r.cadono.length ? t("tu.ris.cade", { c: r.cadono.join(", "), p: Math.max(...r.percento) }) : t("tu.ris.nessuna")}</b>
               {r.semplice ? <span>{t("tu.ris.indovinato", { p: r.indovinato })}{r.totale !== null ? ` · ${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>
-                : <span>{t("tu.ris.seg", { s: ts(`lui.e.${r.effetto ?? "nulli"}` as TestoKey), p: r.posSegnalino ?? 0, ok: ts(r.segnalinoCaduta === (r.effetto === "cade") ? "tu.ris.si" : "tu.ris.no") })}{r.totale !== null ? ` · ${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>}</div>
+                : <span>{es ? "" : t("tu.ris.seg", { s: ts(`lui.e.${r.effetto ?? "nulli"}` as TestoKey), p: r.posSegnalino ?? 0, ok: ts(r.segnalinoCaduta === (r.effetto === "cade") ? "tu.ris.si" : "tu.ris.no") })}{r.totale !== null ? `${es ? "" : " · "}${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>}</div>
             {r.semplice
               ? <ul className="tu-bars" data-testid="tu-bars">{r.percento.map((p, i) => <li key={i} className={r.cadono.includes(i + 1) ? "fall" : ""}><i>{i + 1}</i><u><s style={{ width: `${p}%` }} /></u><b>{p}%</b></li>)}</ul>
-              : <ol className="tu-class" data-testid="tu-class">{r.classifica.slice(0, 8).map((x) => <li key={x.ordine} className={x.tu ? "tu" : ""}><i>{x.ordine}</i><span>{x.nick}{x.tu ? ` ${ts("tu.tu")}` : ""}</span><b>{x.punti}</b></li>)}{!r.classifica.length && <li className="vuota">{t("tu.ris.nessuno")}</li>}</ol>}
+              : <>{(!es || classOn) && <ol className="tu-class" data-testid="tu-class">{r.classifica.slice(0, 8).map((x) => <li key={x.ordine} className={x.tu ? "tu" : ""}><i>{x.ordine}</i><span>{x.nick}{x.tu ? ` ${ts("tu.tu")}` : ""}</span><b>{x.punti}</b></li>)}{!r.classifica.length && <li className="vuota">{t("tu.ris.nessuno")}</li>}</ol>}
+                {es && <button type="button" className="linkbtn" onClick={() => setClassOn((x) => !x)} data-testid="tu-class-toggle">{t(classOn ? "tu.class.nascondi" : "tu.class.mostra")}</button>}</>}
             <Row><Btn kind="pap" onClick={() => void condividi(typeof navigator.share === "function" ? "sys" : "copia")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.condividi")}</Btn><Btn onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
             {r.cadono.length > 0 && !FAST && <button type="button" className="linkbtn" onClick={() => setRivedi(true)} data-testid="tu-rivedi">{t("tu.rivedi")}</button>}
           </>}

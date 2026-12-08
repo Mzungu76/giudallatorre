@@ -1606,7 +1606,7 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .tu-pct{position:absolute;z-index:95;transform:translateX(-50%);background:#fff;color:#13224a;border:2px solid #13224a;box-shadow:1px 2px 0 #13224a;padding:1px 6px;font:400 15px/1.15 Anton;pointer-events:none;min-width:42px;text-align:center;border-radius:6px}.tu-pct.fall{background:#e8362b;color:#fff}
 .tu-nick{display:flex;gap:8px}.tu-nick input{flex:1;min-width:0;border:3px solid #13224a;background:#fff;padding:8px 10px;font:800 15px Nunito;color:#13224a}
 .tu-ris{display:flex;flex-direction:column;gap:2px;font:800 13px/1.3 Nunito}.tu-ris b{font:400 17px/1.1 Anton;text-transform:uppercase;color:#e8362b}
-.tu-class{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:150px;overflow-y:auto}
+.tu-class{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:96px;overflow-y:auto}
 .tu-class li{display:flex;gap:8px;align-items:center;border:3px solid #13224a;background:#fff;padding:3px 9px;font:800 14px Nunito}.tu-class li.tu{background:#ffe9a0}.tu-class li i{font:400 15px Anton;font-style:normal;width:20px}.tu-class li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tu-class li b{font:400 18px Anton}.tu-class li.vuota{opacity:.7}
 .tn-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tn-chips::-webkit-scrollbar{display:none}
 .tn-chips button{flex:none;border:3px solid #13224a;border-radius:99px;background:#fff7e0;box-shadow:0 3px 0 #13224a;padding:6px 14px;font:400 16px/1 Anton;text-transform:uppercase;color:#13224a;cursor:pointer;white-space:nowrap}.tn-chips button.on{background:#ffc72c}
@@ -1786,3 +1786,23 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .tu-verd.perso{background:#ffd9d4}.tu-verd.perso b{color:#e8362b}
 .tu-verd.neutro{background:#fff3c4}
 .tu-verd small{font:700 11px Nunito;opacity:.8}
+
+/* Con Lui!: regole prima del voto e scontrino dei punti */
+.tu-tk{display:inline-block;flex:none;line-height:0}.tu-tk>*{display:block}
+.tu-reg{display:grid;gap:6px}
+.tu-reg-base{display:flex;align-items:center;gap:8px;font:800 12px Nunito}.tu-reg-base b{font:400 18px Anton;color:#1b8a48}
+.tu-reg-lui{border:3px dashed #e8362b;border-radius:12px;background:#fff;padding:6px 8px;display:grid;gap:5px}
+.tu-reg-h{display:flex;align-items:center;gap:8px}.tu-reg-h b{display:block;font:400 15px/1.1 Anton;text-transform:uppercase;color:#e8362b}.tu-reg-h small{display:block;font:800 11px/1.2 Nunito}
+.tu-reg-3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tu-reg-3>div{display:grid;justify-items:center;gap:1px;text-align:center;font:800 10px/1.15 Nunito;background:#fff6dd;border:2px solid #13224a;border-radius:8px;padding:4px 2px}
+.tu-reg-3 b{font:400 17px Anton}.tu-reg-cade b,.tu-reg-noncade b{color:#1b8a48}.tu-reg-nulli b{color:#e8362b}
+.tu-reg-rischio{font:800 11px/1.25 Nunito;text-align:center}
+.tu-sc{display:grid;gap:4px;font:800 13px Nunito}
+.tu-sc-r{display:flex;align-items:center;gap:8px;padding:3px 8px;background:#fff;border:2px solid #13224a;border-radius:8px}.tu-sc-r span{flex:1;min-width:0}
+.tu-sc-r em{font:400 17px Anton;font-style:normal;color:#1b8a48}.tu-sc-r.zero{opacity:.6}.tu-sc-r.zero em{color:#13224a}
+.tu-sc-r.tot{background:#ffe9a0}.tu-sc-r.tot em{color:#13224a;font-size:20px}
+.tu-sc-lui{border:3px dashed #13224a;border-radius:10px;padding:5px;display:grid;gap:4px;background:#fff6dd}
+.tu-sc-h{display:flex;align-items:center;gap:8px}.tu-sc-h span{flex:1}.tu-sc-h b{display:block;font:400 14px/1.1 Anton;text-transform:uppercase}.tu-sc-h small{display:block;font:800 11px/1.2 Nunito}
+.tu-sc-h i{font:400 14px Anton;font-style:normal;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:2px solid #13224a;background:#c9f2d6;color:#1b8a48}
+.tu-sc-lui.bluff .tu-sc-h i{background:#ffd9d4;color:#e8362b}.tu-sc-lui.annulla .tu-sc-h i{background:#e7e1cf;color:#3b3f4a}
+.tu-sc-h b{white-space:nowrap}.tu-sc-lui{padding:4px 5px;gap:3px}.tu-sc-r{padding:2px 8px}.tu-verd{padding:5px 10px}
