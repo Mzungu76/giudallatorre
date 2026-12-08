@@ -1,5 +1,5 @@
 {
- "versione": 123,
+ "versione": 124,
  "aggiornato": "2026-12-08",
  "testi": {
   "intro.aria": {
@@ -5349,35 +5349,19 @@
    "s": "Torri degli utenti"
   },
   "tu.reg.x": {
-   "t": "Ha puntato su una carta e può anche bluffare",
-   "s": "Torri degli utenti"
-  },
-  "tu.reg.cade.p": {
-   "t": "+4",
+   "t": "Sul retro del segnalino ci possono essere una di queste scommesse",
    "s": "Torri degli utenti"
   },
   "tu.reg.cade.x": {
-   "t": "dice CADE e cade",
-   "s": "Torri degli utenti"
-  },
-  "tu.reg.noncade.p": {
-   "t": "+2",
+   "t": "Fai 4 punti se cade questo personaggio",
    "s": "Torri degli utenti"
   },
   "tu.reg.noncade.x": {
-   "t": "dice NON CADE e resta",
-   "s": "Torri degli utenti"
-  },
-  "tu.reg.nulli.p": {
-   "t": "0",
+   "t": "Fai 2 punti se NON cade questo personaggio",
    "s": "Torri degli utenti"
   },
   "tu.reg.nulli.x": {
-   "t": "NULLI: voti annullati",
-   "s": "Torri degli utenti"
-  },
-  "tu.reg.rischio": {
-   "t": "Voti la carta col segnalino? Rischi: punti o niente.",
+   "t": "Il tuo voto viene eliminato e fai 0 punti",
    "s": "Torri degli utenti"
   },
   "tu.sc.carta.si": {

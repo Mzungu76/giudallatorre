@@ -1806,3 +1806,4 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .tu-sc-h i{font:400 14px Anton;font-style:normal;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:2px solid #13224a;background:#c9f2d6;color:#1b8a48}
 .tu-sc-lui.bluff .tu-sc-h i{background:#ffd9d4;color:#e8362b}.tu-sc-lui.annulla .tu-sc-h i{background:#e7e1cf;color:#3b3f4a}
 .tu-sc-h b{white-space:nowrap}.tu-sc-lui{padding:4px 5px;gap:3px}.tu-sc-r{padding:2px 8px}.tu-verd{padding:5px 10px}
+.tu-reg-3>div{font:800 12px/1.2 Nunito;gap:4px;padding:6px 3px}.tu-reg-3 .tu-tk{margin-bottom:2px}

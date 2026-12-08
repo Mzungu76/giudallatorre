@@ -37,9 +37,8 @@ function Regole() {
       <div className="tu-reg-lui">
         <div className="tu-reg-h">{tok(null, 34)}<span><b>{t("tu.reg.t")}</b><small>{t("tu.reg.x")}</small></span></div>
         <div className="tu-reg-3">
-          {(["cade", "noncade", "nulli"] as const).map((e) => <div key={e} className={`tu-reg-${e}`}>{tok(e, 30)}<b>{ts(`tu.reg.${e}.p` as TestoKey)}</b><span>{ts(`tu.reg.${e}.x` as TestoKey)}</span></div>)}
+          {(["cade", "noncade", "nulli"] as const).map((e) => <div key={e} className={`tu-reg-${e}`}>{tok(e, 50)}<span>{ts(`tu.reg.${e}.x` as TestoKey)}</span></div>)}
         </div>
-        <small className="tu-reg-rischio">{t("tu.reg.rischio")}</small>
       </div>
     </div>
   );
