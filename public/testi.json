@@ -1,5 +1,5 @@
 {
- "versione": 127,
+ "versione": 128,
  "aggiornato": "2026-12-08",
  "testi": {
   "intro.aria": {
@@ -4753,7 +4753,7 @@
    "s": "Torri degli utenti"
   },
   "tu.nick.ph": {
-   "t": "Il tuo nome in classifica (facoltativo)",
+   "t": "Il tuo nome in classifica",
    "s": "Torri degli utenti"
   },
   "tu.nick.salva": {
@@ -5459,6 +5459,22 @@
   "tu.v.vince.p1": {
    "t": "Con 1 punto",
    "s": "Torri degli utenti"
+  },
+  "tu.zoom.nick.ph": {
+   "t": "Il tuo nome in classifica",
+   "s": "Torri degli utenti"
+  },
+  "tu.zoom.nick.x": {
+   "t": "Con Lui! serve un nome: comparirai in classifica.",
+   "s": "Torri degli utenti"
+  },
+  "tu.err.NICK_RICHIESTO": {
+   "t": "Scrivi un nome per la classifica (non «Anonimo»).",
+   "s": "Torri degli utenti: errori"
+  },
+  "tu.err.NICK_USATO": {
+   "t": "Questo nome c'è già: scegline un altro.",
+   "s": "Torri degli utenti: errori"
   }
  }
 }
