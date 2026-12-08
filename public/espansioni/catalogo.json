@@ -1,7 +1,915 @@
 {
- "versione": 11,
- "aggiornato": "2026-11-29",
+ "versione": 12,
+ "aggiornato": "2026-12-08",
  "mazzi": [
+  {
+   "id": "nataleintorr",
+   "nome": "Natale in Torre",
+   "colore": "#e8362b",
+   "prezzo": "€ 2,99",
+   "stato": "vendita",
+   "novita": true,
+   "descrizione": "Abbiamo raccattato tutto il Natale possibile.",
+   "personaggi": 45,
+   "frasi": 18,
+   "anteprima": 6,
+   "scatola": [
+    2,
+    33,
+    1
+   ],
+   "esempio": "Oggi sale sulla torre chi dice che quest'anno niente regali e poi se li aspetta tutti.",
+   "cartella": "/espansioni/nataleintorr/",
+   "carte": 45,
+   "frasiMegafono": [
+    {
+     "id": "NATALEINTORR-01",
+     "testo": "chi sostiene che il Natale era meglio quando era piccolo lui.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-02",
+     "testo": "i più generosi solo quando c'è qualcuno a guardare.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-03",
+     "testo": "quelli che regalano ciò che hanno ricevuto l'anno prima.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-04",
+     "testo": "chi sarebbe il peggior cognato al pranzo di Natale.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-05",
+     "testo": "i più sorridenti davanti ai parenti, i più cattivi appena escono.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-06",
+     "testo": "quelli che a dicembre iniziano a cercare i regali il 24.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-07",
+     "testo": "chi dice che quest'anno niente regali e poi se li aspetta tutti.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-08",
+     "testo": "i più affettuosi solo quando c'è da mangiare gratis.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-09",
+     "testo": "chi lasceresti a cucinare il pranzo di Natale per venti persone.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-10",
+     "testo": "i più perfezionisti nel fare l'albero e nel criticare chi lo tocca.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-11",
+     "testo": "quelli che a tombola barano senza nemmeno nascondersi.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-12",
+     "testo": "chi sostiene che il panettone con l'uvetta sia un crimine.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-13",
+     "testo": "i più puntuali con gli auguri, ma solo con un messaggio copiato.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-14",
+     "testo": "chi sarebbe il peggior compagno per cercare parcheggio il 23 dicembre.",
+     "verbo": "sale",
+     "famiglia": "confronto",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-15",
+     "testo": "i più entusiasti delle luci natalizie e i più lenti a toglierle.",
+     "verbo": "salgono",
+     "famiglia": "etichetta",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-16",
+     "testo": "quelli che si lamentano del Natale e poi organizzano tutto loro.",
+     "verbo": "salgono",
+     "famiglia": "collettivo",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-17",
+     "testo": "chi sostiene di odiare le feste e poi canta tutte le canzoni.",
+     "verbo": "sale",
+     "famiglia": "convinzione",
+     "eta": "14+"
+    },
+    {
+     "id": "NATALEINTORR-18",
+     "testo": "i più altruisti finché non devono dividere l'ultima fetta di torrone.",
+     "verbo": "salgono",
+     "famiglia": "ribaltato",
+     "eta": "14+"
+    }
+   ],
+   "etichette": {
+    "carte": [
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "festaiolo": 2,
+       "religioso": 2
+      },
+      "temi": {
+       "religione": 3,
+       "feste": 3,
+       "vanita": 2,
+       "bambini": 2,
+       "famiglia": 1,
+       "spettacolo": 1
+      },
+      "aspetto": [
+       "sandali"
+      ]
+     },
+     {
+      "tipi": {
+       "romantico": 3,
+       "religioso": 2,
+       "ingenuo": 1
+      },
+      "temi": {
+       "amore": 3,
+       "religione": 2,
+       "famiglia": 1,
+       "feste": 1
+      },
+      "aspetto": [
+       "sandali"
+      ]
+     },
+     {
+      "tipi": {
+       "rabbioso": 3,
+       "testardo": 2,
+       "arrogante": 1
+      },
+      "temi": {
+       "rabbia": 3,
+       "casa": 2,
+       "lavoro": 2,
+       "religione": 1,
+       "famiglia": 1,
+       "natale": 2
+      },
+      "aspetto": [
+       "sandali"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "avaro": 1,
+       "egoista": 1
+      },
+      "temi": {
+       "soldi": 3,
+       "vanita": 2,
+       "feste": 2,
+       "gioco": 1
+      },
+      "aspetto": [
+       "occhiali",
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "religioso": 3,
+       "vanitoso": 1,
+       "eccentrico": 1
+      },
+      "temi": {
+       "religione": 3,
+       "vecchiaia": 2,
+       "feste": 2,
+       "vanita": 1,
+       "superstizione": 1
+      },
+      "ruoli": [
+       "religioso"
+      ],
+      "aspetto": [
+       "abito_elegante",
+       "fascia_corona"
+      ]
+     },
+     {
+      "tipi": {
+       "festaiolo": 2,
+       "vanitoso": 1,
+       "eccentrico": 1
+      },
+      "temi": {
+       "feste": 3,
+       "viaggio": 1,
+       "vanita": 1,
+       "soldi": 1
+      },
+      "aspetto": [
+       "abito_elegante"
+      ]
+     },
+     {
+      "tipi": {
+       "religioso": 2,
+       "vanitoso": 2,
+       "chiacchierone": 1
+      },
+      "temi": {
+       "religione": 3,
+       "musica": 2,
+       "feste": 2,
+       "vanita": 1
+      },
+      "ruoli": [
+       "musicista"
+      ],
+      "aspetto": [
+       "occhiali",
+       "sandali"
+      ]
+     },
+     {
+      "tipi": {
+       "eccentrico": 1,
+       "pigro": 1
+      },
+      "temi": {
+       "natura": 3,
+       "animali": 3,
+       "feste": 1,
+       "viaggio": 1
+      },
+      "aspetto": [
+       "berretto"
+      ]
+     },
+     {
+      "tipi": {
+       "festaiolo": 3,
+       "vanitoso": 2,
+       "eccentrico": 2
+      },
+      "temi": {
+       "feste": 3,
+       "spettacolo": 2,
+       "vanita": 2,
+       "moda": 1,
+       "musica": 1
+      },
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "mangione": 3,
+       "pigro": 1,
+       "festaiolo": 1
+      },
+      "temi": {
+       "cibo": 3,
+       "alcol": 2,
+       "feste": 2,
+       "salute": 1,
+       "pigrizia": 1
+      }
+     },
+     {
+      "tipi": {
+       "testardo": 2,
+       "rabbioso": 3,
+       "chiacchierone": 1
+      },
+      "temi": {
+       "gioco": 3,
+       "vecchiaia": 3,
+       "feste": 2,
+       "rabbia": 2,
+       "soldi": 1,
+       "vanita": 1
+      },
+      "aspetto": [
+       "occhiali",
+       "catena_oro"
+      ]
+     },
+     {
+      "tipi": {
+       "egoista": 3,
+       "testardo": 2,
+       "rabbioso": 2
+      },
+      "temi": {
+       "rabbia": 3,
+       "feste": 2,
+       "famiglia": 1,
+       "caos": 2,
+       "soldi": 1
+      }
+     },
+     {
+      "tipi": {
+       "goffo": 3,
+       "ansioso": 2,
+       "drammatico": 1
+      },
+      "temi": {
+       "caos": 3,
+       "feste": 3,
+       "casa": 2,
+       "animali": 2,
+       "imbarazzo": 1,
+       "famiglia": 1
+      },
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "rabbioso": 3,
+       "ansioso": 2,
+       "impulsivo": 1
+      },
+      "temi": {
+       "mezzi": 3,
+       "rabbia": 3,
+       "caos": 2,
+       "viaggio": 1,
+       "feste": 1
+      },
+      "aspetto": [
+       "berretto"
+      ]
+     },
+     {
+      "tipi": {
+       "goffo": 3,
+       "drammatico": 2,
+       "ansioso": 1
+      },
+      "temi": {
+       "cibo": 3,
+       "caos": 3,
+       "imbarazzo": 2,
+       "casa": 2,
+       "feste": 2,
+       "famiglia": 1
+      },
+      "ruoli": [
+       "cuoco"
+      ]
+     },
+     {
+      "tipi": {
+       "genitore": 2,
+       "drammatico": 2,
+       "chiacchierone": 1
+      },
+      "temi": {
+       "famiglia": 3,
+       "feste": 2,
+       "viaggio": 2,
+       "vecchiaia": 1,
+       "bambini": 1,
+       "imbarazzo": 1
+      },
+      "ruoli": [
+       "turista"
+      ],
+      "aspetto": [
+       "occhiali",
+       "berretto",
+       "sciarpa"
+      ]
+     },
+     {
+      "tipi": {
+       "egoista": 3,
+       "testardo": 2,
+       "rabbioso": 3
+      },
+      "temi": {
+       "cibo": 3,
+       "rabbia": 3,
+       "feste": 2,
+       "amicizia": 1,
+       "famiglia": 1
+      },
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "goffo": 3,
+       "impulsivo": 2,
+       "coraggioso": 1
+      },
+      "temi": {
+       "caos": 3,
+       "feste": 3,
+       "imbarazzo": 2,
+       "coraggio": 2,
+       "fumo": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "mangione": 2,
+       "festaiolo": 1
+      },
+      "temi": {
+       "cibo": 3,
+       "feste": 3,
+       "vanita": 1,
+       "spettacolo": 1
+      },
+      "ruoli": [
+       "cuoco"
+      ],
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "furbo": 1,
+       "festaiolo": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "cibo": 3,
+       "feste": 2,
+       "spettacolo": 1
+      }
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "furbo": 1,
+       "mangione": 1
+      },
+      "temi": {
+       "cibo": 3,
+       "feste": 2,
+       "vanita": 2,
+       "moda": 1
+      },
+      "aspetto": [
+       "sciarpa"
+      ]
+     },
+     {
+      "tipi": {
+       "festaiolo": 2,
+       "eccentrico": 2,
+       "dispettoso": 1
+      },
+      "temi": {
+       "feste": 3,
+       "notte": 1,
+       "casa": 1,
+       "moda": 1
+      }
+     },
+     {
+      "tipi": {
+       "eccentrico": 2,
+       "cinico": 2,
+       "codardo": 1
+      },
+      "temi": {
+       "feste": 3,
+       "segreti": 2,
+       "bugie": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "religioso": 3,
+       "genitore": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "religione": 3,
+       "famiglia": 3,
+       "bambini": 2,
+       "feste": 3,
+       "natura": 1,
+       "superstizione": 1
+      }
+     },
+     {
+      "tipi": {
+       "festaiolo": 3,
+       "vanitoso": 1,
+       "eccentrico": 1
+      },
+      "temi": {
+       "feste": 3,
+       "famiglia": 1,
+       "vanita": 1,
+       "cibo": 1
+      }
+     },
+     {
+      "tipi": {
+       "rabbioso": 3,
+       "goffo": 2,
+       "drammatico": 1
+      },
+      "temi": {
+       "caos": 3,
+       "feste": 2,
+       "casa": 2,
+       "rabbia": 2,
+       "imbarazzo": 1,
+       "tecnologia": 1
+      }
+     },
+     {
+      "tipi": {
+       "festaiolo": 3,
+       "eccentrico": 2,
+       "chiacchierone": 1
+      },
+      "temi": {
+       "feste": 3,
+       "cibo": 1,
+       "gioco": 1,
+       "spettacolo": 1
+      }
+     },
+     {
+      "tipi": {
+       "festaiolo": 3,
+       "chiacchierone": 2,
+       "mangione": 1
+      },
+      "temi": {
+       "feste": 3,
+       "famiglia": 1,
+       "bambini": 2,
+       "amicizia": 1,
+       "cibo": 1,
+       "soldi": 1
+      },
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "eccentrico": 2,
+       "ingenuo": 1,
+       "chiacchierone": 1
+      },
+      "temi": {
+       "feste": 3,
+       "vecchiaia": 3,
+       "superstizione": 2,
+       "casa": 1,
+       "famiglia": 1,
+       "bambini": 1
+      },
+      "ruoli": [
+       "mago"
+      ],
+      "aspetto": [
+       "occhiali",
+       "sciarpa"
+      ]
+     },
+     {
+      "tipi": {
+       "religioso": 3,
+       "moralista": 1
+      },
+      "temi": {
+       "religione": 3,
+       "feste": 2,
+       "famiglia": 1,
+       "bambini": 1,
+       "vecchiaia": 1
+      },
+      "ruoli": [
+       "religioso"
+      ],
+      "aspetto": [
+       "occhiali",
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "genitore": 3,
+       "chiacchierone": 1,
+       "festaiolo": 1
+      },
+      "temi": {
+       "feste": 3,
+       "famiglia": 2,
+       "cibo": 2,
+       "casa": 2,
+       "bambini": 1,
+       "amore": 1
+      },
+      "ruoli": [
+       "genitore"
+      ],
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "festaiolo": 3,
+       "eccentrico": 2,
+       "ingenuo": 1
+      },
+      "temi": {
+       "feste": 3,
+       "vanita": 1,
+       "spettacolo": 1,
+       "moda": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "festaiolo": 3,
+       "eccentrico": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "feste": 3,
+       "imbarazzo": 2,
+       "vanita": 2,
+       "spettacolo": 1,
+       "casa": 1,
+       "famiglia": 1
+      },
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "festaiolo": 3,
+       "vanitoso": 1,
+       "chiacchierone": 1
+      },
+      "temi": {
+       "feste": 3,
+       "natura": 1,
+       "vanita": 1,
+       "cibo": 1
+      },
+      "aspetto": [
+       "sciarpa"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 3,
+       "arrogante": 2,
+       "coraggioso": 1
+      },
+      "temi": {
+       "vanita": 3,
+       "feste": 2,
+       "spettacolo": 1,
+       "moda": 1
+      },
+      "aspetto": [
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "mangione": 3,
+       "festaiolo": 2,
+       "vanitoso": 1
+      },
+      "temi": {
+       "cibo": 3,
+       "feste": 3,
+       "vanita": 1,
+       "imbarazzo": 1
+      }
+     },
+     {
+      "tipi": {
+       "eccentrico": 3,
+       "festaiolo": 1,
+       "pigro": 1
+      },
+      "temi": {
+       "animali": 3,
+       "feste": 2,
+       "imbarazzo": 1,
+       "natura": 2,
+       "cibo": 1
+      }
+     },
+     {
+      "tipi": {
+       "pigro": 2,
+       "cinico": 2,
+       "goffo": 1
+      },
+      "temi": {
+       "pigrizia": 2,
+       "natura": 1,
+       "animali": 1,
+       "feste": 1,
+       "imbarazzo": 2,
+       "lavoro": 1
+      },
+      "aspetto": [
+       "occhiali"
+      ]
+     },
+     {
+      "tipi": {
+       "ingenuo": 2,
+       "eccentrico": 1
+      },
+      "temi": {
+       "animali": 3,
+       "natura": 3,
+       "religione": 2,
+       "feste": 1,
+       "amicizia": 1
+      },
+      "aspetto": [
+       "sandali"
+      ]
+     },
+     {
+      "tipi": {
+       "vanitoso": 2,
+       "coraggioso": 1,
+       "festaiolo": 1
+      },
+      "temi": {
+       "vanita": 2,
+       "natura": 1,
+       "cibo": 2,
+       "feste": 1,
+       "animali": 1
+      },
+      "aspetto": [
+       "berretto",
+       "divisa"
+      ]
+     },
+     {
+      "tipi": {
+       "mangione": 2,
+       "chiacchierone": 1,
+       "vanitoso": 1
+      },
+      "temi": {
+       "cibo": 3,
+       "lavoro": 2,
+       "feste": 1,
+       "casa": 1
+      },
+      "ruoli": [
+       "cuoco"
+      ],
+      "aspetto": [
+       "divisa",
+       "sciarpa"
+      ]
+     },
+     {
+      "tipi": {
+       "chiacchierone": 2,
+       "festaiolo": 1,
+       "genitore": 1
+      },
+      "temi": {
+       "casa": 3,
+       "feste": 1,
+       "famiglia": 1,
+       "ambiente": 1,
+       "pettegolezzo": 1
+      },
+      "aspetto": [
+       "sciarpa"
+      ]
+     },
+     {
+      "tipi": {
+       "artista": 3,
+       "festaiolo": 1,
+       "eccentrico": 1
+      },
+      "temi": {
+       "musica": 3,
+       "feste": 2,
+       "spettacolo": 1,
+       "arte": 1
+      },
+      "ruoli": [
+       "musicista"
+      ]
+     },
+     {
+      "tipi": {
+       "drammatico": 2,
+       "furbo": 1,
+       "avaro": 1
+      },
+      "temi": {
+       "soldi": 3,
+       "vecchiaia": 1,
+       "imbarazzo": 1,
+       "famiglia": 1
+      },
+      "aspetto": [
+       "berretto",
+       "sandali"
+      ]
+     },
+     {
+      "tipi": {
+       "pignolo": 3,
+       "arrogante": 2,
+       "ambizioso": 2
+      },
+      "temi": {
+       "lavoro": 2,
+       "carriera": 1,
+       "fiducia": 1,
+       "vanita": 1
+      },
+      "ruoli": [
+       "politico",
+       "manager"
+      ],
+      "aspetto": [
+       "sandali"
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "italians1",
    "nome": "Italians!",
