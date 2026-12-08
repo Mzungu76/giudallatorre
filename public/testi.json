@@ -1,5 +1,5 @@
 {
- "versione": 125,
+ "versione": 126,
  "aggiornato": "2026-12-08",
  "testi": {
   "intro.aria": {
@@ -5438,6 +5438,10 @@
   },
   "tu.reg.base2": {
    "t": "Fai 2 punti se indovini il personaggio che viene buttato giù dalla torre.",
+   "s": "Torri degli utenti"
+  },
+  "tu.v.punto": {
+   "t": "{p} punto · {n}° su {m}",
    "s": "Torri degli utenti"
   }
  }
