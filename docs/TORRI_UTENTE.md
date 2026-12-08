@@ -57,3 +57,4 @@ Regole nostre, nessun servizio esterno: `content/moderazione.json` (elenchi per 
 ## Regole di Con Lui! in pochi secondi
 - **Prima di votare** (solo Con Lui!): sopra «Conferma» un riquadro: «+2 qualunque carta se cade» e, tratteggiato in rosso, «LUI! = la scommessa del creatore» (ha puntato su una carta e può bluffare) con tre tessere: CADE +4, NON CADE +2, NULLI voti annullati, e «Voti la carta col segnalino? Rischi: punti o niente.» (`Regole` in `TorreUtente.tsx`).
 - **Nei risultati**: «scontrino» dei punti con la scommessa scoperta: «Puntava: CADE sulla carta N» e il timbro **Ci ha preso! / Bluff! / Voti annullati**, poi se l'hai votata. La classifica sta dietro «Vedi la classifica» per non coprire le carte. Mockup: `mockups/torre-lui-regole-veloci.html`.
+- La scheda «Come funziona» si apre da sola solo per la torre **semplice**; con Lui! non si apre (basta il riquadro delle regole sopra il voto) e resta dietro il tasto «i».

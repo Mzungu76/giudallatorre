@@ -89,8 +89,8 @@ export default function TorreUtente({ id }: { id: string }) {
   const iosDaInstallare = chiave !== null && isIOS() && !isStandalone(), pushPossibile = chiave !== null && pushSupportato() && !iosDaInstallare;
   const attiva = async () => { if (!chiave || push === "busy") return; setPush("busy"); const r = await attivaPush(id, chiave); setPush(r); if (r === "ok") { toast(ts("tu.push.fatto")); try { navigator.vibrate?.(30); } catch { /* niente */ } } else toast(ts(r === "negato" ? "tu.push.negato" : "tu.push.errore")); };
   const chiudiInfo = () => { setInfo(false); try { localStorage.setItem("gdt.tuInfo", "1"); } catch { /* niente */ } };
-  // la prima volta, a chi arriva da un link, la spiegazione si apre da sola (dopo la conferma dell'età)
-  useEffect(() => { if (!v || v.autore || v.stato !== "aperta" || v.mioVoto != null || (v.eta >= 14 && eta < v.eta)) return; try { if (!localStorage.getItem("gdt.tuInfo")) setInfo(true); } catch { /* niente */ } }, [v?.id, eta]); // eslint-disable-line react-hooks/exhaustive-deps
+  // la prima volta, a chi arriva da un link a una torre semplice, la spiegazione si apre da sola (con Lui! basta il riquadro delle regole sopra il voto) (dopo la conferma dell'età)
+  useEffect(() => { if (!v || !v.semplice || v.autore || v.stato !== "aperta" || v.mioVoto != null || (v.eta >= 14 && eta < v.eta)) return; try { if (!localStorage.getItem("gdt.tuInfo")) setInfo(true); } catch { /* niente */ } }, [v?.id, eta]); // eslint-disable-line react-hooks/exhaustive-deps
   const toast = (s: string) => setMsg(s);
   const fallita = (e: unknown) => toast(erroreTorre(e));
   const ok = async (f: () => Promise<unknown>) => { if (busy) return; setBusy(true); try { await f(); await carica(); } catch (e) { fallita(e); } setBusy(false); };
