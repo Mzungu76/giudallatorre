@@ -30,12 +30,15 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
   const j = (await r.json().catch(() => ({}))) as { error?: string } & T; if (!r.ok) throw new TorreApiErr(j.error ?? "SERVER", r.status); return j;
 }
 export const erroreTorre = (e: unknown) => { const c = e instanceof TorreApiErr ? e.code : "altro"; return ts((TESTI_ERR.includes(c) ? `tu.err.${c}` : "tu.err.altro") as TestoKey); };
-const TESTI_ERR = ["CARTE", "CARTA_NON_VALIDA", "FRASE", "FRASE_VIETATA", "FRASE_ETA", "NOME_PERSONA", "SEGNALINO", "VOTO", "DURATA", "NON_TROVATA", "CHIUSA", "GIA_VOTATO", "NICK", "NON_AUTORE", "TARDI", "CONFERMA", "NON_AMMESSO", "RATE_LIMIT", "NETWORK", "PIENA"];
+const TESTI_ERR = ["CARTE", "CARTA_NON_VALIDA", "FRASE", "FRASE_VIETATA", "FRASE_ETA", "NOME_PERSONA", "SEGNALINO", "VOTO", "DURATA", "NON_TROVATA", "CHIUSA", "GIA_VOTATO", "NICK", "NICK_RICHIESTO", "NICK_USATO", "NON_AUTORE", "TARDI", "CONFERMA", "NON_AMMESSO", "RATE_LIMIT", "NETWORK", "PIENA"];
 
 export interface NuovaTorre { carte: string[]; frase: string; eta?: number; personaggioPubblico: boolean; segnalino: { pos: number; effetto: Effetto } | null; votoAutore: number; durata: "30m" | "1h" | "3h" | "12h" | "24h" | "3g" | "7g" }
 export const creaTorre = (b: NuovaTorre) => call<{ id: string; admin: string; chiude: number; eta: Eta }>("/api/torri", b);
 export const vediTorre = (id: string, admin?: string) => call<VistaTorre>(`/api/torri/${id}/view?d=${encodeURIComponent(dispositivo())}${admin ? `&a=${encodeURIComponent(admin)}` : ""}`);
-export const votaTorre = (id: string, pos: number) => call<{ ok: true }>(`/api/torri/${id}/vote`, { dev: dispositivo(), pos });
+export const votaTorre = (id: string, pos: number, nick?: string) => call<{ ok: true }>(`/api/torri/${id}/vote`, { dev: dispositivo(), pos, ...(nick !== undefined ? { nick } : {}) });
+/** Ultimo nome usato in classifica su questo dispositivo (si ripropone alla prossima torre). */
+export const nickSalvato = (): string => { try { return localStorage.getItem("gdt.nick") ?? ""; } catch { return ""; } };
+export const salvaNick = (n: string) => { try { localStorage.setItem("gdt.nick", n); } catch { /* niente */ } };
 export const nickTorre = (id: string, nick: string) => call<{ ok: true; nick: string }>(`/api/torri/${id}/nick`, { dev: dispositivo(), nick });
 export const annullaTorre = (id: string, admin: string) => call<{ ok: true }>(`/api/torri/${id}/cancel`, { admin });
 export const chiudiTorre = (id: string, admin: string, motivo: string, conferma: string) => call<{ ok: true }>(`/api/torri/${id}/close`, { admin, motivo, conferma });

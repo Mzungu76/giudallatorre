@@ -69,7 +69,7 @@ export class TowerPoll extends DurableObject<TorriEnv> {
         if (request.method === "GET") { if (!this.og || statoDi(d, now) === "annullata" || statoDi(d, now) === "nascosta") return new Response("not found", { status: 404 }); const bin = Uint8Array.from(atob(this.og), (c) => c.charCodeAt(0)); return new Response(bin, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=600" } }); }
         if (!adm) throw new TorreErrore("NON_AUTORE"); const img = String(b.img ?? ""); if (!/^[A-Za-z0-9+/=]+$/.test(img) || img.length > 330_000) throw new TorreErrore("NON_AMMESSO"); this.og = img; this.put("og", img); d.og = "1"; this.save(); return json({ ok: true });
       }
-      if (op === "vote") { if (!dev) throw new TorreErrore("VOTO"); if (adm) throw new TorreErrore("NON_AMMESSO"); vota(d, dev, Number(b.pos), now); this.save(); return json({ ok: true }); }
+      if (op === "vote") { if (!dev) throw new TorreErrore("VOTO"); if (adm) throw new TorreErrore("NON_AMMESSO"); vota(d, dev, Number(b.pos), now, b.nick === undefined ? undefined : String(b.nick)); this.save(); return json({ ok: true }); }
       if (op === "nick") { if (!dev) throw new TorreErrore("VOTO"); const n = nickname(d, dev, String(b.nick ?? "")); this.save(); return json({ ok: true, nick: n }); }
       if (op === "push") {
         if (!dev) throw new TorreErrore("VOTO"); if (!leggiChiave(this.env.VAPID_PRIVATE)) throw new TorreErrore("NON_AMMESSO"); if (statoDi(d, now) !== "aperta") throw new TorreErrore("CHIUSA");

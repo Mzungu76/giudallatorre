@@ -20,7 +20,7 @@ export interface TorreData {
   adminHash: string; voti: Voto[]; segnalazioni: string[]; /** L'immagine social sta in una riga a parte: qui solo un segno che c'è. */ og: string | null; chiusaPrima: { motivo: string; at: number } | null; annullata: boolean;
   /** Notifiche push alla chiusura: quante iscrizioni sono già state servite e se l'invio è finito. */ pushPos?: number; pushFine?: boolean;
 }
-export type Errore = "CARTE" | "CARTA_NON_VALIDA" | "FRASE" | "FRASE_VIETATA" | "FRASE_ETA" | "NOME_PERSONA" | "SEGNALINO" | "VOTO" | "DURATA" | "NON_TROVATA" | "CHIUSA" | "GIA_VOTATO" | "PIENA" | "NICK" | "NON_AUTORE" | "TARDI" | "CONFERMA" | "NON_AMMESSO" | "MODERAZIONE";
+export type Errore = "CARTE" | "CARTA_NON_VALIDA" | "FRASE" | "FRASE_VIETATA" | "FRASE_ETA" | "NOME_PERSONA" | "SEGNALINO" | "VOTO" | "DURATA" | "NON_TROVATA" | "CHIUSA" | "GIA_VOTATO" | "PIENA" | "NICK" | "NICK_RICHIESTO" | "NICK_USATO" | "NON_AUTORE" | "TARDI" | "CONFERMA" | "NON_AMMESSO" | "MODERAZIONE";
 export class TorreErrore extends Error { constructor(public codice: Errore, msg = codice) { super(msg); } }
 
 export interface Contesto { /** Carte valide (base + espansioni). */ cartaValida: (id: string) => boolean; /** Nomi di persone noti dei mazzi, per la moderazione. */ nomi?: ReadonlySet<string> }
@@ -96,16 +96,26 @@ export function vista(d: TorreData, now: number, dev?: string, admin?: boolean) 
   return { ...aperta, risultati: calcola(d, dev), scadeDati: scadenzaDati(d) };
 }
 
-export function vota(d: TorreData, dev: string, pos: number, now: number): void {
+const pulisciNick = (nick: unknown) => String(nick ?? "").normalize("NFKC").replace(/[\p{Cc}\p{Cf}]/gu, "").replace(/\s+/g, " ").trim().slice(0, LIMITI.maxNick);
+/** Con Lui! il nome in classifica è obbligatorio e unico (senza distinguere maiuscole), altrimenti non si capirebbe chi ha vinto; nella torre semplice non c'è classifica. */
+function verificaNick(d: TorreData, dev: string, n: string): void {
+  if (!n || n.toLowerCase() === "anonimo") throw new TorreErrore("NICK_RICHIESTO");
+  if (!nicknameAmmesso(n)) throw new TorreErrore("NICK");
+  if (d.voti.some((v) => v.dev !== dev && v.nick?.toLowerCase() === n.toLowerCase())) throw new TorreErrore("NICK_USATO");
+}
+export function vota(d: TorreData, dev: string, pos: number, now: number, nick?: string): void {
   if (statoDi(d, now) !== "aperta") throw new TorreErrore("CHIUSA");
   if (!Number.isInteger(pos) || pos < 1 || pos > d.carte.length) throw new TorreErrore("VOTO");
   if (d.voti.some((v) => v.dev === dev)) throw new TorreErrore("GIA_VOTATO");
   if (d.voti.length >= LIMITI.maxVoti) throw new TorreErrore("PIENA");
-  d.voti.push({ dev, pos, at: now, nick: null });
+  let n: string | null = null;
+  if (d.segnalino) { n = pulisciNick(nick); verificaNick(d, dev, n); }
+  d.voti.push({ dev, pos, at: now, nick: n });
 }
 export function nickname(d: TorreData, dev: string, nick: string): string {
   const v = d.voti.find((x) => x.dev === dev); if (!v) throw new TorreErrore("VOTO");
-  const n = String(nick ?? "").normalize("NFKC").replace(/[\p{Cc}\p{Cf}]/gu, "").replace(/\s+/g, " ").trim().slice(0, LIMITI.maxNick);
+  const n = pulisciNick(nick);
+  if (d.segnalino) { verificaNick(d, dev, n); v.nick = n; return n; }
   if (!n) { v.nick = null; return "Anonimo"; }
   if (!nicknameAmmesso(n)) throw new TorreErrore("NICK");
   v.nick = n; return n;

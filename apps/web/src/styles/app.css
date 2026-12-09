@@ -1809,3 +1809,6 @@ button.rs-pl{font:inherit;font-family:Anton,Impact,sans-serif;cursor:pointer;col
 .tu-reg-3>div{font:800 12px/1.2 Nunito;gap:4px;padding:6px 3px}.tu-reg-3 .tu-tk{margin-bottom:2px}
 .tu-reg-base{display:grid;gap:2px;font:800 13px/1.3 Nunito}.tu-reg-base span:last-child{font-weight:900}
 .tu-class.compatta{max-height:none;overflow:visible}.tu-class li.salto{margin-top:10px;position:relative}.tu-class li.salto::before{content:"⋮";position:absolute;left:14px;top:-13px;font:400 14px/1 Anton;color:#13224a}
+.tu-class li.vince{background:#c9f2d6}.tu-class li.vince.tu{background:#ffe9a0}
+.zoom .znome{display:grid;gap:3px;color:#fff;font:800 12px Nunito;text-align:center}.zoom .znome input{border:3px solid #13224a;border-radius:10px;padding:9px 10px;font:800 16px Nunito;text-align:center;color:#13224a;background:#fff}
+.zoom .znome input{width:100%;box-sizing:border-box}.zoom .zb{gap:8px}
