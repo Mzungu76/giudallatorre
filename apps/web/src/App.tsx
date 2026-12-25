@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAudio } from "./lib/audio.ts";
 import { music } from "./lib/music.ts";
+import AvvisoVersione from "./components/AvvisoVersione.tsx";
 import Home from "./screens/Home.tsx";
 import { CreateScreen, JoinScreen } from "./screens/Forms.tsx";
 import RoomScreen from "./screens/Room.tsx";
@@ -42,6 +43,10 @@ export default function App() {
   if (import.meta.env.DEV && location.pathname === "/__intervallo") return <MiniDemo />;
   if (import.meta.env.DEV && location.pathname === "/__finale") return <FinalDemo />;
   if (import.meta.env.DEV && location.pathname === "/__pareggio") return <TieDemo />;
+  // l'avviso di nuova versione non interrompe chi gioca o sta creando qualcosa
+  return <><Schermata route={route} /><AvvisoVersione fermo={!["home", "stats", "espansioni", "torreutente"].includes(route.name)} /></>;
+}
+function Schermata({ route }: { route: Route }) {
   switch (route.name) {
     case "sim": return <Simulator />;
     case "stats": return <Stats />;

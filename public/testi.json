@@ -1,5 +1,5 @@
 {
- "versione": 131,
+ "versione": 132,
  "aggiornato": "2026-12-25",
  "testi": {
   "intro.aria": {
@@ -5574,6 +5574,24 @@
   "tu.vota.x.p": {
    "t": "Tocca la carta che butteresti giù. Il voto resta segreto fino alla chiusura.",
    "s": "Torri degli utenti"
+  },
+  "ver.t": {
+   "t": "C'è una nuova versione!",
+   "s": "Avviso di aggiornamento",
+   "n": "Titolo dell'avviso"
+  },
+  "ver.x": {
+   "t": "Aggiorna per avere le ultime novità.",
+   "s": "Avviso di aggiornamento"
+  },
+  "ver.btn": {
+   "t": "Aggiorna",
+   "s": "Avviso di aggiornamento"
+  },
+  "ver.dopo": {
+   "t": "Chiudi l'avviso: aggiorno dopo",
+   "s": "Avviso di aggiornamento",
+   "n": "Letto ad alta voce"
   }
  }
 }
