@@ -26,3 +26,6 @@ A ogni aggiornamento di una pull request (dello stesso repository) la GitHub Act
 
 ## Segreti dell'app
 `VAPID_PRIVATE` (facoltativo): attiva le notifiche push delle torri degli utenti; si imposta come segreto su ciascun Worker (gioco e anteprima). Istruzioni e limiti gratuiti: `docs/NOTIFICHE_PUSH.md`.
+
+## Avviso di aggiornamento nell'app
+La build scrive `versione.json` (l'impronta dei file pubblicati). L'app aperta, anche installata, lo controlla all'avvio, quando torna in primo piano e ogni 15 minuti: se è diverso compare «C'è una nuova versione! · Aggiorna», che ricarica la pagina. Non compare durante le partite, la Torre del giorno e la creazione di una torre (aspetta la fine). La Torre del giorno preparata ogni notte non fa comparire l'avviso. Codice: `apps/web/src/lib/versione.ts` e `components/AvvisoVersione.tsx`.
