@@ -6,12 +6,13 @@ import type { Eta } from "@gdt/game-protocol";
  * Questo modulo è la logica pura (nessun I/O): lo usa il Durable Object `TowerPoll` e i test.
  */
 export const LIMITI = {
-  minCarte: 3, maxCarte: 6, maxFrase: 80, minFrase: 8, maxNick: 20, maxVoti: 5000, sogliaNumeri: 10, annullaMs: 10 * 60_000, risultatiMs: 24 * 3600_000, segnalazioniNascondi: 3,
+  minCarte: 3, maxCarte: 6, maxFrase: 80, minFrase: 8, maxNick: 20, maxVoti: 5000, sogliaNumeri: 10, annullaMs: 10 * 60_000, /** Per quanto si può cambiare il proprio voto, dal primo voto. */ cambiaMs: 10 * 60_000, risultatiMs: 24 * 3600_000, segnalazioniNascondi: 3,
   durate: { "30m": 30 * 60_000, "1h": 3600_000, "3h": 3 * 3600_000, "12h": 12 * 3600_000, "24h": 24 * 3600_000, "3g": 3 * 24 * 3600_000, "7g": 7 * 24 * 3600_000 } as Record<string, number>,
 };
 export type Effetto = "cade" | "noncade" | "nulli";
 export type Stato = "aperta" | "chiusa" | "annullata" | "nascosta";
-export interface Voto { dev: string; pos: number; at: number; nick: string | null }
+/** `at`: ora del voto che vale (decide a pari punti); `primo`: ora del primo voto, solo se poi è stato cambiato (i 10 minuti per cambiare partono da lì). */
+export interface Voto { dev: string; pos: number; at: number; nick: string | null; primo?: number }
 export interface TorreData {
   id: string; creata: number; chiude: number; elimina: number | null;
   carte: string[]; verbo: "sale" | "salgono"; frase: string; eta: Eta; personaggioPubblico: boolean;
@@ -20,7 +21,7 @@ export interface TorreData {
   adminHash: string; voti: Voto[]; segnalazioni: string[]; /** L'immagine social sta in una riga a parte: qui solo un segno che c'è. */ og: string | null; chiusaPrima: { motivo: string; at: number } | null; annullata: boolean;
   /** Notifiche push alla chiusura: quante iscrizioni sono già state servite e se l'invio è finito. */ pushPos?: number; pushFine?: boolean;
 }
-export type Errore = "CARTE" | "CARTA_NON_VALIDA" | "FRASE" | "FRASE_VIETATA" | "FRASE_ETA" | "NOME_PERSONA" | "SEGNALINO" | "VOTO" | "DURATA" | "NON_TROVATA" | "CHIUSA" | "GIA_VOTATO" | "PIENA" | "NICK" | "NICK_RICHIESTO" | "NICK_USATO" | "NON_AUTORE" | "TARDI" | "CONFERMA" | "NON_AMMESSO" | "MODERAZIONE";
+export type Errore = "CARTE" | "CARTA_NON_VALIDA" | "FRASE" | "FRASE_VIETATA" | "FRASE_ETA" | "NOME_PERSONA" | "SEGNALINO" | "VOTO" | "DURATA" | "NON_TROVATA" | "CHIUSA" | "GIA_VOTATO" | "CAMBIO_SCADUTO" | "PIENA" | "NICK" | "NICK_RICHIESTO" | "NICK_USATO" | "NON_AUTORE" | "TARDI" | "CONFERMA" | "NON_AMMESSO" | "MODERAZIONE";
 export class TorreErrore extends Error { constructor(public codice: Errore, msg = codice) { super(msg); } }
 
 export interface Contesto { /** Carte valide (base + espansioni). */ cartaValida: (id: string) => boolean; /** Nomi di persone noti dei mazzi, per la moderazione. */ nomi?: ReadonlySet<string> }
@@ -86,13 +87,16 @@ export function calcola(d: TorreData, dev?: string): Risultati {
     effetto: seg?.effetto ?? null, posSegnalino: seg?.pos ?? null, votoAutore: d.votoAutore, annullati: nul ? tutti.filter((v) => v.pos === nul).length : 0 };
 }
 
+/** Fino a quando questo voto si può cambiare: 10 minuti dal primo voto, mai oltre la chiusura. */
+const cambiaFino = (d: TorreData, v: Voto) => Math.min((v.primo ?? v.at) + LIMITI.cambiaMs, chiusuraEffettiva(d));
+
 /** Cosa può vedere chi guarda. Mai il voto dell'autore né il tipo di segnalino finché la torre è aperta. */
 export function vista(d: TorreData, now: number, dev?: string, admin?: boolean) {
   const stato = statoDi(d, now), base = { id: d.id, stato, eta: d.eta, chiude: chiusuraEffettiva(d), creata: d.creata, carte: d.carte, numVoti: d.voti.length >= LIMITI.sogliaNumeri ? d.voti.length : null, votato: d.voti.length > 0, semplice: !d.segnalino, hasOg: !!d.og };
   if (stato === "annullata" || stato === "nascosta") return { id: d.id, stato, eta: d.eta, chiude: base.chiude, creata: d.creata, carte: [] as string[], numVoti: null, votato: false, semplice: false, hasOg: false };
   const mio = dev ? d.voti.find((v) => v.dev === dev) : undefined;
   const aperta = { ...base, verbo: d.verbo, frase: d.frase, posSegnalino: d.segnalino?.pos ?? null, mioVoto: mio?.pos ?? null, mioNick: mio?.nick ?? null, autore: !!admin, annullabile: !!admin && now - d.creata <= LIMITI.annullaMs && stato === "aperta", chiusaPrima: !!d.chiusaPrima };
-  if (stato === "aperta") return aperta;
+  if (stato === "aperta") return { ...aperta, cambiaFino: mio && now < cambiaFino(d, mio) ? cambiaFino(d, mio) : null };
   return { ...aperta, risultati: calcola(d, dev), scadeDati: scadenzaDati(d) };
 }
 
@@ -111,6 +115,15 @@ export function vota(d: TorreData, dev: string, pos: number, now: number, nick?:
   let n: string | null = null;
   if (d.segnalino) { n = pulisciNick(nick); verificaNick(d, dev, n); }
   d.voti.push({ dev, pos, at: now, nick: n });
+}
+/** Cambia il proprio voto entro i 10 minuti. Vale l'ora del cambio (chi vota a caso per primo non si prenota il posto a pari punti); il nome resta; riconfermare la stessa carta non cambia nulla. */
+export function cambiaVoto(d: TorreData, dev: string, pos: number, now: number): void {
+  if (statoDi(d, now) !== "aperta") throw new TorreErrore("CHIUSA");
+  const v = d.voti.find((x) => x.dev === dev);
+  if (!v || !Number.isInteger(pos) || pos < 1 || pos > d.carte.length) throw new TorreErrore("VOTO");
+  if (now >= cambiaFino(d, v)) throw new TorreErrore("CAMBIO_SCADUTO");
+  if (v.pos === pos) return;
+  v.primo ??= v.at; v.pos = pos; v.at = now;
 }
 export function nickname(d: TorreData, dev: string, nick: string): string {
   const v = d.voti.find((x) => x.dev === dev); if (!v) throw new TorreErrore("VOTO");

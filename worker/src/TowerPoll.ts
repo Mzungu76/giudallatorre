@@ -1,5 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
-import { TorreErrore, annulla, chiudiPrima, chiusuraEffettiva, creaTorre, nickname, scadenzaDati, segnala, statoDi, vista, vota } from "./torriCore.ts";
+import { TorreErrore, annulla, cambiaVoto, chiudiPrima, chiusuraEffettiva, creaTorre, nickname, scadenzaDati, segnala, statoDi, vista, vota } from "./torriCore.ts";
 import type { Contesto, Creazione, TorreData } from "./torriCore.ts";
 import { cryptoBytes } from "./security.ts";
 import { ENDPOINT_AMMESSO, inviaPush, leggiChiave } from "./webpush.ts";
@@ -10,7 +10,7 @@ export const PUSH_LOTTO = 40, PUSH_MAX = 1000;
 interface Sub { dev: string; e: string; p: string; a: string }
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
 export const sha = async (s: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
-const STATUS: Record<string, number> = { NON_TROVATA: 404, CHIUSA: 409, GIA_VOTATO: 409, PIENA: 429, NON_AUTORE: 403, TARDI: 409 };
+const STATUS: Record<string, number> = { NON_TROVATA: 404, CHIUSA: 409, GIA_VOTATO: 409, CAMBIO_SCADUTO: 409, PIENA: 429, NON_AUTORE: 403, TARDI: 409 };
 
 /**
  * Una torre degli utenti = un Durable Object (SQLite). Tiene i dati in una riga JSON; la chiusura e la cancellazione sono allarmi.
@@ -69,7 +69,7 @@ export class TowerPoll extends DurableObject<TorriEnv> {
         if (request.method === "GET") { if (!this.og || statoDi(d, now) === "annullata" || statoDi(d, now) === "nascosta") return new Response("not found", { status: 404 }); const bin = Uint8Array.from(atob(this.og), (c) => c.charCodeAt(0)); return new Response(bin, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=600" } }); }
         if (!adm) throw new TorreErrore("NON_AUTORE"); const img = String(b.img ?? ""); if (!/^[A-Za-z0-9+/=]+$/.test(img) || img.length > 330_000) throw new TorreErrore("NON_AMMESSO"); this.og = img; this.put("og", img); d.og = "1"; this.save(); return json({ ok: true });
       }
-      if (op === "vote") { if (!dev) throw new TorreErrore("VOTO"); if (adm) throw new TorreErrore("NON_AMMESSO"); vota(d, dev, Number(b.pos), now, b.nick === undefined ? undefined : String(b.nick)); this.save(); return json({ ok: true }); }
+      if (op === "vote") { if (!dev) throw new TorreErrore("VOTO"); if (adm) throw new TorreErrore("NON_AMMESSO"); if (b.cambia === true) cambiaVoto(d, dev, Number(b.pos), now); else vota(d, dev, Number(b.pos), now, b.nick === undefined ? undefined : String(b.nick)); this.save(); return json({ ok: true }); }
       if (op === "nick") { if (!dev) throw new TorreErrore("VOTO"); const n = nickname(d, dev, String(b.nick ?? "")); this.save(); return json({ ok: true, nick: n }); }
       if (op === "push") {
         if (!dev) throw new TorreErrore("VOTO"); if (!leggiChiave(this.env.VAPID_PRIVATE)) throw new TorreErrore("NON_AMMESSO"); if (statoDi(d, now) !== "aperta") throw new TorreErrore("CHIUSA");

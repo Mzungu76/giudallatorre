@@ -3,7 +3,7 @@
 Stato: **fasi 1 (moderazione) e 2 (creazione, link, voto, risultati, immagini social, gestione) fatte; notifiche push pronte: attive appena si aggiunge il segreto `VAPID_PRIVATE`, vedi `docs/NOTIFICHE_PUSH.md`**. Mockup: `mockups/torri-utente.html` (la terrazza è uno screenshot della scena vera dell'app: dalla pagina di sviluppo `/__terrazza?c=<carte>&m=1:cade&sel=3&sink=3&s=1`, immagini in `mockups/torri-utente-assets/`).
 
 ## Idea
-L'utente crea una torre (3–6 carte, una frase, il segnalino su una carta e il proprio voto, fissi) e la propone come un sondaggio: un link da condividere su WhatsApp, social, ecc. Chi lo apre vota una volta; i risultati escono **alla chiusura**.
+L'utente crea una torre (3–6 carte, una frase, il segnalino su una carta e il proprio voto, fissi) e la propone come un sondaggio: un link da condividere su WhatsApp, social, ecc. Chi lo apre vota una volta (e può cambiare voto per 10 minuti); i risultati escono **alla chiusura**.
 
 ## Decisioni (risposte del proprietario)
 - **Frase**: una sola (la frase del Megafono «Oggi sale sulla torre…»), libera (moderata) o scelta dal mazzo (ricerca + filtri per famiglia ed età, «altre tre a caso»).
@@ -59,3 +59,9 @@ Regole nostre, nessun servizio esterno: `content/moderazione.json` (elenchi per 
 - **Nei risultati**: «scontrino» dei punti con la scommessa scoperta: «Puntava: CADE sulla carta N» e il timbro **Ci ha preso! / Bluff! / Voti annullati**, poi se l'hai votata. La classifica sta dietro «Vedi la classifica» per non coprire le carte. Mockup: `mockups/torre-lui-regole-veloci.html`.
 - La scheda «Come funziona» si apre da sola solo per la torre **semplice**; con Lui! non si apre (basta il riquadro delle regole sopra il voto) e resta dietro il tasto «i».
 - **Nome obbligatorio con Lui!**: per votare serve un nome in classifica (non vuoto, non «Anonimo», ammesso dalla moderazione, **unico** nella torre senza distinguere maiuscole). Si scrive nella schermata a pieno schermo della carta, insieme a «Vota la carta N»; il server lo controlla nel voto stesso (`vota(..., nick)` in `torriCore.ts`, errori `NICK_RICHIESTO` / `NICK_USATO`) e l'ultimo nome usato si ripropone nel dispositivo (`gdt.nick`). La torre semplice non ha nomi.
+
+## Cambiare il proprio voto
+- Chi ha votato può **cambiare carta entro 10 minuti dal primo voto** (`LIMITI.cambiaMs`), quante volte vuole; i cambi non fanno ripartire il tempo e la chiusura (a scadenza o anticipata) vince sempre. Pulsante «Cambia voto (ancora N min)» dopo il voto.
+- **Con Lui!** vale l'ora del cambio per decidere chi vince a pari punti (altrimenti converrebbe votare subito a caso per prenotare il posto); riconfermare la stessa carta non la sposta. Il nome resta quello scelto.
+- L'autore non può cambiare il suo voto: può annullare la torre entro 10 minuti.
+- Server: `cambiaVoto` in `torriCore.ts`, stessa rotta `vote` con `cambia: true` (senza, un secondo voto resta `GIA_VOTATO`); errore `CAMBIO_SCADUTO`; la vista dà `cambiaFino`.
