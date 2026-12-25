@@ -1,5 +1,5 @@
 {
- "versione": 130,
+ "versione": 131,
  "aggiornato": "2026-12-25",
  "testi": {
   "intro.aria": {
@@ -4595,7 +4595,7 @@
    "s": "Torri degli utenti"
   },
   "tu.seg.sub.voto": {
-   "t": "Tocca la carta che butteresti giù: sarà il tuo voto, uguale per tutti.",
+   "t": "Tocca la carta che butteresti giù: sarà il tuo voto, uguale per tutti. Alla chiusura tutti lo vedranno.",
    "s": "Torri degli utenti"
   },
   "tu.modo.seg": {
@@ -5526,6 +5526,54 @@
    "t": "Guarda le carte e vota",
    "s": "Torri degli utenti",
    "n": "Chiude le regole di Con Lui!"
+  },
+  "tu.pct.ann": {
+   "t": "annullati",
+   "s": "Torri degli utenti",
+   "n": "Sotto la percentuale barrata della carta con VOTI NULLI!"
+  },
+  "tu.class.ann": {
+   "t": "Voto annullato",
+   "s": "Torri degli utenti"
+  },
+  "tu.class.t": {
+   "t": "Tutti i votanti",
+   "s": "Torri degli utenti"
+  },
+  "tu.class.tutti": {
+   "t": "Vedi tutti i votanti",
+   "s": "Torri degli utenti"
+  },
+  "tu.class.chiudi": {
+   "t": "Chiudi l'elenco dei votanti",
+   "s": "Torri degli utenti",
+   "n": "Letto ad alta voce"
+  },
+  "tu.class.segreti": {
+   "t": "Questa torre è nata quando il voto era segreto: le carte votate non si mostrano.",
+   "s": "Torri degli utenti",
+   "n": "Solo per le torri create prima della classifica con le carte"
+  },
+  "tu.class.creatore": {
+   "t": "Il creatore",
+   "s": "Torri degli utenti"
+  },
+  "tu.class.fuori": {
+   "t": "Il suo voto conta, ma è fuori classifica",
+   "s": "Torri degli utenti"
+  },
+  "tu.info.p3.p": {
+   "t": "Alla chiusura cade la carta più votata: fai +2 se l'hai votata. Poi si vede la classifica, con il nome e la carta votata da ognuno.",
+   "s": "Torri degli utenti"
+  },
+  "tu.zoom.nick.p": {
+   "t": "Alla chiusura tutti vedranno il tuo nome e la carta che hai votato.",
+   "s": "Torri degli utenti",
+   "n": "Avviso prima di votare Con Lui!"
+  },
+  "tu.vota.x.p": {
+   "t": "Tocca la carta che butteresti giù. Il voto resta segreto fino alla chiusura.",
+   "s": "Torri degli utenti"
   }
  }
 }
