@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { PointerEvent, ReactNode } from "react";
 import type { LuiSpec, PlayerView } from "@gdt/game-engine";
 import { luiTok } from "../scene/draw.ts";
 import { luiEffectHow, luiLabel } from "../lib/lui.ts";
@@ -45,19 +45,23 @@ export function PhrasePill({ phrase, megaName }: { phrase: PlayerView["phrase"];
 }
 
 /** Pannello fisso sotto il pollice: titolo, istruzione breve, scorciatoie (chat, classifica, regolamento) e il contenuto della fase. */
-export function BSheet({ title, sub, ui, children, gold }: { title: ReactNode; sub?: ReactNode; ui?: UiCtl | null; children?: ReactNode; /** Turno del Megafono: pannello dorato col badge 📣. */ gold?: boolean }) {
+export function BSheet({ title, sub, ui, children, gold, giu }: { /** Pannello che si può abbassare (resta solo il titolo) per vedere le carte dietro. */ giu?: { chiuso: boolean; set: (chiuso: boolean) => void }; title: ReactNode; sub?: ReactNode; ui?: UiCtl | null; children?: ReactNode; /** Turno del Megafono: pannello dorato col badge 📣. */ gold?: boolean }) {
+  const y0 = useRef<number | null>(null);
+  const trascina = giu && { onPointerDown: (e: PointerEvent) => { y0.current = (e.target as HTMLElement).closest("button") ? null : e.clientY; }, onPointerCancel: () => { y0.current = null; },
+    onPointerUp: (e: PointerEvent) => { const d = y0.current === null ? 0 : e.clientY - y0.current; y0.current = null; if (Math.abs(d) > 24) giu.set(d > 0); } };
   return (
-    <div className={`pp bsheet${gold ? " gold" : ""}`} data-testid="sheet">
+    <div className={`pp bsheet${gold ? " gold" : ""}${giu ? " mobile" : ""}${giu?.chiuso ? " giu" : ""}`} data-testid="sheet">
       <span className="bgrip" />{gold && <i className="shb" aria-hidden><MegaIcon s={30} /></i>}
-      <div className="bhd">
+      <div className="bhd" {...trascina}>
         <b>{gold && ts("bui.sei")}{title}{sub && <small>{sub}</small>}</b>
         {ui && <>
           <button className="bib" onClick={ui.chat} aria-label={ui.unread ? ts("bui.chat.n", { n: ui.unread }) : ts("bui.chat")} data-testid="chat-open">💬{ui.unread > 0 && <i data-testid="chat-unread">{ui.unread > 9 ? "9+" : ui.unread}</i>}</button>
           <button className="bib" onClick={ui.rank} aria-label={ts("bui.classifica")} data-testid="standings-btn">🏆</button>
           <button className="bib" onClick={ui.rules} aria-label={ts("bui.aiuto")} data-testid="legend-btn">i</button>
         </>}
+        {giu && <button type="button" className="bib" onClick={() => giu.set(!giu.chiuso)} aria-expanded={!giu.chiuso} aria-label={ts(giu.chiuso ? "bui.apri" : "bui.chiudi")} data-testid="sheet-giu">{giu.chiuso ? "▲" : "✕"}</button>}
       </div>
-      {children}
+      {!giu?.chiuso && children}
     </div>
   );
 }

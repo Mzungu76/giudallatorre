@@ -1,5 +1,5 @@
 {
- "versione": 129,
+ "versione": 130,
  "aggiornato": "2026-12-25",
  "testi": {
   "intro.aria": {
@@ -5511,6 +5511,21 @@
   "tu.err.CAMBIO_SCADUTO": {
    "t": "I 10 minuti per cambiare sono passati: resta il voto che avevi dato.",
    "s": "Torri degli utenti: errori"
+  },
+  "bui.apri": {
+   "t": "Apri il riquadro",
+   "s": "Pannelli in basso (frase, gettoni, chat…)",
+   "n": "Pulsante del pannello in basso (letto ad alta voce)"
+  },
+  "bui.chiudi": {
+   "t": "Chiudi il riquadro e guarda le carte",
+   "s": "Pannelli in basso (frase, gettoni, chat…)",
+   "n": "Pulsante del pannello in basso (letto ad alta voce)"
+  },
+  "tu.reg.carte": {
+   "t": "Guarda le carte e vota",
+   "s": "Torri degli utenti",
+   "n": "Chiude le regole di Con Lui!"
   }
  }
 }
