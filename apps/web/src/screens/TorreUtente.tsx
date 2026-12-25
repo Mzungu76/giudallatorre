@@ -15,17 +15,40 @@ import { isIOS, isStandalone } from "../lib/install.ts";
 import { adminDi, annullaTorre, cambiaVotoTorre, esitoMio, righeClassifica, nickSalvato, salvaNick, attivaPush, chiavePush, pushAttivo, pushSupportato, chiudiTorre, confermaEta, erroreTorre, etaConfermata, linkTorre, nickTorre, resta, segnalaTorre, vediTorre, votaTorre } from "../lib/torriUtente.ts";
 import type { VistaTorre } from "../lib/torriUtente.ts";
 import { disegnaTorre } from "../lib/torriOg.ts";
+import { cardFull } from "../lib/cards.ts";
 import { t, ts } from "../lib/testi.ts";
 import type { TestoKey } from "../lib/testi.ts";
 
 const specDi = (e: string) => ({ slot: "s", k: 1, pts: e === "cade" ? 4 : e === "noncade" ? 2 : 0, effect: e });
 /** Percentuali di voto sulle carte (a torre chiusa), mai sopra le facce: sul fondo della parte visibile di ogni carta; sulle carte che cadono, a cavallo del bordo esterno (sotto c'è la freccia, sopra la faccia). */
-function Percentuali({ n, pct, cadono }: { n: number; pct: number[]; cadono: number[] }) {
+function Percentuali({ n, pct, cadono, nulla }: { n: number; pct: number[]; cadono: number[]; /** La carta con VOTI NULLI!: la percentuale si vede barrata. */ nulla: number }) {
   const { ts: sc, ty } = useStage(), pos = useMemo(() => sunk(terracePos(n, n > 4), cadono), [n, cadono]);
-  return <>{Object.keys(pos).map((i) => { const k = Number(i), num = k + 1, rect = visibleRect(pos, k), cade = cadono.includes(num), sinistra = rect.x + rect.w / 2 < 186;
+  return <>{Object.keys(pos).map((i) => { const k = Number(i), num = k + 1, ann = num === nulla && !!pct[k], rect = visibleRect(pos, k), cade = cadono.includes(num), sinistra = rect.x + rect.w / 2 < 186;
     const cx = cade ? (sinistra ? rect.x + 2 : rect.x + rect.w - 2) : rect.x + rect.w / 2, cy = cade ? rect.y + rect.h * 0.62 : rect.y + rect.h - 5;
-    const x = (cx - 186) * sc + 186, y = (cy - 300) * sc + 300 + ty - (cade ? 11 : 22);
-    return <div key={i} className={`tu-pct${cade ? " fall" : ""}`} style={{ left: x, top: y }} data-testid={`tu-pct-${num}`}>{pct[k] ?? 0}%</div>; })}</>;
+    const x = (cx - 186) * sc + 186, y = (cy - 300) * sc + 300 + ty - (cade ? 11 : ann ? 29 : 22);
+    return <div key={i} className={`tu-pct${cade ? " fall" : ""}${ann ? " ann" : ""}`} style={{ left: x, top: y }} data-testid={`tu-pct-${num}`}>{ann ? <><s>{pct[k]}%</s><small>{ts("tu.pct.ann")}</small></> : <>{pct[k] ?? 0}%</>}</div>; })}</>;
+}
+type Riga = NonNullable<VistaTorre["risultati"]>["classifica"][number];
+const Mini = ({ v, pos }: { v: VistaTorre; pos: number }) => <span className="tu-mini" role="img" aria-label={ts("rv.carta.aria", { n: pos })}><img src={cardFull(v.carte[pos - 1]!)} alt="" loading="lazy" /><em>{pos}</em></span>;
+/** Una riga della classifica: posto, nome, voto annullato, carta votata e punti. */
+const RigaClass = ({ x, v, salto }: { x: Riga; v: VistaTorre; salto?: boolean }) => (
+  <li className={`${x.tu ? "tu" : ""}${salto ? " salto" : ""}${x.ordine === 1 && x.punti > 0 ? " vince" : ""}`}><i>{x.ordine}</i>
+    <span>{x.ordine === 1 && x.punti > 0 ? "🏆 " : ""}{x.nick}{x.tu ? ` ${ts("tu.tu")}` : ""}{x.annullato && <small>{ts("tu.class.ann")}</small>}</span>
+    {!!x.pos && <Mini v={v} pos={x.pos} />}<b>{x.punti}</b></li>
+);
+/** Tutti i votanti a pieno schermo; il creatore sta in fondo, fuori classifica. */
+function Votanti({ v, r, onClose }: { v: VistaTorre; r: NonNullable<VistaTorre["risultati"]>; onClose: () => void }) {
+  return (
+    <div className="tu-tutti" role="dialog" aria-label={ts("tu.class.t")} data-testid="tu-tutti">
+      <div className="tu-tutti-h"><h3>{t("tu.class.t")}</h3><button type="button" className="bib big" onClick={onClose} aria-label={ts("tu.class.chiudi")} data-testid="tu-tutti-x">✕</button></div>
+      {!v.palesi && <p>{t("tu.class.segreti")}</p>}
+      <ol className="tu-class">
+        {r.classifica.map((x) => <RigaClass key={x.ordine} x={x} v={v} />)}
+        {!r.classifica.length && <li className="vuota">{t("tu.ris.nessuno")}</li>}
+        {v.palesi && <li className="crea" data-testid="tu-riga-creatore"><i>📣</i><span>{ts("tu.class.creatore")}<small>{ts("tu.class.fuori")}</small></span><Mini v={v} pos={r.votoAutore} /></li>}
+      </ol>
+    </div>
+  );
 }
 const tempo = (ms: number) => { const r = resta(ms); return r.g ? ts("tu.t.gh", { g: r.g, h: r.h }) : r.h ? ts("tu.t.hm", { h: r.h, m: r.m }) : ts("tu.t.m", { m: Math.max(1, r.m) }); };
 const tok = (e: string | null, sz = 30) => <span className="tu-tk" style={{ width: sz, height: sz }} dangerouslySetInnerHTML={{ __html: luiTok(e ? specDi(e) as never : null, sz, !e) }} />;
@@ -80,7 +103,7 @@ const frasePill = (v: VistaTorre) => ({ mode: "card", text: `Oggi ${v.verbo ?? "
 export default function TorreUtente({ id }: { id: string }) {
   const ready = useCards(), now = useNow(1000), admin = useMemo(() => adminDi(id), [id]);
   const [v, setV] = useState<VistaTorre | null>(null), [errore, setErrore] = useState<string | null>(null), [nf, setNf] = useState(false), [sel, setSel] = useState(0), [busy, setBusy] = useState(false), [cambio, setCambio] = useState(false), [giu, setGiu] = useState(false);
-  const [caduta, setCaduta] = useState(() => { try { return FAST || localStorage.getItem(`gdt.tuCad.${id}`) === "1"; } catch { return FAST; } }), [rivedi, setRivedi] = useState(false), [classOn, setClassOn] = useState(false), [nickV, setNickV] = useState(nickSalvato), apiRef = useRef<SceneApi | null>(null);
+  const [caduta, setCaduta] = useState(() => { try { return FAST || localStorage.getItem(`gdt.tuCad.${id}`) === "1"; } catch { return FAST; } }), [rivedi, setRivedi] = useState(false), [classOn, setClassOn] = useState(false), [tutti, setTutti] = useState(false), [nickV, setNickV] = useState(nickSalvato), apiRef = useRef<SceneApi | null>(null);
   const [chiave, setChiave] = useState<string | null>(null), [push, setPush] = useState<"idle" | "busy" | "ok" | "negato" | "errore">(() => (pushAttivo(id) ? "ok" : "idle")), { sound } = useAudio(), [festa, setFesta] = useState(false), [avviso, setAvviso] = useState(false), [nickSt, setNickSt] = useState<null | { ok: boolean; testo: string }>(null), [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
   const carica = useCallback(() => vediTorre(id, admin).then((x) => { setV(x); setNf(false); }).catch((e: { code?: string }) => { if (e?.code === "NON_TROVATA") setNf(true); else setErrore(erroreTorre(e)); }), [id, admin]);
   useEffect(() => { void carica(); }, [carica]);
@@ -143,12 +166,12 @@ export default function TorreUtente({ id }: { id: string }) {
     <Stage bg="sky" testId="tu">
       {ready && <Terrace cardIds={v.carte} spread={n > 4} selected={chiusa ? null : vota ? sel || mioVoto : mioVoto} marks={marks} votes={es ? [{ p: es.pos, c: PLAYER_COLORS[0]!, mega: !!v.autore }] : undefined} sink={chiusa && r ? r.cadono : undefined} onPick={vota ? (p) => setSel(p) : undefined} />}
       {chiusa && r && r.cadono.length > 0 && <ResultMarks still spread={n > 4} sink={r.cadono} n={n} fallen={r.cadono} />}
-      {chiusa && r && <Percentuali n={n} pct={r.percento} cadono={r.cadono} />}
+      {chiusa && r && <Percentuali n={n} pct={r.percento} cadono={r.cadono} nulla={r.effetto === "nulli" ? r.posSegnalino ?? 0 : 0} />}
       <div className="bl">
         <div className="tu-top" style={{ pointerEvents: "auto" }}><span className="chip" data-testid="tu-stato">{chiusa ? t("tu.chiusa") : t("tu.chiude", { t: tempo(restoMs) })}</span><span className="tu-dx">{v.eta >= 10 && <span className="tu-age sm">{v.eta}+</span>}<button type="button" className="tu-ib" onClick={() => setInfo(true)} aria-label={ts("tu.info.aria")} data-testid="tu-info">i</button></span></div>
         <PhrasePill phrase={frasePill(v)} megaName="" />
         <div className="bsp" />
-        <BSheet giu={vota && (cambia || v.semplice) ? undefined : { chiuso: giu, set: setGiu }} title={titolo} sub={chiusa && v.scadeDati ? t("tu.ris.scade", { t: tempo(v.scadeDati - now) }) : cambia ? t("tu.cambia.x", { n: mioVoto ?? 0 }) : vota ? t(v.semplice ? "tu.vota.x.s" : "tu.vota.x") : v.autore ? (v.numVoti !== null ? t("tu.aut.x", { n: v.numVoti }) : t(v.votato ? "tu.aut.xp" : "tu.aut.x0")) : t("tu.dopo.x", { t: tempo(restoMs) })}>
+        <BSheet giu={vota && (cambia || v.semplice) ? undefined : { chiuso: giu, set: setGiu }} title={titolo} sub={chiusa && v.scadeDati ? t("tu.ris.scade", { t: tempo(v.scadeDati - now) }) : cambia ? t("tu.cambia.x", { n: mioVoto ?? 0 }) : vota ? t(v.semplice ? "tu.vota.x.s" : v.palesi ? "tu.vota.x.p" : "tu.vota.x") : v.autore ? (v.numVoti !== null ? t("tu.aut.x", { n: v.numVoti }) : t(v.votato ? "tu.aut.xp" : "tu.aut.x0")) : t("tu.dopo.x", { t: tempo(restoMs) })}>
           {vota && !cambia && !v.semplice && <><Regole /><Btn kind="mus" onClick={() => setGiu(true)} style={{ fontSize: 16, padding: "9px 6px" }} testId="tu-carte">{t("tu.reg.carte")}</Btn></>}
           {cambia && <>{!v.semplice && <span className="hint" data-testid="tu-cambia-ora">{t("tu.cambia.ora")}</span>}
             <Btn kind="pap" onClick={() => { setCambio(false); setSel(0); }} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-cambia-no">{t("tu.cambia.no", { n: mioVoto ?? 0 })}</Btn></>}
@@ -162,12 +185,13 @@ export default function TorreUtente({ id }: { id: string }) {
           </>}
           {chiusa && r && <>
             {es && <Verdetto es={es} r={r} senzaScontrino={classOn} />}
-            {!(es && classOn) && <div className="tu-ris" data-testid="tu-ris"><b>{r.cadono.length ? t("tu.ris.cade", { c: r.cadono.join(", "), p: Math.max(...r.percento) }) : t("tu.ris.nessuna")}</b>
+            {!(es && classOn) && <div className="tu-ris" data-testid="tu-ris"><b>{r.cadono.length ? t("tu.ris.cade", { c: r.cadono.join(", "), p: r.percento[r.cadono[0]! - 1] ?? 0 }) : t("tu.ris.nessuna")}</b>
               {r.semplice ? <span>{t("tu.ris.indovinato", { p: r.indovinato })}{r.totale !== null ? ` · ${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>
                 : <span>{es ? "" : t("tu.ris.seg", { s: ts(`lui.e.${r.effetto ?? "nulli"}` as TestoKey), p: r.posSegnalino ?? 0, ok: ts(r.segnalinoCaduta === (r.effetto === "cade") ? "tu.ris.si" : "tu.ris.no") })}{r.totale !== null ? `${es ? "" : " · "}${ts("tu.ris.tot", { n: r.totale })}` : ""}</span>}</div>}
             {r.semplice
               ? <ul className="tu-bars" data-testid="tu-bars">{r.percento.map((p, i) => <li key={i} className={r.cadono.includes(i + 1) ? "fall" : ""}><i>{i + 1}</i><u><s style={{ width: `${p}%` }} /></u><b>{p}%</b></li>)}</ul>
-              : <>{(!es || classOn) && <ol className={`tu-class${es ? " compatta" : ""}`} data-testid="tu-class">{(es ? righeClassifica(r.classifica) : r.classifica.slice(0, 8).map((riga) => ({ riga, salto: false }))).map(({ riga: x, salto }) => <li key={x.ordine} className={`${x.tu ? "tu" : ""}${salto ? " salto" : ""}${x.ordine === 1 && x.punti > 0 && !r.semplice ? " vince" : ""}`}><i>{x.ordine}</i><span>{x.ordine === 1 && x.punti > 0 ? "🏆 " : ""}{x.nick}{x.tu ? ` ${ts("tu.tu")}` : ""}</span><b>{x.punti}</b></li>)}{!r.classifica.length && <li className="vuota">{t("tu.ris.nessuno")}</li>}</ol>}
+              : <>{(!es || classOn) && <ol className="tu-class compatta" data-testid="tu-class">{righeClassifica(r.classifica).map(({ riga, salto }) => <RigaClass key={riga.ordine} x={riga} v={v} salto={salto} />)}{!r.classifica.length && <li className="vuota">{t("tu.ris.nessuno")}</li>}</ol>}
+                {(!es || classOn) && r.classifica.length > 0 && <Btn kind="pap" onClick={() => setTutti(true)} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-tutti-btn">{t("tu.class.tutti")}</Btn>}
                 {es && <button type="button" className="linkbtn" onClick={() => setClassOn((x) => !x)} data-testid="tu-class-toggle">{t(classOn ? "tu.class.nascondi" : "tu.class.mostra")}</button>}</>}
             <Row><Btn kind="pap" onClick={() => void condividi(typeof navigator.share === "function" ? "sys" : "copia")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.condividi")}</Btn><Btn onClick={() => navigate("/torri/nuova")} style={{ fontSize: 14, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
             {r.cadono.length > 0 && !FAST && <button type="button" className="linkbtn" onClick={() => setRivedi(true)} data-testid="tu-rivedi">{t("tu.rivedi")}</button>}
@@ -201,6 +225,7 @@ export default function TorreUtente({ id }: { id: string }) {
           </div>
         </div>
       )}
+      {tutti && chiusa && r && <Votanti v={v} r={r} onClose={() => setTutti(false)} />}
       {info && (
         <div className="tu-over" data-testid="tu-info-sheet" onClick={chiudiInfo}>
           <div className="tu-sheet" role="dialog" aria-label={ts("tu.info.t")} onClick={(e) => e.stopPropagation()}>
@@ -214,7 +239,7 @@ export default function TorreUtente({ id }: { id: string }) {
                 {(["cade", "noncade", "nulli"] as const).map((e) => <figure key={e}><span dangerouslySetInnerHTML={{ __html: luiTok(specDi(e), 58) }} /><figcaption>{t(`tu.info.${e}` as TestoKey)}</figcaption></figure>)}
               </div>
             </div>}
-            <p className="tu-p"><i>{v.semplice ? 2 : 3}</i><span>{t(v.semplice ? "tu.info.p3s" : "tu.info.p3")}</span></p>
+            <p className="tu-p"><i>{v.semplice ? 2 : 3}</i><span>{t(v.semplice ? "tu.info.p3s" : v.palesi ? "tu.info.p3.p" : "tu.info.p3")}</span></p>
             <p className="tu-gioco">{t("tu.info.gioco")}</p>
             <Btn onClick={chiudiInfo} testId="tu-info-ok">{t("tu.info.ok")}</Btn>
             <Row><Btn kind="pap" onClick={() => navigate("/")} style={{ fontSize: 15, padding: "8px 4px" }} testId="tu-info-gioco">{t("tu.info.scopri")}</Btn><Btn kind="pap" onClick={() => navigate("/torri/nuova")} style={{ fontSize: 15, padding: "8px 4px" }}>{t("tu.crea")}</Btn></Row>
@@ -222,7 +247,7 @@ export default function TorreUtente({ id }: { id: string }) {
         </div>
       )}
       {vota && sel > 0 && v.carte[sel - 1] && <Zoom cardId={v.carte[sel - 1]!} pos={sel} total={n} onClose={() => setSel(0)} onNav={setSel} title={cambia ? ts("tu.cambia.t") : ts("tu.zoom.t")} actionLabel={ts(cambia ? (sel === mioVoto ? "tu.cambia.no" : "tu.cambia.si") : "tu.zoom.vota", { n: sel })} onAction={cambia ? cambiaOra : votaOra} actionDisabled={busy || (!cambia && !v.semplice && !nickV.trim())}
-        extra={cambia ? (!v.semplice && sel !== mioVoto ? <div className="znome"><span>{ts("tu.cambia.ora")}</span></div> : undefined) : !v.semplice ? <label className="znome"><span>{ts("tu.zoom.nick.x")}</span><input value={nickV} maxLength={20} onChange={(e) => setNickV(e.target.value)} placeholder={ts("tu.zoom.nick.ph")} aria-label={ts("tu.zoom.nick.ph")} data-testid="zoom-nick" /></label> : undefined} />}
+        extra={cambia ? (!v.semplice && sel !== mioVoto ? <div className="znome"><span>{ts("tu.cambia.ora")}</span></div> : undefined) : !v.semplice ? <label className="znome"><span>{ts(v.palesi ? "tu.zoom.nick.p" : "tu.zoom.nick.x")}</span><input value={nickV} maxLength={20} onChange={(e) => setNickV(e.target.value)} placeholder={ts("tu.zoom.nick.ph")} aria-label={ts("tu.zoom.nick.ph")} data-testid="zoom-nick" /></label> : undefined} />}
       <Toast text={msg} />
     </Stage>
   );

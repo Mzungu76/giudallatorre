@@ -60,6 +60,11 @@ Regole nostre, nessun servizio esterno: `content/moderazione.json` (elenchi per 
 - La scheda «Come funziona» si apre da sola solo per la torre **semplice**; con Lui! non si apre (basta il riquadro delle regole sopra il voto) e resta dietro il tasto «i».
 - **Nome obbligatorio con Lui!**: per votare serve un nome in classifica (non vuoto, non «Anonimo», ammesso dalla moderazione, **unico** nella torre senza distinguere maiuscole). Si scrive nella schermata a pieno schermo della carta, insieme a «Vota la carta N»; il server lo controlla nel voto stesso (`vota(..., nick)` in `torriCore.ts`, errori `NICK_RICHIESTO` / `NICK_USATO`) e l'ultimo nome usato si ripropone nel dispositivo (`gdt.nick`). La torre semplice non ha nomi.
 
+## Classifica con le carte votate
+- Con Lui! ogni riga mostra la **carta votata** e, se è il caso, «Voto annullato». Nel riquadro ci sono i primi 3 e chi guarda; «Vedi tutti i votanti» apre l'elenco completo a schermo intero, con in fondo **il creatore** (fuori classifica, senza punti).
+- Il voto è **segreto fino alla chiusura**: prima di votare un avviso dice che poi si vedranno nome e carta. Vale per le torri con `votiPalesi` (tutte le nuove Con Lui!); in quelle create prima il server non manda le carte votate.
+- **Percentuali su tutti i voti, annullati compresi**: la carta con VOTI NULLI! mostra la sua percentuale barrata con «annullati»; può essere la più alta ma non cade.
+
 ## Riquadro in basso chiudibile
 - Il riquadro copre le carte (soprattutto con 5–6 carte e le regole di Con Lui!): si chiude con «Guarda le carte e vota», con la ✕ o trascinandolo in giù; resta il titolo e si riapre con ▲ o trascinando in su (`giu` in `BSheet`). Dopo il voto torna aperto. Vale anche per i risultati e per l'autore.
 

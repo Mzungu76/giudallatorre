@@ -4,10 +4,10 @@ import type { TestoKey } from "./testi.ts";
 /** Torri degli utenti (docs/TORRI_UTENTE.md): chiamate al server, identità del dispositivo e archivio delle proprie torri. */
 export type Eta = 6 | 10 | 14 | 18;
 export type Effetto = "cade" | "noncade" | "nulli";
-export interface Riga { nick: string; punti: number; ordine: number; tu: boolean }
+export interface Riga { nick: string; punti: number; ordine: number; tu: boolean; /** Carta votata e voto annullato (assenti o null: in questa torre i voti restano segreti). */ pos?: number | null; annullato?: boolean | null }
 export interface Risultati { /** Quanti hanno votato; null se sono pochi (si mostrano solo le percentuali). */ totale: number | null; percento: number[]; cadono: number[]; /** % dei voti andata alle carte che cadono. */ indovinato: number; semplice: boolean; segnalinoCaduta: boolean; classifica: Riga[]; effetto: Effetto | null; posSegnalino: number | null; votoAutore: number; annullati: number }
 export interface VistaTorre {
-  id: string; stato: "aperta" | "chiusa" | "annullata" | "nascosta"; eta: Eta; chiude: number; creata: number; carte: string[]; /** Null finché i voti sono pochi. */ numVoti: number | null; votato: boolean; semplice: boolean; hasOg: boolean;
+  id: string; stato: "aperta" | "chiusa" | "annullata" | "nascosta"; eta: Eta; chiude: number; creata: number; carte: string[]; /** Null finché i voti sono pochi. */ numVoti: number | null; votato: boolean; semplice: boolean; /** Con Lui!: alla chiusura si vede la carta votata da ognuno. */ palesi?: boolean; hasOg: boolean;
   verbo?: "sale" | "salgono"; frase?: string; posSegnalino?: number | null; mioVoto?: number | null; mioNick?: string | null; /** Fino a quando posso cambiare il mio voto (null: non più). */ cambiaFino?: number | null; autore?: boolean; annullabile?: boolean; chiusaPrima?: boolean; risultati?: Risultati; scadeDati?: number;
 }
 export interface MiaTorre { id: string; admin: string; creata: number; frase: string }

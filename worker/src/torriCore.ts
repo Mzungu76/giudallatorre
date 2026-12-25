@@ -19,6 +19,7 @@ export interface TorreData {
   /** null = torre «semplice», senza il segnalino Lui!: cade la carta più votata (o tutte a pari merito). */
   segnalino: { pos: number; effetto: Effetto } | null; votoAutore: number;
   adminHash: string; voti: Voto[]; segnalazioni: string[]; /** L'immagine social sta in una riga a parte: qui solo un segno che c'è. */ og: string | null; chiusaPrima: { motivo: string; at: number } | null; annullata: boolean;
+  /** Con Lui!: alla chiusura la classifica mostra la carta votata da ognuno. Manca nelle torri create prima di questa regola: lì chi ha votato non era stato avvisato e il voto resta segreto. */ votiPalesi?: boolean;
   /** Notifiche push alla chiusura: quante iscrizioni sono già state servite e se l'invio è finito. */ pushPos?: number; pushFine?: boolean;
 }
 export type Errore = "CARTE" | "CARTA_NON_VALIDA" | "FRASE" | "FRASE_VIETATA" | "FRASE_ETA" | "NOME_PERSONA" | "SEGNALINO" | "VOTO" | "DURATA" | "NON_TROVATA" | "CHIUSA" | "GIA_VOTATO" | "CAMBIO_SCADUTO" | "PIENA" | "NICK" | "NICK_RICHIESTO" | "NICK_USATO" | "NON_AUTORE" | "TARDI" | "CONFERMA" | "NON_AMMESSO" | "MODERAZIONE";
@@ -50,7 +51,7 @@ export function creaTorre(c: Creazione, ctx: Contesto, id: string, adminHash: st
   if (!ok(c.votoAutore) || (seg != null && seg.effetto === "nulli" && c.votoAutore === seg.pos)) throw new TorreErrore("VOTO");   // il Megafono non può votare la carta con VOTI NULLI!
   const durata = LIMITI.durate[c.durata]; if (!durata) throw new TorreErrore("DURATA");
   return { id, creata: now, chiude: now + durata, elimina: null, carte: c.carte.slice(), verbo: f.verbo, frase: f.testo, eta, personaggioPubblico: !!c.personaggioPubblico,
-    segnalino: seg == null ? null : { pos: seg.pos, effetto: seg.effetto }, votoAutore: c.votoAutore, adminHash, voti: [], segnalazioni: [], og: null, chiusaPrima: null, annullata: false };
+    segnalino: seg == null ? null : { pos: seg.pos, effetto: seg.effetto }, votoAutore: c.votoAutore, adminHash, voti: [], segnalazioni: [], og: null, chiusaPrima: null, annullata: false, ...(seg == null ? {} : { votiPalesi: true }) };
 }
 
 export function statoDi(d: TorreData, now: number): Stato {
@@ -62,8 +63,8 @@ export function statoDi(d: TorreData, now: number): Stato {
 export const chiusuraEffettiva = (d: TorreData) => d.chiusaPrima?.at ?? d.chiude;
 export const scadenzaDati = (d: TorreData) => chiusuraEffettiva(d) + LIMITI.risultatiMs;
 
-export interface Riga { nick: string; punti: number; ordine: number; tu: boolean }
-export interface Risultati { /** Quanti hanno votato: null se sono pochi (sotto la soglia: pochi numeri sembrano inutili). */ totale: number | null; percento: number[]; cadono: number[]; /** Percentuale dei voti andata alle carte che cadono. */ indovinato: number; semplice: boolean; segnalinoCaduta: boolean; classifica: Riga[]; effetto: Effetto | null; posSegnalino: number | null; votoAutore: number; annullati: number }
+export interface Riga { nick: string; punti: number; ordine: number; tu: boolean; /** La carta votata e se il voto è stato annullato da VOTI NULLI!: null se in questa torre i voti restano segreti. */ pos: number | null; annullato: boolean | null }
+export interface Risultati { /** Quanti hanno votato: null se sono pochi (sotto la soglia: pochi numeri sembrano inutili). */ totale: number | null; /** Percentuali su tutti i voti, annullati compresi (quelli non fanno cadere la carta). */ percento: number[]; cadono: number[]; /** Percentuale dei voti andata alle carte che cadono. */ indovinato: number; semplice: boolean; segnalinoCaduta: boolean; classifica: Riga[]; effetto: Effetto | null; posSegnalino: number | null; votoAutore: number; annullati: number }
 
 /** Voti, carte che cadono e punti, con le regole del gioco: cade la più votata (pari merito: tutte), +2 a chi vota una carta che cade, CADE +4, NON CADE +2, VOTI NULLI annulla i voti su quella carta. */
 export function calcola(d: TorreData, dev?: string): Risultati {
@@ -80,11 +81,11 @@ export function calcola(d: TorreData, dev?: string): Risultati {
     return { v, i, p };
   });
   righe.sort((a, b) => b.p - a.p || a.v.at - b.v.at || a.i - b.i);   // a pari punti vince chi ha votato prima
-  const classifica = righe.map((r, k) => ({ nick: r.v.nick || "Anonimo", punti: r.p, ordine: k + 1, tu: !!dev && r.v.dev === dev }));
-  const totale = conteggi.reduce((a, b) => a + b, 0);
+  const classifica = righe.map((r, k) => ({ nick: r.v.nick || "Anonimo", punti: r.p, ordine: k + 1, tu: !!dev && r.v.dev === dev, pos: d.votiPalesi ? r.v.pos : null, annullato: d.votiPalesi ? !validi(r.v.pos) : null }));
+  const annullati = tutti.filter((v) => !validi(v.pos)).length, totale = tutti.length;
   const sulleCadute = cadono.reduce((n2, p) => n2 + conteggi[p - 1]!, 0);
-  return { totale: totale >= LIMITI.sogliaNumeri ? totale : null, percento: conteggi.map((c) => (totale ? Math.round((c / totale) * 100) : 0)), cadono, indovinato: totale ? Math.round((sulleCadute / totale) * 100) : 0, semplice: !seg, segnalinoCaduta: cadeSeg, classifica,
-    effetto: seg?.effetto ?? null, posSegnalino: seg?.pos ?? null, votoAutore: d.votoAutore, annullati: nul ? tutti.filter((v) => v.pos === nul).length : 0 };
+  return { totale: totale >= LIMITI.sogliaNumeri ? totale : null, percento: conteggi.map((c, i) => Math.round(((i + 1 === nul ? annullati : c) / totale) * 100)), cadono, indovinato: Math.round((sulleCadute / totale) * 100), semplice: !seg, segnalinoCaduta: cadeSeg, classifica,
+    effetto: seg?.effetto ?? null, posSegnalino: seg?.pos ?? null, votoAutore: d.votoAutore, annullati };
 }
 
 /** Fino a quando questo voto si può cambiare: 10 minuti dal primo voto, mai oltre la chiusura. */
@@ -92,7 +93,7 @@ const cambiaFino = (d: TorreData, v: Voto) => Math.min((v.primo ?? v.at) + LIMIT
 
 /** Cosa può vedere chi guarda. Mai il voto dell'autore né il tipo di segnalino finché la torre è aperta. */
 export function vista(d: TorreData, now: number, dev?: string, admin?: boolean) {
-  const stato = statoDi(d, now), base = { id: d.id, stato, eta: d.eta, chiude: chiusuraEffettiva(d), creata: d.creata, carte: d.carte, numVoti: d.voti.length >= LIMITI.sogliaNumeri ? d.voti.length : null, votato: d.voti.length > 0, semplice: !d.segnalino, hasOg: !!d.og };
+  const stato = statoDi(d, now), base = { id: d.id, stato, eta: d.eta, chiude: chiusuraEffettiva(d), creata: d.creata, carte: d.carte, numVoti: d.voti.length >= LIMITI.sogliaNumeri ? d.voti.length : null, votato: d.voti.length > 0, semplice: !d.segnalino, palesi: !!d.votiPalesi, hasOg: !!d.og };
   if (stato === "annullata" || stato === "nascosta") return { id: d.id, stato, eta: d.eta, chiude: base.chiude, creata: d.creata, carte: [] as string[], numVoti: null, votato: false, semplice: false, hasOg: false };
   const mio = dev ? d.voti.find((v) => v.dev === dev) : undefined;
   const aperta = { ...base, verbo: d.verbo, frase: d.frase, posSegnalino: d.segnalino?.pos ?? null, mioVoto: mio?.pos ?? null, mioNick: mio?.nick ?? null, autore: !!admin, annullabile: !!admin && now - d.creata <= LIMITI.annullaMs && stato === "aperta", chiusaPrima: !!d.chiusaPrima };

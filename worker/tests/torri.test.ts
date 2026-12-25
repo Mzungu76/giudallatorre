@@ -82,7 +82,23 @@ describe("voto, risultati e privacy", () => {
     const d = crea({ segnalino: { pos: 1, effetto: "noncade" }, votoAutore: 2 }); vota(d, "a", 1, 10, "Ada"); vota(d, "b", 2, 20, "Bea"); vota(d, "c", 2, 30, "Cleo");
     expect(calcola(d).classifica.map((x) => [x.punti])).toEqual([[2], [2], [2]]);   // b e c +2 (la carta 2 cade), a +2 (NON CADE: la carta 1 resta su)
     const n = crea({ segnalino: { pos: 1, effetto: "nulli" }, votoAutore: 2 }); vota(n, "a", 1, 10, "Ada"); vota(n, "b", 1, 20, "Bea"); vota(n, "c", 3, 30, "Cleo");
-    const r = calcola(n); expect(r.percento).toEqual([0, 50, 50, 0]); expect(r.annullati).toBe(2); expect(r.cadono).toEqual([2, 3]);
+    const r = calcola(n); expect(r.percento).toEqual([50, 25, 25, 0]); expect(r.annullati).toBe(2); expect(r.cadono).toEqual([2, 3]);
+  });
+});
+
+describe("classifica con la carta votata", () => {
+  it("a torre chiusa ogni riga ha la carta votata e dice se il voto è annullato; finché è aperta niente", () => {
+    const d = crea({ segnalino: { pos: 1, effetto: "nulli" }, votoAutore: 2 }); vota(d, "a", 1, 10, "Ada"); vota(d, "b", 2, 20, "Bea");
+    const r = calcola(d); expect(r.classifica.map((x) => [x.nick, x.pos, x.annullato, x.punti])).toEqual([["Bea", 2, false, 2], ["Ada", 1, true, 0]]);
+    const v = vista(d, 1_100_000, "b"); expect(v).toMatchObject({ palesi: true }); expect(v).not.toHaveProperty("risultati");
+  });
+  it("la carta annullata può avere la percentuale più alta ma non cade", () => {
+    const d = crea({ segnalino: { pos: 1, effetto: "nulli" }, votoAutore: 2 }); for (const [i, x] of ["Ada", "Bea", "Cleo"].entries()) vota(d, x, 1, i, x);
+    expect(calcola(d)).toMatchObject({ percento: [75, 25, 0, 0], cadono: [2] });
+  });
+  it("nelle torri create prima i voti restano segreti (chi ha votato non era avvisato)", () => {
+    const d = crea({ segnalino: { pos: 1, effetto: "nulli" }, votoAutore: 2 }); delete d.votiPalesi; vota(d, "a", 1, 10, "Ada");
+    expect(calcola(d).classifica[0]).toMatchObject({ nick: "Ada", pos: null, annullato: null }); expect(vista(d, 1_100_000)).toMatchObject({ palesi: false });
   });
 });
 
