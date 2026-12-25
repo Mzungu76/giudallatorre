@@ -694,6 +694,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#2a4a9a 0,#0c1736 75%)}
 @media (prefers-reduced-motion:reduce){.pk .tbar,.bopt .tbar{animation:none}}
 .bsheet{flex:none;position:relative;margin:0 10px 12px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
 .bsheet .bgrip{position:absolute;left:50%;top:5px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#13224a55}
+.bsheet.mobile .bhd{touch-action:none;margin-top:-6px;padding-top:6px}
 .bhd{display:flex;align-items:center;gap:7px}
 .bhd>b{font:400 21px/1 Anton;text-transform:uppercase;color:#e8362b;flex:1;min-width:0}
 .bhd>b small{display:block;font:800 11.5px/1.25 Nunito;color:#13224a;opacity:.8;text-transform:none;margin-top:3px}

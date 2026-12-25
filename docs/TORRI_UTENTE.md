@@ -60,6 +60,9 @@ Regole nostre, nessun servizio esterno: `content/moderazione.json` (elenchi per 
 - La scheda «Come funziona» si apre da sola solo per la torre **semplice**; con Lui! non si apre (basta il riquadro delle regole sopra il voto) e resta dietro il tasto «i».
 - **Nome obbligatorio con Lui!**: per votare serve un nome in classifica (non vuoto, non «Anonimo», ammesso dalla moderazione, **unico** nella torre senza distinguere maiuscole). Si scrive nella schermata a pieno schermo della carta, insieme a «Vota la carta N»; il server lo controlla nel voto stesso (`vota(..., nick)` in `torriCore.ts`, errori `NICK_RICHIESTO` / `NICK_USATO`) e l'ultimo nome usato si ripropone nel dispositivo (`gdt.nick`). La torre semplice non ha nomi.
 
+## Riquadro in basso chiudibile
+- Il riquadro copre le carte (soprattutto con 5–6 carte e le regole di Con Lui!): si chiude con «Guarda le carte e vota», con la ✕ o trascinandolo in giù; resta il titolo e si riapre con ▲ o trascinando in su (`giu` in `BSheet`). Dopo il voto torna aperto. Vale anche per i risultati e per l'autore.
+
 ## Cambiare il proprio voto
 - Chi ha votato può **cambiare carta entro 10 minuti dal primo voto** (`LIMITI.cambiaMs`), quante volte vuole; i cambi non fanno ripartire il tempo e la chiusura (a scadenza o anticipata) vince sempre. Pulsante «Cambia voto (ancora N min)» dopo il voto.
 - **Con Lui!** vale l'ora del cambio per decidere chi vince a pari punti (altrimenti converrebbe votare subito a caso per prenotare il posto); riconfermare la stessa carta non la sposta. Il nome resta quello scelto.
