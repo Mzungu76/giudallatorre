@@ -12,7 +12,7 @@ import { BSheet, PhrasePill, Row } from "../components/BUi.tsx";
 import { luiTok, terracePos } from "../scene/draw.ts";
 import { useCards } from "../lib/cards.ts";
 import { isIOS, isStandalone } from "../lib/install.ts";
-import { adminDi, annullaTorre, esitoMio, righeClassifica, nickSalvato, salvaNick, attivaPush, chiavePush, pushAttivo, pushSupportato, chiudiTorre, confermaEta, erroreTorre, etaConfermata, linkTorre, nickTorre, resta, segnalaTorre, vediTorre, votaTorre } from "../lib/torriUtente.ts";
+import { adminDi, annullaTorre, cambiaVotoTorre, esitoMio, righeClassifica, nickSalvato, salvaNick, attivaPush, chiavePush, pushAttivo, pushSupportato, chiudiTorre, confermaEta, erroreTorre, etaConfermata, linkTorre, nickTorre, resta, segnalaTorre, vediTorre, votaTorre } from "../lib/torriUtente.ts";
 import type { VistaTorre } from "../lib/torriUtente.ts";
 import { disegnaTorre } from "../lib/torriOg.ts";
 import { t, ts } from "../lib/testi.ts";
@@ -79,7 +79,7 @@ const frasePill = (v: VistaTorre) => ({ mode: "card", text: `Oggi ${v.verbo ?? "
 /** La pagina di una torre condivisa (`/t/<id>`): conferma dell'età, voto, nickname, risultati; per l'autore anche condivisione e gestione. */
 export default function TorreUtente({ id }: { id: string }) {
   const ready = useCards(), now = useNow(1000), admin = useMemo(() => adminDi(id), [id]);
-  const [v, setV] = useState<VistaTorre | null>(null), [errore, setErrore] = useState<string | null>(null), [nf, setNf] = useState(false), [sel, setSel] = useState(0), [busy, setBusy] = useState(false);
+  const [v, setV] = useState<VistaTorre | null>(null), [errore, setErrore] = useState<string | null>(null), [nf, setNf] = useState(false), [sel, setSel] = useState(0), [busy, setBusy] = useState(false), [cambio, setCambio] = useState(false);
   const [caduta, setCaduta] = useState(() => { try { return FAST || localStorage.getItem(`gdt.tuCad.${id}`) === "1"; } catch { return FAST; } }), [rivedi, setRivedi] = useState(false), [classOn, setClassOn] = useState(false), [nickV, setNickV] = useState(nickSalvato), apiRef = useRef<SceneApi | null>(null);
   const [chiave, setChiave] = useState<string | null>(null), [push, setPush] = useState<"idle" | "busy" | "ok" | "negato" | "errore">(() => (pushAttivo(id) ? "ok" : "idle")), { sound } = useAudio(), [festa, setFesta] = useState(false), [avviso, setAvviso] = useState(false), [nickSt, setNickSt] = useState<null | { ok: boolean; testo: string }>(null), [info, setInfo] = useState(false), [nick, setNick] = useState(""), [msg, setMsg] = useState<string | null>(null), [eta, setEta] = useState(() => etaConfermata()), [segn, setSegn] = useState(false), [chiudi, setChiudi] = useState<null | "motivo" | "conferma">(null), [motivo, setMotivo] = useState("errore"), [conf, setConf] = useState("");
   const carica = useCallback(() => vediTorre(id, admin).then((x) => { setV(x); setNf(false); }).catch((e: { code?: string }) => { if (e?.code === "NON_TROVATA") setNf(true); else setErrore(erroreTorre(e)); }), [id, admin]);
@@ -93,6 +93,8 @@ export default function TorreUtente({ id }: { id: string }) {
   // la prima volta, a chi arriva da un link a una torre semplice, la spiegazione si apre da sola (con Lui! basta il riquadro delle regole sopra il voto) (dopo la conferma dell'età)
   useEffect(() => { if (!v || !v.semplice || v.autore || v.stato !== "aperta" || v.mioVoto != null || (v.eta >= 14 && eta < v.eta)) return; try { if (!localStorage.getItem("gdt.tuInfo")) setInfo(true); } catch { /* niente */ } }, [v?.id, eta]); // eslint-disable-line react-hooks/exhaustive-deps
   const toast = (s: string) => setMsg(s);
+  const puoCambiare = v?.stato === "aperta" && !v.autore && v.mioVoto != null && !!v.cambiaFino && now < v.cambiaFino;
+  useEffect(() => { if (!cambio || puoCambiare) return; setCambio(false); setSel(0); if (v?.stato === "aperta" && now < v.chiude) toast(ts("tu.err.CAMBIO_SCADUTO")); }, [cambio, puoCambiare]); // eslint-disable-line react-hooks/exhaustive-deps
   const fallita = (e: unknown) => toast(erroreTorre(e));
   const ok = async (f: () => Promise<unknown>) => { if (busy) return; setBusy(true); try { await f(); await carica(); } catch (e) { fallita(e); } setBusy(false); };
 
@@ -128,8 +130,10 @@ export default function TorreUtente({ id }: { id: string }) {
   const fineScena = () => { setCaduta(true); setRivedi(false); try { localStorage.setItem(`gdt.tuCad.${id}`, "1"); } catch { /* niente */ } };
   let seed = 7; for (const c of id) seed = (seed * 31 + c.charCodeAt(0)) | 0; seed = Math.abs(seed);
   const marks = chiusa && r?.effetto && r.posSegnalino ? [{ pos: r.posSegnalino, spec: specDi(r.effetto) as never }] : !chiusa && v.posSegnalino ? [{ pos: v.posSegnalino, spec: null }] : null;
-  const vota = !chiusa && !v.autore && mioVoto === null, titolo = chiusa ? t("tu.ris.t") : v.autore ? t("tu.aut.t") : vota ? t("tu.vota.t") : t("tu.dopo.t");
+  const cambia = cambio && puoCambiare, vota = !chiusa && !v.autore && (mioVoto === null || cambia), titolo = chiusa ? t("tu.ris.t") : v.autore ? t("tu.aut.t") : cambia ? t("tu.cambia.t") : vota ? t("tu.vota.t") : t("tu.dopo.t");
   const votaOra = () => { const pos = sel; if (!pos) return; void ok(async () => { if (!v.semplice) { await votaTorre(id, pos, nickV); salvaNick(nickV.trim()); } else await votaTorre(id, pos); setSel(0); sfx.stamp(sound); try { navigator.vibrate?.(40); } catch { /* niente */ } if (FAST) setAvviso(true); else { setFesta(true); setTimeout(() => { setFesta(false); setAvviso(true); }, 1500); } }); };
+  const cambiaOra = () => { const pos = sel; if (!pos) return; if (pos === mioVoto) { setSel(0); setCambio(false); return; }
+    void ok(async () => { try { await cambiaVotoTorre(id, pos); } catch (e) { setSel(0); setCambio(false); void carica(); throw e; } setV((x) => x && { ...x, mioVoto: pos }); setSel(0); setCambio(false); sfx.stamp(sound); toast(ts("tu.cambia.ok", { n: pos })); try { navigator.vibrate?.(40); } catch { /* niente */ } }); };
   const chiusuraAnticipo = async () => { if (!admin) return; setBusy(true); try { await chiudiTorre(id, admin, motivo, conf); setChiudi(null); setConf(""); await carica(); } catch (e) { fallita(e); } setBusy(false); };
   if (inScena && r && ready) return (
     <Stage bg="sky" testId="tu-scena"><SceneHost cardIds={v.carte} cue={{ fallPositions: r.cadono, seed }} sound={sound} onDone={fineScena} apiRef={apiRef} />
@@ -137,16 +141,19 @@ export default function TorreUtente({ id }: { id: string }) {
   );
   return (
     <Stage bg="sky" testId="tu">
-      {ready && <Terrace cardIds={v.carte} spread={n > 4} selected={chiusa ? null : vota ? sel || null : mioVoto} marks={marks} votes={es ? [{ p: es.pos, c: PLAYER_COLORS[0]!, mega: !!v.autore }] : undefined} sink={chiusa && r ? r.cadono : undefined} onPick={vota ? (p) => setSel(p) : undefined} />}
+      {ready && <Terrace cardIds={v.carte} spread={n > 4} selected={chiusa ? null : vota ? sel || mioVoto : mioVoto} marks={marks} votes={es ? [{ p: es.pos, c: PLAYER_COLORS[0]!, mega: !!v.autore }] : undefined} sink={chiusa && r ? r.cadono : undefined} onPick={vota ? (p) => setSel(p) : undefined} />}
       {chiusa && r && r.cadono.length > 0 && <ResultMarks still spread={n > 4} sink={r.cadono} n={n} fallen={r.cadono} />}
       {chiusa && r && <Percentuali n={n} pct={r.percento} cadono={r.cadono} />}
       <div className="bl">
         <div className="tu-top" style={{ pointerEvents: "auto" }}><span className="chip" data-testid="tu-stato">{chiusa ? t("tu.chiusa") : t("tu.chiude", { t: tempo(restoMs) })}</span><span className="tu-dx">{v.eta >= 10 && <span className="tu-age sm">{v.eta}+</span>}<button type="button" className="tu-ib" onClick={() => setInfo(true)} aria-label={ts("tu.info.aria")} data-testid="tu-info">i</button></span></div>
         <PhrasePill phrase={frasePill(v)} megaName="" />
         <div className="bsp" />
-        <BSheet title={titolo} sub={chiusa && v.scadeDati ? t("tu.ris.scade", { t: tempo(v.scadeDati - now) }) : vota ? t(v.semplice ? "tu.vota.x.s" : "tu.vota.x") : v.autore ? (v.numVoti !== null ? t("tu.aut.x", { n: v.numVoti }) : t(v.votato ? "tu.aut.xp" : "tu.aut.x0")) : t("tu.dopo.x", { t: tempo(restoMs) })}>
-          {vota && !v.semplice && <Regole />}
+        <BSheet title={titolo} sub={chiusa && v.scadeDati ? t("tu.ris.scade", { t: tempo(v.scadeDati - now) }) : cambia ? t("tu.cambia.x", { n: mioVoto ?? 0 }) : vota ? t(v.semplice ? "tu.vota.x.s" : "tu.vota.x") : v.autore ? (v.numVoti !== null ? t("tu.aut.x", { n: v.numVoti }) : t(v.votato ? "tu.aut.xp" : "tu.aut.x0")) : t("tu.dopo.x", { t: tempo(restoMs) })}>
+          {vota && !cambia && !v.semplice && <Regole />}
+          {cambia && <>{!v.semplice && <span className="hint" data-testid="tu-cambia-ora">{t("tu.cambia.ora")}</span>}
+            <Btn kind="pap" onClick={() => { setCambio(false); setSel(0); }} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-cambia-no">{t("tu.cambia.no", { n: mioVoto ?? 0 })}</Btn></>}
           {!vota && !chiusa && !v.autore && <>
+            {puoCambiare && <Btn kind="pap" disabled={busy} onClick={() => { setSel(0); setCambio(true); }} style={{ fontSize: 15, padding: "8px 6px" }} testId="tu-cambia">{t("tu.cambia.btn", { t: tempo((v.cambiaFino ?? 0) - now) })}</Btn>}
             {!v.semplice && <div className="tu-nick"><input value={nick || v.mioNick || ""} maxLength={20} onChange={(e) => { setNick(e.target.value); setNickSt(null); }} className={nickSt ? (nickSt.ok ? "ok" : "no") : ""} placeholder={ts("tu.nick.ph")} aria-label={ts("tu.nick.ph")} data-testid="tu-nick" />
               <Btn kind={nickSt?.ok ? "mus" : "pap"} disabled={busy} onClick={() => void (async () => { if (busy) return; setBusy(true); try { const r = await nickTorre(id, nick || v.mioNick || ""); setNickSt({ ok: true, testo: r.nick === "Anonimo" ? ts("tu.nick.anon") : ts("tu.nick.come", { nick: r.nick }) }); setNick(r.nick === "Anonimo" ? "" : r.nick); try { navigator.vibrate?.(25); } catch { /* niente */ } await carica(); } catch (e) { setNickSt({ ok: false, testo: erroreTorre(e) }); } setBusy(false); })()} style={{ fontSize: 15, padding: "8px 10px" }} testId="tu-nick-ok">{nickSt?.ok ? t("tu.nick.salvato") : t("tu.nick.salva")}</Btn></div>}
             {!v.semplice && nickSt && <div className={`tu-fb ${nickSt.ok ? "ok" : "no"}`} role="status" data-testid="tu-nick-fb">{nickSt.testo}</div>}
@@ -214,8 +221,8 @@ export default function TorreUtente({ id }: { id: string }) {
           </div>
         </div>
       )}
-      {vota && sel > 0 && v.carte[sel - 1] && <Zoom cardId={v.carte[sel - 1]!} pos={sel} total={n} onClose={() => setSel(0)} onNav={setSel} title={ts("tu.zoom.t")} actionLabel={ts("tu.zoom.vota", { n: sel })} onAction={votaOra} actionDisabled={busy || (!v.semplice && !nickV.trim())}
-        extra={!v.semplice ? <label className="znome"><span>{ts("tu.zoom.nick.x")}</span><input value={nickV} maxLength={20} onChange={(e) => setNickV(e.target.value)} placeholder={ts("tu.zoom.nick.ph")} aria-label={ts("tu.zoom.nick.ph")} data-testid="zoom-nick" /></label> : undefined} />}
+      {vota && sel > 0 && v.carte[sel - 1] && <Zoom cardId={v.carte[sel - 1]!} pos={sel} total={n} onClose={() => setSel(0)} onNav={setSel} title={cambia ? ts("tu.cambia.t") : ts("tu.zoom.t")} actionLabel={ts(cambia ? (sel === mioVoto ? "tu.cambia.no" : "tu.cambia.si") : "tu.zoom.vota", { n: sel })} onAction={cambia ? cambiaOra : votaOra} actionDisabled={busy || (!cambia && !v.semplice && !nickV.trim())}
+        extra={cambia ? (!v.semplice && sel !== mioVoto ? <div className="znome"><span>{ts("tu.cambia.ora")}</span></div> : undefined) : !v.semplice ? <label className="znome"><span>{ts("tu.zoom.nick.x")}</span><input value={nickV} maxLength={20} onChange={(e) => setNickV(e.target.value)} placeholder={ts("tu.zoom.nick.ph")} aria-label={ts("tu.zoom.nick.ph")} data-testid="zoom-nick" /></label> : undefined} />}
       <Toast text={msg} />
     </Stage>
   );

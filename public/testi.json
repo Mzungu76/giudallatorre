@@ -1,6 +1,6 @@
 {
- "versione": 128,
- "aggiornato": "2026-12-08",
+ "versione": 129,
+ "aggiornato": "2026-12-25",
  "testi": {
   "intro.aria": {
    "t": "Come si gioca",
@@ -5040,7 +5040,7 @@
    "s": "Torri degli utenti"
   },
   "tu.info.p1": {
-   "t": "Guarda le carte e la frase, tocca chi butteresti giù e conferma. Il voto è segreto e non si cambia.",
+   "t": "Guarda le carte e la frase, tocca chi butteresti giù e conferma. Il voto è segreto; puoi cambiarlo entro 10 minuti.",
    "s": "Torri degli utenti",
    "n": "Pagina della torre: spiegazione per chi arriva da un link"
   },
@@ -5425,7 +5425,7 @@
    "s": "Torri degli utenti"
   },
   "tu.zoom.t": {
-   "t": "Il voto è segreto e non si cambia",
+   "t": "Puoi cambiarlo entro 10 minuti",
    "s": "Torri degli utenti"
   },
   "tu.zoom.vota": {
@@ -5474,6 +5474,42 @@
   },
   "tu.err.NICK_USATO": {
    "t": "Questo nome c'è già: scegline un altro.",
+   "s": "Torri degli utenti: errori"
+  },
+  "tu.cambia.btn": {
+   "t": "Cambia voto (ancora {t})",
+   "s": "Torri degli utenti",
+   "n": "Pulsante dopo il voto, per 10 minuti"
+  },
+  "tu.cambia.t": {
+   "t": "Cambia voto",
+   "s": "Torri degli utenti",
+   "n": "Titolo mentre si cambia il voto"
+  },
+  "tu.cambia.x": {
+   "t": "Tocca la nuova carta. Ora il tuo voto è sulla carta {n}.",
+   "s": "Torri degli utenti"
+  },
+  "tu.cambia.ora": {
+   "t": "Se cambi, a pari punti conta l'ora del nuovo voto.",
+   "s": "Torri degli utenti",
+   "n": "Solo Con Lui!"
+  },
+  "tu.cambia.si": {
+   "t": "Sposta il voto sulla carta {n}",
+   "s": "Torri degli utenti"
+  },
+  "tu.cambia.no": {
+   "t": "Lascia il voto sulla carta {n}",
+   "s": "Torri degli utenti"
+  },
+  "tu.cambia.ok": {
+   "t": "Voto cambiato: carta {n}.",
+   "s": "Torri degli utenti",
+   "n": "Messaggio breve dopo il cambio"
+  },
+  "tu.err.CAMBIO_SCADUTO": {
+   "t": "I 10 minuti per cambiare sono passati: resta il voto che avevi dato.",
    "s": "Torri degli utenti: errori"
   }
  }

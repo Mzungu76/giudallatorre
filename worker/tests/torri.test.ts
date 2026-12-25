@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LIMITI, annulla, calcola, chiudiPrima, creaTorre, nickname, normalizzaFrase, segnala, statoDi, vista, vota } from "../src/torriCore.ts";
+import { LIMITI, annulla, calcola, cambiaVoto, chiudiPrima, creaTorre, nickname, normalizzaFrase, segnala, statoDi, vista, vota } from "../src/torriCore.ts";
 import type { Creazione, Contesto } from "../src/torriCore.ts";
 
 const ctx: Contesto = { cartaValida: (id) => /^p\d\d-i\d\d$/.test(id) };
@@ -83,6 +83,28 @@ describe("voto, risultati e privacy", () => {
     expect(calcola(d).classifica.map((x) => [x.punti])).toEqual([[2], [2], [2]]);   // b e c +2 (la carta 2 cade), a +2 (NON CADE: la carta 1 resta su)
     const n = crea({ segnalino: { pos: 1, effetto: "nulli" }, votoAutore: 2 }); vota(n, "a", 1, 10, "Ada"); vota(n, "b", 1, 20, "Bea"); vota(n, "c", 3, 30, "Cleo");
     const r = calcola(n); expect(r.percento).toEqual([0, 50, 50, 0]); expect(r.annullati).toBe(2); expect(r.cadono).toEqual([2, 3]);
+  });
+});
+
+describe("cambio del voto", () => {
+  const T = 1_100_000, M = LIMITI.cambiaMs;
+  it("entro 10 minuti dal primo voto, senza che il cambio faccia ripartire il tempo; il nome resta", () => {
+    const d = crea(); vota(d, "a", 2, T, "Na"); expect((vista(d, T, "a") as { cambiaFino: number }).cambiaFino).toBe(T + M);
+    cambiaVoto(d, "a", 3, T + M - 1); expect(d.voti).toEqual([{ dev: "a", pos: 3, at: T + M - 1, nick: "Na", primo: T }]);
+    expect(err(() => cambiaVoto(d, "a", 1, T + M))).toBe("CAMBIO_SCADUTO"); expect(d.voti[0]!.pos).toBe(3);
+    expect((vista(d, T + M, "a") as { cambiaFino: number | null }).cambiaFino).toBeNull();
+    expect((vista(d, T, "b") as { cambiaFino: number | null }).cambiaFino).toBeNull();
+  });
+  it("mai oltre la chiusura, a scadenza o anticipata; solo chi ha votato e solo carte valide", () => {
+    const d = crea({ durata: "30m" }); const t = d.chiude - 1000; vota(d, "a", 2, t, "Na"); expect((vista(d, t, "a") as { cambiaFino: number }).cambiaFino).toBe(d.chiude);
+    expect(err(() => cambiaVoto(d, "a", 9, t))).toBe("VOTO"); expect(err(() => cambiaVoto(d, "b", 1, t))).toBe("VOTO");
+    expect(err(() => cambiaVoto(d, "a", 1, d.chiude))).toBe("CHIUSA");
+    const e = crea(); vota(e, "a", 2, T, "Na"); chiudiPrima(e, true, "altro", "CHIUDI", T + 10); expect(err(() => cambiaVoto(e, "a", 1, T + 20))).toBe("CHIUSA");
+  });
+  it("a pari punti vale l'ora del cambio; riconfermare la stessa carta non la sposta", () => {
+    const d = crea({ segnalino: { pos: 1, effetto: "cade" }, votoAutore: 3 }); vota(d, "a", 2, 10, "Na"); vota(d, "b", 3, 20, "Nb"); vota(d, "c", 3, 30, "Nc");
+    cambiaVoto(d, "b", 3, 50); cambiaVoto(d, "a", 3, 40);
+    expect(calcola(d).classifica.map((x) => x.nick)).toEqual(["Nb", "Nc", "Na"]); expect(calcola(d).percento).toEqual([0, 0, 100, 0]);
   });
 });
 
